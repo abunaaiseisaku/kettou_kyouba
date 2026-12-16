@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="血統競馬">
 <meta name="theme-color" content="#101c19">
-<title>血統競馬 Ver.68.0</title>
+<title>血統競馬 Ver.69.0</title>
 <style>
     * {
         box-sizing:border-box
@@ -2416,12 +2416,14 @@ $('birthDone').onclick = () => {
 $('breed').onclick = () => { if (busy || !validPair())
     return; let [a, b] = [...parents].map(id => breedPool().find(h => h.id === id)); if (!a || !b)
     return; const [lockId,lockStat]=$('inheritLock').value.split(':').map(Number); let mutations = [], genes = [], mutationKinds = {}, mythic = false; let c = { id: state.next++, sex:randomSex(), gen: Math.max(a.gen, b.gen) + 1, coat:Math.random()<.02?randomCoat():(Math.random()<.5?a.coat:b.coat), ground:Math.random()<.5?a.ground:b.ground, trophies:[0,0,0,0], skills: inheritSkills(a, b), type: Math.random() < .5 ? a.type : b.type, parents: [name(a), name(b)], ancestors: [pedigreeSnapshot(a), pedigreeSnapshot(b)], wins: 0, losses: 0, streak: 0, best: 0, rank:Math.max(rankIndex(a),rankIndex(b)), training:0, s: a.s.map((v, i) => { let from = i===lockStat && (lockId===a.id||lockId===b.id) ? (lockId===a.id?0:1) : (Math.random() < .5 ? 0 : 1); genes.push(from); let n = from === 0 ? v : b.s[i]; const roll=Math.random(); let bonus=0, kind=''; if(roll<.0001){mythic=true;bonus=rand(40,50);kind='神話変異';}else if(roll<.0011){bonus=rand(40,50);kind='超変異';}else if(roll<.0111){bonus=rand(20,30);kind='大変異';}else if(roll<.0911){bonus=rand(5,15);kind='通常変異';} if(kind){mutations.push(labels[i]);mutationKinds[labels[i]]=kind;} return n+bonus; }) }; c.mythic=mythic||a.mythic||b.mythic; c.mutationKinds=mutationKinds; for (const parent of [a,b]) parent.breedUsed=true; c.breedUsed=false; state.owned.push(c); parents.clear(); clearRaceView(); selected = c.id; let msg = `${name(c)} 誕生（第${c.gen}世代、親 ${name(a)} × ${name(b)}・両親は現役継続）${mutations.length ? ' ／ 突然変異: ' + mutations.join('、') : ''}`; log(msg); $('breedResult').textContent = msg; busy = true; render(); playBirth(a, b, c, genes, mutations); };
-function makeRivals(h, level) {
+const normalPrizes = [1000,1200,1500,2000,2500,3000,4000,6000,10000];
+function makeRivals(h, level, balanced=false) {
+    const matched = balanced ? rand(0,3) : -1;
     const used = [name(h)];
-    return Array.from({ length: 4 }, () => {
+    return Array.from({ length: 4 }, (_, i) => {
         const nickname = randomName(used);
         used.push(nickname);
-        return { nickname, sex:randomSex(), coat:randomCoat(), ground:rand(0,3), skills: initialSkills(rankIndex(h)), s: labels.map(() => rand(Math.min(120,25 + level), Math.min(120,75 + level))), type: rand(0, 2) };
+        return { nickname, sex:randomSex(), coat:randomCoat(), ground:rand(0,3), skills: initialSkills(rankIndex(h)), s: i===matched ? h.s.map(v=>rand(Math.ceil(v*.9),Math.floor(v*1.1))) : labels.map(() => rand(Math.min(120,25 + level), Math.min(120,75 + level))), type: rand(0, 2) };
     });
 }
 function raceHorseArt(i,h) {
@@ -2587,7 +2589,7 @@ $('race').onclick = async () => { if (busy)
     paceButtons.forEach(id=>$(id).disabled=true); energyUI();
     $('urge').disabled=true; $('urgeHint').textContent=tactical?'スタート後に1回使用可能':'歴代戦は自動走行';
     const weather=rand(0,2), ground=weather===2?rand(1,3):rand(0,1);
-    busy = true; let d = demo?.challenge?.type ?? state.nextDistance, level = rankIndex(h) * 4, racers = demo || [h, ...makeRivals(h, level+[0,15,25,40][grade])], pos = racers.map(() => 0), noise = racers.map(() => .94 + Math.random() * .12); $('track').innerHTML = '<div class="grandstand"><b>LIVE • '+gradeNames[grade]+' / '+["晴","曇","雨"][weather]+' / '+grounds[ground]+'</b></div>' + racers.map((r, i) => `<div class="lane"><div class="finish"></div><div class="runner ${i === 0 ? 'player' : ''}" id="r${i}">${raceHorseArt(i,r)}<small>${esc(name(r))}</small></div></div>`).join('') + '<div class="courseRail"></div><div class="courseInfo"><span>TRACKING CAMERA</span><span id="courseInfo"></span></div>'; start3D(racers); $('track').style.setProperty('--step', [125,165,220][d]+'ms'); drawCourse(pos, [1200,2000,3200][d]); $('raceResult').hidden = true; $('raceProgress').style.width = '0%'; $('raceRank').textContent = '順位 —'; $('raceRemain').textContent = '残り ' + [1200, 2000, 3200][d] + 'm'; $('racePhase').textContent = 'ゲート入り'; $('message').textContent = 'まもなくスタート！'; render(); const banner = document.createElement('div'); banner.className = 'raceBanner'; $('track').append(banner); let live = $('skillLive'); if (!live) { live = document.createElement('p'); live.id = 'skillLive'; $('track').after(live); } live.textContent = '固有能力：待機中'; let order = $('raceOrder'); if (!order) { order = document.createElement('div'); order.id = 'raceOrder'; order.className = 'raceOrder'; live.after(order); } updateRaceOrder(racers,pos); $('raceSetup').hidden=true; $('raceControls').hidden=!tactical; $('backSelect').hidden=true; $('raceView').scrollIntoView({block:'start',behavior:'instant'}); for (const word of ['3', '2', '1', 'START!']) {
+    busy = true; let d = demo?.challenge?.type ?? state.nextDistance, level = rankIndex(h) * 4, racers = demo || [h, ...makeRivals(h, level+[0,15,25,40][grade], grade===0)], pos = racers.map(() => 0), noise = racers.map(() => .94 + Math.random() * .12); $('track').innerHTML = '<div class="grandstand"><b>LIVE • '+gradeNames[grade]+' / '+["晴","曇","雨"][weather]+' / '+grounds[ground]+'</b></div>' + racers.map((r, i) => `<div class="lane"><div class="finish"></div><div class="runner ${i === 0 ? 'player' : ''}" id="r${i}">${raceHorseArt(i,r)}<small>${esc(name(r))}</small></div></div>`).join('') + '<div class="courseRail"></div><div class="courseInfo"><span>TRACKING CAMERA</span><span id="courseInfo"></span></div>'; start3D(racers); $('track').style.setProperty('--step', [125,165,220][d]+'ms'); drawCourse(pos, [1200,2000,3200][d]); $('raceResult').hidden = true; $('raceProgress').style.width = '0%'; $('raceRank').textContent = '順位 —'; $('raceRemain').textContent = '残り ' + [1200, 2000, 3200][d] + 'm'; $('racePhase').textContent = 'ゲート入り'; $('message').textContent = 'まもなくスタート！'; render(); const banner = document.createElement('div'); banner.className = 'raceBanner'; $('track').append(banner); let live = $('skillLive'); if (!live) { live = document.createElement('p'); live.id = 'skillLive'; $('track').after(live); } live.textContent = '固有能力：待機中'; let order = $('raceOrder'); if (!order) { order = document.createElement('div'); order.id = 'raceOrder'; order.className = 'raceOrder'; live.after(order); } updateRaceOrder(racers,pos); $('raceSetup').hidden=true; $('raceControls').hidden=!tactical; $('backSelect').hidden=true; $('raceView').scrollIntoView({block:'start',behavior:'instant'}); for (const word of ['3', '2', '1', 'START!']) {
     banner.textContent = word;
     await new Promise(r => setTimeout(r, word === 'START!' ? 450 : 700));
 } banner.hidden = true; $('track').classList.add('running'); $('message').textContent = '各馬一斉にスタート！'; let tick = 0; let lastPhase = '';
@@ -2635,7 +2637,8 @@ $('race').onclick = async () => { if (busy)
 
     if (winner === 0) {
         state.wins++;
-        state.money += [1000,2000,3500,5000][grade];
+        const prize = grade===0 ? normalPrizes[oldRank] : [0,2000,3500,5000][grade];
+        state.money += prize;
         state.streak++;
         state.best = Math.max(state.best, state.streak);
         h.wins++; h.trophies[grade]++; h.bond=Math.min(100,Math.round(((Number(h.bond)||0)+[5,8,12,20][grade])*10)/10);
@@ -2668,7 +2671,7 @@ $('race').onclick = async () => { if (busy)
     const result = $('raceResult');
     result.className = 'raceResult' + (winner === 0 ? ' win' : '');
     result.innerHTML = '<h2>' + (winner === 0 ? '🏆 勝利！' : 'FINISH — 敗北') + '</h2><p>優勝：' + esc(name(racers[winner])) + '</p><p>' + esc(winner === 0 ? (wasOwned ? '次のレースに挑戦できます。' : '保持馬に登録されました。') : '次のレースに挑戦しよう。') + '</p>';
-    if(winner===0||demotion){const p=document.createElement('p');p.textContent=winner===0?`賞金 +${[1000,2000,3500,5000][grade]} G ／ 親密度 +${[5,8,12,20][grade]}（上限100）`:demotion;result.append(p);}
+    if(winner===0||demotion){const p=document.createElement('p');p.textContent=winner===0?`賞金 +${grade===0 ? normalPrizes[oldRank] : [0,2000,3500,5000][grade]} G ／ 親密度 +${[5,8,12,20][grade]}（上限100）`:demotion;result.append(p);}
     if (promotion) {
         const notice = document.createElement('p');
         notice.className = 'rankUp';
