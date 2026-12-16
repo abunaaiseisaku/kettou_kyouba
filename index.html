@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="血統競馬">
 <meta name="theme-color" content="#123b2a">
-<title>血統競馬 Ver.109.0</title>
+<title>血統競馬 Ver.110.0</title>
 <style>
     * {
         box-sizing:border-box
@@ -670,7 +670,7 @@ body{background:radial-gradient(ellipse at 50% 0,#28523b 0,transparent 55%),repe
 .saleRow button{font-size:14px;padding:9px;min-width:98px}.saleRow button:disabled{opacity:1;background:#e1d9c4;color:#73501c;border-color:#cabc9c}
 #saleDialog{width:min(93vw,430px);background:#112f24;color:#fff7e5;border:1px solid #d9bb76;border-radius:16px;padding:18px;max-height:90dvh;overflow:auto;overflow-wrap:anywhere}
 #saleDialog::backdrop{background:#06120cda}#saleDialog h2{margin:0 0 10px}#salePreview{width:100%;height:170px;display:block;border-radius:9px;margin-bottom:9px}#saleName,#saleDialog b{color:#ffe099}#saleDialog p{font-size:14px}#saleDialog button{flex:1;padding:10px 2px}#saleCancel{background:#234b39;color:#fff}#saleWarning{color:#ffccab}
-</style>
+#wakeList summary,#wakeStatus,.wakeRow b{font-weight:bold;color:#ffe3a0}#wakeList summary{cursor:pointer;padding:6px}#wakeRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:8px}.wakeRow{background:#102e21;padding:10px;border-radius:8px;font-size:14px}.wakeRow small{display:block;font-size:13px}.wakeRow.hit{outline:2px solid #ffd46b;background:#3a4424}#wakeStatus{margin:0 0 10px}</style>
     <main>
         <header class="hero">
         <div class="brandMark" aria-hidden="true">♞</div><div class="brandText"><small>BREED • RACE • EVOLVE</small><h1>血統競馬</h1><p>勝利を重ね、伝説の血統へ。</p></div><div class="heroMoney"><small>所持金</small><strong id="headerMoney">0 G</strong></div>
@@ -758,10 +758,10 @@ body{background:radial-gradient(ellipse at 50% 0,#28523b 0,transparent 55%),repe
             <h2>交配する牡馬・牝馬を1頭ずつ選択</h2>
             <p id="breedStatus">
             </p>
-            <div class="cards" id="breeding">
+            <details class="panel" id="wakeList"><summary>覚醒の組み合わせを見る（全15種）</summary><p>左右の能力を別々の親が持つと必ず覚醒します。父母は逆でもOK。複数成立すると全て覚醒し、材料の能力は子に残りません。</p><div id="wakeRows"></div></details><div class="cards" id="breeding">
             </div>
             <div class="panel">
-                <label for="inheritLock">確定継承（1項目）</label><select id="inheritLock" style="width:100%;margin:8px 0"></select><p id="inheritHint"></p><button id="breed">選択した2匹を交配</button>
+                <p id="wakeStatus" role="status"></p><label for="inheritLock">確定継承（1項目）</label><select id="inheritLock" style="width:100%;margin:8px 0"></select><p id="inheritHint"></p><button id="breed">選択した2匹を交配</button>
                 <p id="breedResult" aria-live="polite">
                 </p><small>レア馬由来の固有能力も親ごとに各50%で継承。同じ種類のレア馬として生まれた場合は、その種類の固有能力を必ず持ちます。指定した能力値1項目は確定継承。残りは親のどちらかから50%で継承。各能力に通常8%、大1%、超0.1%、神話0.01%の変異。両親は交配後も現役。交配は各馬生涯1回のみ。殿堂入りでも交配権は復活しません。</small>
             </div>
@@ -787,7 +787,7 @@ body{background:radial-gradient(ellipse at 50% 0,#28523b 0,transparent 55%),repe
         <p id="careLimit"></p><div class="toolbar careActions"><button data-care="pet">♡ なでる</button><button data-care="feed">🥕 ニンジン</button><button data-care="brush">✦ ブラッシング</button></div>
         <small>ふれあいとレースで親密度が上昇。MAXで金のハートバッジを獲得！</small>
     </div></div>
-</section></div><footer class="gameFooter"><details class="panel" id="backupPanel"><summary>セーブ管理（バックアップ・復元）</summary><p id="previousInfo"></p><button id="previousRestore" hidden>前回の控えから復元</button><p>自動バックアップは同じ保存先に1回分だけ残ります。端末外にもファイル保存してください。</p><p>プライベートブラウズを閉じる前にコードまたはファイルを保存してください。</p><button id="backupMake">セーブコード発行</button> <button id="backupCopy">コピー</button> <button id="backupFile">ファイル保存</button><textarea id="backupOut" readonly rows="3" style="width:100%" placeholder="発行したコード"></textarea><textarea id="backupIn" rows="3" style="width:100%" placeholder="復元するコードを貼り付け"></textarea><button id="backupRestore">コードから復元</button><p>ファイルから復元：<input id="backupPick" type="file" accept=".txt,.json,text/plain,application/json"></p><p id="backupNotice" role="status"></p></details><small>血統競馬 • Ver.109.0</small></footer></main>
+</section></div><footer class="gameFooter"><details class="panel" id="backupPanel"><summary>セーブ管理（バックアップ・復元）</summary><p id="previousInfo"></p><button id="previousRestore" hidden>前回の控えから復元</button><p>自動バックアップは同じ保存先に1回分だけ残ります。端末外にもファイル保存してください。</p><p>プライベートブラウズを閉じる前にコードまたはファイルを保存してください。</p><button id="backupMake">セーブコード発行</button> <button id="backupCopy">コピー</button> <button id="backupFile">ファイル保存</button><textarea id="backupOut" readonly rows="3" style="width:100%" placeholder="発行したコード"></textarea><textarea id="backupIn" rows="3" style="width:100%" placeholder="復元するコードを貼り付け"></textarea><button id="backupRestore">コードから復元</button><p>ファイルから復元：<input id="backupPick" type="file" accept=".txt,.json,text/plain,application/json"></p><p id="backupNotice" role="status"></p></details><small>血統競馬 • Ver.110.0</small></footer></main>
     <div id="birthOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="birthTitle">
         <div class="birthBox"><small>BREEDING CEREMONY</small>
             <h2 id="birthTitle">血統の継承</h2>
@@ -868,6 +868,35 @@ const skillDefs = {
 const skillVisuals = {
  wind:['#37d8a0','風の紋章'],rocket:['#ff9b35','噴進の紋章'],stamina:['#49ed82','無限の紋章'],fight:['#ff5263','闘志の紋章'],king:['#ffd45f','王冠の紋章'],kick:['#bc78ff','鬼脚の紋章'],calm:['#71e8ff','氷晶の紋章'],distance:['#569fff','羅針の紋章'],miracle:['#ff85d7','奇跡の紋章'],god:['#a5eaff','迅雷の紋章'],swift:['#9cfaff','翼脚の紋章'],phoenix:['#ff873b','不死鳥の紋章'],divine:['#fff3a1','神域の紋章'],absolute:['#ffcf48','覇王の紋章'],reverse:['#d695ff','逆転の紋章'],sunrun:['#ffb23f','太陽の紋章'],underlord:['#b875f3','冥界の紋章'],skywing:['#c7eaff','天翼の紋章'],thunderjudge:['#ffe86a','神雷の紋章']
 };
+const extraAwaken=[
+ ['wind','rocket','blitz','電光石火','最初の8%は速度＋45%、その後は序盤終了まで＋24%','#ffb847','閃光','bolt',p=>p<.08?.45:p<.25?.24:0],
+ ['wind','king','gale','風の覇者','序盤は速度＋20%、中盤以降は1位で＋12%','#6aeac6','疾風王','crown',(p,n)=>p<.25?.20:n===1?.12:0],
+ ['rocket','distance','express','超特急','最初の10%は速度＋30%、以降は得意距離で＋15%','#78caff','特急','rocket',(p,n,match)=>p<.1?.30:match?.15:0],
+ ['distance','stamina','voyage','千里行','疲労による減速を40%軽減、得意距離で速度＋16%','#74ed87','千里','compass',(p,n,match)=>match?.16:0],
+ ['distance','calm','focus','明鏡止水','速度が安定。得意距離で速度＋15%、他の距離でも＋5%','#91efff','水鏡','snow',(p,n,match)=>match?.15:.05],
+ ['stamina','kick','endure','無限の末脚','疲労による減速を35%軽減、終盤は速度＋28%','#bb9aff','末脚','infinity',p=>p>=.65?.28:0],
+ ['fight','miracle','rally','起死回生','4位以下で速度＋15%。終盤は2位以下で＋32%に上昇','#ff7797','再起','heart',(p,n)=>p>=.65&&n>=2?.32:n>=4?.15:0],
+ ['fight','god','pursuit','神追い','速度＋12%、3位以下なら＋24%','#ff996c','追撃','flame',(p,n)=>n>=3?.24:.12],
+ ['god','king','throne','天下無双','速度＋12%、1位なら＋22%','#ffdf75','天下','sun',(p,n)=>n===1?.22:.12],
+ ['calm','miracle','tactician','神算鬼謀','速度が安定。終盤は速度＋12%、2位以下なら＋28%','#ecc0ff','軍師','star',(p,n)=>p<.65?0:n>=2?.28:.12]
+];
+const extraEffects=new Map();
+for(const [x,y,k,title,desc,color,mark,icon,boost] of extraAwaken){
+ awaken.push([x,y,k]);skillDefs[k]=[title,desc];skillVisuals[k]=[color,mark+'の紋章'];
+ extraEffects.set(k,{icon,boost});
+}
+function matchingAwaken(a,b){
+ const owns=(h,k)=>h?.skills?.includes(k);
+ return awaken.filter(([x,y])=>owns(a,x)&&owns(b,y)||owns(a,y)&&owns(b,x));
+}
+function renderAwaken(pair){
+ const hits=pair.length===2&&validPair()?matchingAwaken(...pair):[];
+ $('wakeStatus').textContent=pair.length<2?'親を2頭選ぶと、子の覚醒能力を確認できます。':hits.length?'確定覚醒　'+hits.map(r=>skillDefs[r[2]][0]).join('・'):'この組み合わせでの確定覚醒はありません。';
+ $('wakeRows').innerHTML=awaken.map(r=>{
+ const [x,y,k]=r;
+ return '<div class="wakeRow'+(hits.includes(r)?' hit':'')+'"><b>'+(hits.includes(r)?'✓ ':'')+skillDefs[k][0]+'</b>　'+skillDefs[x][0]+' × '+skillDefs[y][0]+'<small>'+skillDefs[k][1]+'</small></div>'
+ }).join('');
+}
 function randomSkill(exclude = []) {
     const pool = Object.keys(skillDefs).filter(k => !exclude.includes(k) && !Object.hasOwn(rarePowers,k)&&!legendSkills.includes(k) && !awaken.some(x=>x[2]===k));
     return pool.length?pool[rand(0, pool.length - 1)]:undefined;
@@ -897,7 +926,7 @@ function inheritSkills(a, b) {
     const latent = [...ancestral].filter(k=>skillDefs[k]&&!direct.has(k)&&!result.includes(k));
     const add = k => { if(k && !result.includes(k)){result.push(k);} };
     if(latent.length && Math.random()<.10) add(latent[rand(0,latent.length-1)]);
-    const combos = awaken.filter(([x,y])=>((a.skills||[]).includes(x)&&(b.skills||[]).includes(y))||((b.skills||[]).includes(x)&&(a.skills||[]).includes(y)));
+    const combos = matchingAwaken(a,b);
     // Guaranteed cross-awakening takes priority over all other inheritance.
     const guaranteed = [...new Set(combos.map(x=>x[2]))];
     return pruneAwakenedSkills([...guaranteed, ...result.filter(Boolean)]);
@@ -2731,7 +2760,7 @@ function updateGradeOptions(h) {
 function renderInheritance(){
     const el=$('inheritLock'), previous=el.value;
     const pair=[...parents].map(id=>breedPool().find(h=>h.id===id));
-    el.replaceChildren(new Option('指定なし（全項目ランダム）',''));
+    renderAwaken(pair);el.replaceChildren(new Option('指定なし（全項目ランダム）',''));
     if(pair.length===2 && pair.every(Boolean)){
         for(const h of pair) labels.forEach((label,i)=>el.add(new Option(`${name(h)}：${label} ${h.s[i]}`,`${h.id}:${i}`)));
     }
@@ -3380,7 +3409,7 @@ function paint3D(o,t){
  const badgeSize=Math.min(scale*.65,(o.care?.65:1.48)*scale/cols,(o.care?1.05:.80)*scale/rows);
  const spaceX=badgeSize*1.06,spaceY=badgeSize*1.06;
  const baseY=bodyAnchor[1]-(rows-1)*spaceY/2;
- const iconOf={...rareIcons,wind:'wind',rocket:'rocket',stamina:'infinity',fight:'heart',king:'crown',kick:'hoof',calm:'snow',distance:'compass',miracle:'star',god:'bolt',swift:'wing',phoenix:'flame',divine:'orb',absolute:'ring',reverse:'tri',sunrun:'sun',underlord:'moon',skywing:'feather',thunderjudge:'thunder'};
+ const iconOf={...Object.fromEntries(extraAwaken.map(v=>[v[2],v[7]])),...rareIcons,wind:'wind',rocket:'rocket',stamina:'infinity',fight:'heart',king:'crown',kick:'hoof',calm:'snow',distance:'compass',miracle:'star',god:'bolt',swift:'wing',phoenix:'flame',divine:'orb',absolute:'ring',reverse:'tri',sunrun:'sun',underlord:'moon',skywing:'feather',thunderjudge:'thunder'};
  function drawIcon(kind,cx,cy,s,col){
   const line=w=>{c.lineWidth=Math.max(1.4,s*w);c.strokeStyle=col;c.lineCap='round';c.lineJoin='round';};
   const fill=f=>{c.fillStyle=f||col;};
@@ -3529,8 +3558,13 @@ $('race').onclick = async () => { if (busy)
     const has = k => skills.includes(k);
     const place = 1 + previousPlaces.indexOf(i);
     if (has('stamina')) fatigue *= .8; if(has('phoenix')&&fatigue>0) fatigue*=.2; if(has('underlord')) fatigue*=.5;
-    let pace = (.65 + base / 75) * (1 - fatigue) * (r.type === d ? 1.08 : 1) * ((has('calm')||has('absolute')) ? 1 + (noise[i]-1)*.25 : noise[i]) * ((has('calm')||has('absolute')) ? .985 + Math.random()*.03 : .94 + Math.random()*.12); pace *= 1 + (p < .2 ? pow / 500 : p > .75 ? guts / 450 : intel / 900); const active = skills.filter(k => rarePowers[k]?.test(p,place,d,r,ground) ?? ({wind:p<.25, rocket:p<.08, stamina:p>.35, fight:place>=4, king:place===1, kick:p>=.65, calm:true, distance:r.type===d, miracle:p>=.65&&place===5, god:true,swift:p<.25||p>=.65,phoenix:true,divine:true,absolute:true,reverse:p>=.65,sunrun:p<.25,underlord:true,skywing:p>=.65,thunderjudge:true})[k]);
-    const boosts = {wind:.15, rocket:.25, fight:.10, king:.05, kick:.20, distance:.10, miracle:.30, god:.10,swift:.40,phoenix:place>=2?.30:.15,divine:p<.25?.50:.25,absolute:place===1?.30:.10,reverse:place>=2?.60:.20,sunrun:.35,underlord:.12,skywing:.40,thunderjudge:p>=.65?.35:.20};
+    const stableSpeed=has('calm')||has('absolute')||has('focus')||has('tactician');
+    if(fatigue>0&&has('voyage'))fatigue*=.60;
+    if(fatigue>0&&has('endure'))fatigue*=.65;
+    const extraBoost={};
+    for(const k of skills)if(extraEffects.has(k))extraBoost[k]=extraEffects.get(k).boost(p,place,r.type===d);
+    let pace = (.65 + base / 75) * (1 - fatigue) * (r.type === d ? 1.08 : 1) * (stableSpeed ? 1 + (noise[i]-1)*.25 : noise[i]) * (stableSpeed ? .985 + Math.random()*.03 : .94 + Math.random()*.12); pace *= 1 + (p < .2 ? pow / 500 : p > .75 ? guts / 450 : intel / 900); const active = skills.filter(k => extraEffects.has(k)?(extraBoost[k]>0||['focus','tactician'].includes(k)||p>.35&&['voyage','endure'].includes(k)):rarePowers[k]?.test(p,place,d,r,ground) ?? ({wind:p<.25, rocket:p<.08, stamina:p>.35, fight:place>=4, king:place===1, kick:p>=.65, calm:true, distance:r.type===d, miracle:p>=.65&&place===5, god:true,swift:p<.25||p>=.65,phoenix:true,divine:true,absolute:true,reverse:p>=.65,sunrun:p<.25,underlord:true,skywing:p>=.65,thunderjudge:true})[k]);
+    const boosts = {...extraBoost,wind:.15, rocket:.25, fight:.10, king:.05, kick:.20, distance:.10, miracle:.30, god:.10,swift:.40,phoenix:place>=2?.30:.15,divine:p<.25?.50:.25,absolute:place===1?.30:.10,reverse:place>=2?.60:.20,sunrun:.35,underlord:.12,skywing:.40,thunderjudge:p>=.65?.35:.20};
     pace *= (r.ground===ground?1.08:1-Math.abs(r.ground-ground)*.025);
     pace *= 1 + active.reduce((sum,k)=>sum+(rarePowers[k]?.bonus??boosts[k]??0),0);
     if(i===0&&tactical){
