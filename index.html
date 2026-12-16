@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="血統競馬">
 <meta name="theme-color" content="#123b2a">
-<title>血統競馬 Ver.90.0</title>
+<title>血統競馬 Ver.92.0</title>
 <style>
     * {
         box-sizing:border-box
@@ -611,7 +611,7 @@
 #hallCeremony{position:fixed;inset:0;z-index:99999;width:100%;max-height:none;height:100%;box-sizing:border-box;border:0;border-radius:0;overflow:auto;padding: max(24px,env(safe-area-inset-top)) 16px 32px;}#hallCeremony[hidden]{display:none!important}#hallCeremony .hallReveal{max-width:520px;margin:auto;position:relative}#hallCanvas{height:clamp(180px,48vw,300px)}
 .legendRecruit{margin:16px 0;padding:16px;border:2px solid #e7c67d;border-radius:16px;text-align:center;background:radial-gradient(ellipse,#665020,#17271e);color:#ffe5a0;animation:legendReveal .7s ease-out both}.legendRecruit canvas{display:block;width:100%;max-width:480px;margin:auto;border-radius:12px}.legendRecruit strong{font-size:1.3rem}@keyframes legendReveal{from{opacity:0;transform:scale(.85);filter:brightness(2)}to{opacity:1;transform:scale(1);filter:brightness(1)}}@media(prefers-reduced-motion:reduce){.legendRecruit{animation:none}}
 
-/* Ver.90 — Turf & Gold, responsive racing clubhouse */
+/* Ver.92 — Turf & Gold, responsive racing clubhouse */
 :root{--cream:#fff8e7;--ink:#26382b;--gold:#e7c67d;--edge:#78623d;--muted:#c6d3c3;--green:#123b2a}
 body{background:radial-gradient(ellipse at 50% 0,#28523b 0,transparent 55%),repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 9px),#0c281d;color:#f7efda;line-height:1.55}main{max-width:1100px;padding:16px clamp(10px,2.5vw,26px) 28px}button,select,input,textarea{max-width:100%;font-size:16px}button,select{min-height:44px;touch-action:manipulation}button{background:linear-gradient(#f8e6ab,#d5af58);border:1px solid #e6cb8e;box-shadow:inset 0 1px #fff9,0 2px 3px #0003;font-weight:800}button:disabled{opacity:.52;filter:saturate(.45)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dca834;outline-offset:2px}textarea{font:inherit;color:#f9f0d9;background:#102c20;border:1px solid #8c7a50;border-radius:9px;padding:10px;margin:8px 0;resize:vertical}select{overflow:hidden;text-overflow:ellipsis}section{min-width:0}section>h2,.sectionHead h2{font-family:"Yu Mincho",Georgia,serif;color:#ffe5a3;font-size:clamp(20px,4.9vw,27px);letter-spacing:.045em;border:0;margin:21px 0 12px;padding:0}section>h2::before,.sectionHead h2::before{content:"◆";font-size:.55em;vertical-align:middle;color:#e7c67d;margin-right:8px}.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:16px 0 10px}.sectionHead h2{margin:0}.sectionHead h2 small{font:600 13px system-ui;color:#f7e8c6}.secondaryAction{background:#214b35;color:#ffe7ad;border-color:#af9255;padding:7px 12px;box-shadow:none;font-size:14px}.secondaryAction span{display:block;font-size:12px}.filterChip{display:flex;align-items:center;gap:4px;font-size:13px;padding:8px;border:1px solid #9e8755;border-radius:8px;min-height:44px}.filterChip input{width:18px;height:18px}#rerollNotice:not(:empty){display:block;margin-bottom:8px}
 .hero{display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:84px;padding:13px 17px;border:1px solid #c7a65e;border-radius:14px;background:radial-gradient(ellipse at top left,#346a44,transparent 60%),linear-gradient(110deg,#0d3423,#102b1e);box-shadow:inset 0 0 0 3px #e7c67d13,0 3px 10px #0005}.hero::after{content:none}.brandMark{font-size:49px;line-height:1;color:#efd28c;text-shadow:0 2px 2px #0008}.brandText{flex:1;min-width:0}.hero h1{font-size:clamp(26px,5vw,44px);letter-spacing:.06em;line-height:1.2;text-shadow:0 2px 2px #0007;white-space:nowrap}.hero small{font-size:9px;letter-spacing:.08em}.hero p{font-size:12px;margin:4px 0 0}.heroMoney{flex-shrink:0;text-align:right;background:#10271d;border:1px solid #aa8d4d;border-radius:10px;padding:7px 11px;max-width:46%;overflow-wrap:anywhere}.heroMoney small{display:block;color:#e6d7ad}.heroMoney strong{font-size:clamp(14px,3.9vw,22px);color:#ffe4a0;font-variant-numeric:tabular-nums;line-height:1.15}
@@ -631,6 +631,8 @@ body{background:radial-gradient(ellipse at 50% 0,#28523b 0,transparent 55%),repe
 .raceOrder span.finished{border-color:#d5b367}.raceOrder span.finished:after{content:"  ✓";color:#e8c977}
 
 .dexSwitch{display:flex;gap:8px;margin:10px 0 16px}.dexSwitch button{flex:1;min-height:48px}.dexSwitch button:not(.active){background:linear-gradient(145deg,#31563e,#183a29);color:#f6e6bb;border-color:#ad9256}.dexSwitch button.active{background:linear-gradient(145deg,#ffe4a0,#c99a3f);color:#25200f;border-color:#ffe6ae}#skillCollectionList .cards{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}#skillCollectionList .horse{padding:9px;text-align:center;min-width:0;overflow-wrap:anywhere}#skillCollectionList .horse p{font-size:12px;margin:5px 0}#pastureCanvas{width:100%;height:clamp(290px,87vw,480px);border:1px solid #c9ab66;border-radius:12px;display:block}#pastureChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;margin:10px 0}.pastureChoice{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #ab9158;border-radius:8px;overflow-wrap:anywhere}.pastureChoice input{width:20px;height:20px;flex:none;accent-color:#bc9c53}#pastureVisit button{font-size:13px;min-height:42px}#pasturePanel details{margin-top:12px}.pastureCamera{display:flex;align-items:center;gap:10px;margin:12px 0}.pastureCamera label{font-weight:bold;white-space:nowrap}.pastureCamera select{flex:1;min-width:0;min-height:44px}.pastureView{position:relative}#pastureTracking{position:absolute;top:12px;left:12px;padding:7px 11px;border:1px solid #d9bd79;border-radius:8px;background:#133d2be8;color:#fff1ca;font-size:13px;max-width:calc(100% - 24px);pointer-events:none}#pastureCanvas{height:clamp(340px,100vw,560px);cursor:pointer;touch-action:pan-y}
+
+#rareReveal{width:min(94vw,510px);max-height:92dvh;overflow:auto;background:radial-gradient(ellipse at 50% 30%,#3e5033,#11291e 70%);color:#fff3d5;border:2px solid #e3c477;border-radius:18px;text-align:center;padding:20px;box-shadow:0 0 38px #e5ba5755}#rareReveal::backdrop{background:#08150fe8}#rareReveal h2{font-size:26px;color:#ffe5a0;margin:6px 0}#rareReveal h3{font-size:22px;margin:8px 0}#rareReveal canvas{display:block;width:100%;height:clamp(180px,60vw,280px);border-radius:12px;border:1px solid #bc9c58}#rareReveal button{width:100%;min-height:48px;margin-top:8px}#rareStage{position:relative;overflow:hidden;border-radius:12px}#rareParticles{position:absolute;inset:0;pointer-events:none;overflow:hidden}#rareParticles i{position:absolute;width:6px;height:6px;background:#fff0a0;border-radius:50%;box-shadow:0 0 9px #ffda73;animation:rareSpark 1.5s ease-out both;top:50%;left:50%;transform:translate(-50%,-50%)}#rareReveal[open] #rareStage{animation:rareArrival .95s ease-out both}@keyframes rareArrival{0%{opacity:0;transform:scale(.8);filter:brightness(3)}100%{opacity:1;transform:scale(1);filter:brightness(1)}}@keyframes rareSpark{0%{opacity:0;transform:translate(0,0) scale(.1)}25%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.25)}}@media(prefers-reduced-motion:reduce){#rareReveal[open] #rareStage,#rareParticles i{animation:none}#rareParticles{display:none}}
 </style>
     <main>
         <header class="hero">
@@ -723,7 +725,7 @@ body{background:radial-gradient(ellipse at 50% 0,#28523b 0,transparent 55%),repe
         <p id="careLimit"></p><div class="toolbar careActions"><button data-care="pet">♡ なでる</button><button data-care="feed">🥕 ニンジン</button><button data-care="brush">✦ ブラッシング</button></div>
         <small>ふれあいとレースで親密度が上昇。MAXで金のハートバッジを獲得！</small>
     </div></div>
-</section><footer class="gameFooter"><details class="panel" id="backupPanel"><summary>セーブ管理（バックアップ・復元）</summary><p>プライベートブラウズを閉じる前にコードまたはファイルを保存してください。</p><button id="backupMake">セーブコード発行</button> <button id="backupCopy">コピー</button> <button id="backupFile">ファイル保存</button><textarea id="backupOut" readonly rows="3" style="width:100%" placeholder="発行したコード"></textarea><textarea id="backupIn" rows="3" style="width:100%" placeholder="復元するコードを貼り付け"></textarea><button id="backupRestore">コードから復元</button><p>ファイルから復元：<input id="backupPick" type="file" accept=".txt,.json,text/plain,application/json"></p><p id="backupNotice" role="status"></p></details><small>血統競馬 • Ver.90.0</small></footer></main>
+</section><footer class="gameFooter"><details class="panel" id="backupPanel"><summary>セーブ管理（バックアップ・復元）</summary><p>プライベートブラウズを閉じる前にコードまたはファイルを保存してください。</p><button id="backupMake">セーブコード発行</button> <button id="backupCopy">コピー</button> <button id="backupFile">ファイル保存</button><textarea id="backupOut" readonly rows="3" style="width:100%" placeholder="発行したコード"></textarea><textarea id="backupIn" rows="3" style="width:100%" placeholder="復元するコードを貼り付け"></textarea><button id="backupRestore">コードから復元</button><p>ファイルから復元：<input id="backupPick" type="file" accept=".txt,.json,text/plain,application/json"></p><p id="backupNotice" role="status"></p></details><small>血統競馬 • Ver.92.0</small></footer></main>
     <div id="birthOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="birthTitle">
         <div class="birthBox"><small>BREEDING CEREMONY</small>
             <h2 id="birthTitle">血統の継承</h2>
@@ -757,6 +759,7 @@ body{background:radial-gradient(ellipse at 50% 0,#28523b 0,transparent 55%),repe
 </dialog>
 <dialog id="cardImageDialog" style="max-width:min(92vw,480px);max-height:92vh;overflow:auto;background:#14221b;color:#fff;border:1px solid #c6a052;border-radius:14px;padding:14px"><h2>馬カード画像</h2><button id="cardLinkCopy" type="button">対戦リンクをコピー</button><img id="cardImagePreview" alt="保存用馬カード" style="width:100%;height:auto;display:block"><p>iPhoneでは共有または画像を長押しして写真に保存できます。</p><a id="cardImageDownload" style="color:#e7c67d" download>PNG保存</a> <button id="cardImageShare" type="button">共有</button> <button type="button" onclick="document.getElementById('cardImageDialog').close()">閉じる</button></dialog>
 <div hidden role="dialog" aria-modal="true" id="hallCeremony" aria-labelledby="hallTitle"><div id="hallConfetti" aria-hidden="true"></div><div class="hallReveal"><div style="font-size:48px">🏆</div><small>HALL OF FAME</small><h2 id="hallTitle">殿堂入り</h2><h3 id="hallName"></h3><canvas id="hallCanvas" aria-label="殿堂入り馬の立体モデル"></canvas><p id="hallReason"></p><p id="hallReward" style="color:#ffe3a0;font-size:28px;font-weight:bold"></p><p id="hallStats"></p><p id="hallValues"></p><button id="hallClose">閉じる</button></div></div>
+<dialog id="rareReveal" aria-labelledby="rareTitle"><small id="rareCategory"></small><h2 id="rareTitle">希少馬獲得！</h2><div id="rareStage"><canvas id="rareCanvas" aria-label="獲得馬の立体モデル"></canvas><div id="rareParticles" aria-hidden="true"></div></div><h3 id="rareName"></h3><p id="rareStats"></p><button id="rareContinue" type="button">次へ</button></dialog>
 <script>
 const $ = id => document.getElementById(id), labels = ['スピード', 'スタミナ', 'パワー', '根性', '賢さ'], types = ['短距離', '中距離', '長距離'], rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
 let busy = false, selected = null, parents = new Set();
@@ -788,7 +791,7 @@ const awaken = [['wind','kick','swift'],['stamina','fight','phoenix'],['god','ro
 const legendSkills=['sunrun','underlord','skywing','thunderjudge'];
 const skillDefs = {
     sunrun:['太陽疾走','序盤の速度 +35%'], underlord:['冥界の覇者','常時速度 +12%・疲労50%軽減'], skywing:['天翔ける翼','終盤の速度 +40%'], thunderjudge:['神雷の裁き','常時速度 +20%・終盤 +35%'],
-    swift:['韋駄天','序盤・終盤速度 +25%'], phoenix:['不死鳥','疲労半減・4位以下速度 +15%'], divine:['神域','常時速度 +15%・序盤さらに +15%'], absolute:['絶対王者','1位で速度 +15%・速度安定'], reverse:['天地逆転','終盤4位以下で速度 +40%'],
+    swift:['韋駄天','序盤・終盤速度 +40%'], phoenix:['不死鳥','疲労80%軽減・常時速度 +15%（2位以下 +30%）'], divine:['神域','常時速度 +25%・序盤 +50%'], absolute:['絶対王者','常時速度 +10%（1位 +30%）・速度安定'], reverse:['天地逆転','終盤速度 +20%（2位以下 +60%）'],
     wind: ['疾風', '序盤の速度 +15%'],
     rocket: ['ロケットスタート', 'スタート時の加速 +25%'],
     stamina: ['無尽蔵', '疲労による減速を20%軽減'],
@@ -2322,6 +2325,24 @@ function playHall(id, newly=false){
  const dialog=$('hallCeremony');dialog.hidden=false;dialog.scrollTop=0;const canvas=$('hallCanvas');requestAnimationFrame(()=>{if(!dialog.hidden)paint3D({canvas,ctx:canvas.getContext('2d'),racers:[model],pos:[0],smooth:[0],distance:1200,preview:true},0);});
 }
 $('hallClose').onclick=()=>{$('hallCeremony').hidden=true;};
+// All special species are celebrated only after the horse has joined the stable.
+function playRareAcquisitions(horses,done=()=>{}){
+ const queue=horses.filter(h=>speciesInfo(h));const dialog=$('rareReveal');let current=null;
+ function next(){
+  current=queue.shift();if(!current){if(dialog.open)dialog.close();done();return;}
+  const h=current,sp=speciesInfo(h),i=species.indexOf(sp);
+  $('rareCategory').textContent=i<5?'RARE HORSE / 希少種':i<12?'BLOODLINE / 血統限定種':'COURSE LIMITED / レース限定馬';
+  $('rareTitle').textContent=sp[1]+' 獲得！';$('rareName').textContent=name(h);
+  $('rareStats').textContent='能力合計 '+h.s.reduce((a,b)=>a+b,0)+' ｜ 第'+(h.gen||1)+'世代 ｜ 保持馬に登録済み';
+  $('rareContinue').textContent=queue.length?'次の獲得馬へ':'閉じる';
+  if(!dialog.open)dialog.showModal();
+  const stage=$('rareStage');stage.style.animation='none';void stage.offsetWidth;stage.style.animation='';
+  $('rareParticles').replaceChildren(...Array.from({length:32},(_,j)=>{const e=document.createElement('i'),a=j*2.39996,r=60+j%7*26;e.style.setProperty('--dx',Math.cos(a)*r+'px');e.style.setProperty('--dy',Math.sin(a)*r+'px');e.style.animationDelay=(j%5*.055)+'s';return e;}));
+  const canvas=$('rareCanvas');requestAnimationFrame(()=>{if(dialog.open&&current===h)paint3D({canvas,ctx:canvas.getContext('2d'),racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);});
+ }
+ $('rareContinue').onclick=next;dialog.oncancel=e=>{e.preventDefault();next();};next();
+}
+
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hall-replay]');if(b)playHall(Number(b.dataset.hallReplay));});
 function hallReplay(h){return state.hall.some(x=>x.id===h.id)?`<button class="hallReplay" data-hall-replay="${h.id}" ${busy?'disabled':''}>🏆 殿堂入り演出を見る</button>`:'';}
 function recordHall(h) {
@@ -2565,7 +2586,7 @@ $('birthDone').onclick = () => {
     busy = false;
     render();
     showTab('select');
-    if(state.hall.some(x=>x.id===child.id))playHall(child.id,true);
+    playRareAcquisitions([child],()=>{if(state.hall.some(x=>x.id===child.id))playHall(child.id,true);});
 };
 $('breed').onclick = () => { if (busy || !validPair())
     return; let [a, b] = [...parents].map(id => breedPool().find(h => h.id === id)); if (!a || !b)
@@ -2691,14 +2712,13 @@ function paint3D(o,t){
  function skillLooks(h,hx,hy,z,y,x){
  const sp=speciesInfo(h);if(sp){for(let j=0;j<5;j++){const a=P(x-.65+j*.29,y+.25+Math.sin(j*2)*.13,z-.50);c.fillStyle=sp[3];c.beginPath();c.arc(a[0],a[1],Math.max(1,unit*.035),0,Math.PI*2);c.fill();}if(['crystal','ghost','nebula','snow','moon','sea'].includes(sp[0])){const a=P(x,y,z-.5);c.strokeStyle=sp[3];c.lineWidth=1.5;c.beginPath();c.ellipse(a[0],a[1],unit*.72,unit*.36,0,0,Math.PI*2);c.stroke();}}
  const owned=(h.skills||[]).filter(k=>skillVisuals[k]);if(!owned.length)return;
- const bodyAnchor=o.care?P(.20,y+.22,0):P(x+.08,y+.10,z-.16);
- const scale=(o.care?unit*1.22:o.preview?unit*.95:unit*(1.02/(1+Math.max(0,z)*.05)));
- const badgeSize=Math.max(12,Math.min(21,scale*.24));
- const cols=owned.length<=3?owned.length:owned.length<=6?3:4;
+ const bodyAnchor=o.care?P(.87,y+.28,0):P(x-.10,y+.06,z-.40);
+ const scale=o.care?unit*1.25:o.pasture||o.preview?unit:unit*1.12/(1+Math.max(0,z)*.075);
+ const cols=owned.length<=3?owned.length:owned.length<=6?3:owned.length<=12?4:5;
  const rows=Math.ceil(owned.length/cols);
- const spaceX=badgeSize*2.30, spaceY=badgeSize*2.18;
- const totalW=(cols-1)*spaceX, totalH=(rows-1)*spaceY;
- const baseX=bodyAnchor[0]-totalW/2, baseY=bodyAnchor[1]-totalH/2;
+ const badgeSize=Math.min(scale*.65,(o.care?.65:1.48)*scale/cols,(o.care?1.05:.80)*scale/rows);
+ const spaceX=badgeSize*1.06,spaceY=badgeSize*1.06;
+ const baseY=bodyAnchor[1]-(rows-1)*spaceY/2;
  const iconOf={wind:'wind',rocket:'rocket',stamina:'infinity',fight:'heart',king:'crown',kick:'hoof',calm:'snow',distance:'compass',miracle:'star',god:'bolt',swift:'wing',phoenix:'flame',divine:'orb',absolute:'ring',reverse:'tri',sunrun:'sun',underlord:'moon',skywing:'feather',thunderjudge:'thunder'};
  function drawIcon(kind,cx,cy,s,col){
   const line=w=>{c.lineWidth=Math.max(1.4,s*w);c.strokeStyle=col;c.lineCap='round';c.lineJoin='round';};
@@ -2727,24 +2747,14 @@ function paint3D(o,t){
   }
  }
  function badge(px,py,col,kind){
-  const r=badgeSize;
-  c.save();
-  c.translate(px,py);
-  c.fillStyle='rgba(255,248,233,.92)';
-  c.strokeStyle=col;
-  c.lineWidth=Math.max(1.6,r*.12);
-  c.beginPath();
-  c.roundRect(-r,-r,r*2,r*2,r*.55);
-  c.fill();
-  c.stroke();
-  c.fillStyle='rgba(16,42,30,.12)';
-  c.beginPath();
-  c.roundRect(-r*.74,-r*.74,r*1.48,r*1.48,r*.38);
-  c.fill();
-  drawIcon(kind,0,0,r*.95,col);
+  c.save();c.translate(px,py);
+  // Only the emblem: no frame, no tile. A subtle contrasting outline keeps it legible on pale coats.
+  c.shadowColor='#142019';c.shadowBlur=Math.max(1,badgeSize*.13);c.shadowOffsetX=0;c.shadowOffsetY=0;
+  drawIcon(kind,0,0,badgeSize,col);
+  c.shadowBlur=Math.max(1,badgeSize*.09);c.shadowColor=col;drawIcon(kind,0,0,badgeSize,col);
   c.restore();
  }
- owned.forEach((k,idx)=>{const row=Math.floor(idx/cols),col=idx%cols;const px=baseX+col*spaceX, py=baseY+row*spaceY;badge(px,py,skillVisuals[k][0],iconOf[k]||'star');});
+ owned.forEach((k,idx)=>{const row=Math.floor(idx/cols),col=idx%cols,n=Math.min(cols,owned.length-row*cols);badge(bodyAnchor[0]+(col-(n-1)/2)*spaceX,baseY+row*spaceY,skillVisuals[k][0],iconOf[k]||'star');});
 }
  function bondBadge(x,y,z){const a=P(x,y,z),r=Math.max(4,unit*.13);c.save();c.translate(...a);c.fillStyle='#c28b25';c.strokeStyle='#fff0b0';c.lineWidth=Math.max(1,r*.14);c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();c.stroke();c.fillStyle='#fff5cf';c.beginPath();c.moveTo(0,r*.53);c.bezierCurveTo(-r*1.1,-r*.2,-r*.55,-r*.8,0,-r*.32);c.bezierCurveTo(r*.55,-r*.8,r*1.1,-r*.2,0,r*.53);c.fill();c.restore();}
  if(o.care){
@@ -2753,17 +2763,17 @@ function paint3D(o,t){
  const pet=o.action==='pet'?react:0,feed=o.action==='feed'?react:0,brush=o.action==='brush'?react:0;
  const y=1.12+.012*Math.sin(t/650), nod=-.22*pet-.40*feed, hx=.94+.18*feed,hy=y+.87+nod, blink=Math.max(pet,Math.pow(Math.max(0,Math.cos(t/690)),80));
  const sh=P(0,0,0);c.fillStyle='#263d2855';c.beginPath();c.ellipse(sh[0],sh[1],unit*.67,unit*.19,0,0,Math.PI*2);c.fill();
- for(const z of [-.32,.32]){ell(-.65,.58,z,.13,.49,.11,coat);ell(-.65,.10,z,.13,.09,.11,lookSkills.has('kick')?'#ad62ff':'#44352e');}
+ for(const z of [-.32,.32]){ell(-.65,.58,z,.13,.49,.11,coat);ell(-.65,.10,z,.13,.09,.11,'#44352e');}
  if(L.kind===3)wings(0,y,0,1);
  ell(0,y,0,.94,L.kind===2?.60:.51,L.kind===2?.51:.43,coat);
  if(L.kind===3)wings(0,y,0,-1);
- for(const z of [-.32,.32]){ell(.63,.61,z,.12,.51,.105,coat);ell(.66,.10,z,.13,.09,.11,lookSkills.has('kick')?'#ad62ff':'#44352e');}
+ for(const z of [-.32,.32]){ell(.63,.61,z,.12,.51,.105,coat);ell(.66,.10,z,.13,.09,.11,'#44352e');}
  ell(.53,y+.40+nod*.4,0,.32,.60,.30,coat,-.38);
  const outfit=dresses[racers[0].dress];if(outfit){ell(.66,y+.22+nod*.15,0,.30,.18,.34,outfit[1],-.25);poly([[.94,y+.27,0],[.87,y-.12,-.19],[.87,y-.12,.19]],outfit[1]);if(![0,1,5,6,7,8].includes(racers[0].dress))line([.88,y+.12,-.22],[.88,y+.12,.22],'#f5d788',3);}
  for(const z of [-.24,.24]){let wiggle=.04*Math.sin(t/120)*brush+.05*pet;ell(hx-.12,hy+.35,z*(1+wiggle),.105,.24,.105,coat);ell(hx-.015,hy+.37,z*(1+wiggle),.035,.15,.06,'#c69482');}
  ell(hx,hy,0,.43,.37,.36,coat);ell(hx+.27,hy-.13,0,.22,.20,.29,coat);
- ell(hx+.08,hy+.30,0,.23,.12,.25,mane);if(lookSkills.has('god'))for(let j=-1;j<=1;j++)ell(hx+.16,hy+.35,j*.12,.14,.04,.035,'#9ceeff');
- for(const z of [-.245,.245]){ell(hx+.32,hy+.065,z,.065,.105*(1-.94*blink),.079,lookSkills.has('calm')?'#71e8ff':L.eye||'#241b18');if(blink<.55)ell(hx+.38,hy+.10,z-.018,.018,.032,.024,'#ffffff');}
+ ell(hx+.08,hy+.30,0,.23,.12,.25,mane);
+ for(const z of [-.245,.245]){ell(hx+.32,hy+.065,z,.065,.105*(1-.94*blink),.079,L.eye||'#241b18');if(blink<.55)ell(hx+.38,hy+.10,z-.018,.018,.032,.024,'#ffffff');}
  crest(L,hx,hy,0);
  accessories(racers[0],hx,hy,0,y,0);
  skillLooks(racers[0],hx,hy,0,y,0);
@@ -2773,7 +2783,7 @@ function paint3D(o,t){
  const silks=['#e8c45b','#dc5353','#58a9df','#f3f0df','#a77bd9'];
  const drawOrder=Array.from({length:racers.length},(_,i)=>i);if(o.pasture)drawOrder.sort((a,b)=>(o.animals[b].z*.48+o.animals[b].x*.10)-(o.animals[a].z*.48+o.animals[a].x*.10));else drawOrder.reverse();
  for(const i of drawOrder){pastureIndex=i;const lookSkills=new Set(racers[i].skills||[]), animal=o.pasture?o.animals[i]:null;const galloping=o.pasture?animal.moving:running&&pos[i]<100;let x=o.pasture?0:(smooth[i]-cameraProgress)*distance/100*.12,z=(o.care||o.preview)?0:1+i*1.8;if(x<-18||x>18)continue;if(o.pasture){const q=P(0,0,0);if(q[0]<-unit*3||q[0]>w+unit*3||q[1]<-unit*2||q[1]>h+unit*4)continue;}const phase=o.pasture?animal.phase:t/85+i;let L=legendLook(racers[i]),coat=L.coat||coats[racers[i].coat??0][1],a=galloping?Math.sin(phase):0,b=galloping?Math.cos(phase):0,y=1.15+(galloping?(o.pasture&&!animal.trot?.035:.10)*Math.sin(phase-.6):o.pasture||o.care?.012*Math.sin(t/650):0);const shadow=P(x,0,z);c.fillStyle='#263d2855';c.beginPath();c.ellipse(shadow[0],shadow[1],unit*1.1,unit*.17,0,0,Math.PI*2);c.fill();
- const leg=(dx,dz,offset)=>{const front=dx>0, cycle=(((o.pasture?animal.phase/(2*Math.PI):t/530+i*.13)+offset)%1+1)%1;let reach=0,lift=0;if(galloping){if(cycle<.43){reach=.39-.78*cycle/.43;}else{let q=(cycle-.43)/.57;reach=-.39+.78*(q*q*(3-2*q));lift=.43*Math.sin(Math.PI*q);}if(o.pasture&&!animal.trot){reach*=.57;lift*=.42;}}const hip=[x+dx,y-.12,z+dz],hoof=[x+dx+reach+(!galloping&&!front?-.10:0),.09+lift,z+dz];const vx=hoof[0]-hip[0],vy=hoof[1]-hip[1],len=Math.hypot(vx,vy)||1;const bend=Math.sqrt(Math.max(.002,.56*.56-len*len/4));const sign=front?-1:1;const knee=!galloping?[hip[0]+(front?0:.12),hip[1]*.53,z+dz]:[(hip[0]+hoof[0])/2+sign*(-vy/len)*bend,(hip[1]+hoof[1])/2+sign*(vx/len)*bend,z+dz];const segment=(A,B,r1,r2,col)=>{const u=P(...A),v=P(...B),k=o.pasture?unit:unit*1.12/(1+(z+dz)*.075),ang=Math.atan2(v[1]-u[1],v[0]-u[0])+Math.PI/2, nx=Math.cos(ang)*k,ny=Math.sin(ang)*k;c.beginPath();c.moveTo(u[0]+nx*r1,u[1]+ny*r1);c.lineTo(v[0]+nx*r2,v[1]+ny*r2);c.lineTo(v[0]-nx*r2,v[1]-ny*r2);c.lineTo(u[0]-nx*r1,u[1]-ny*r1);c.closePath();c.fillStyle=col;c.fill();};segment(hip,knee,front?.105:.16,.065,coat);segment(knee,hoof,.065,.045,coat);ell(...knee,.067,.07,.065,coat);ell(hoof[0]+.035,hoof[1],hoof[2],.095,.065,.075,lookSkills.has('kick')?'#ad62ff':'#44352e');};leg(-.65,.30,0);leg(.65,.30,.38);if(L.kind===3)wings(x,y,z,1);ell(x,y,z,.94,L.kind===2?.60:.52,L.kind===2?.51:.42,coat);if(L.kind===3)wings(x,y,z,-1);const elapsed=t-(o.actionStart??-10000), react=o.care&&elapsed>=0&&elapsed<1800?Math.sin(Math.PI*elapsed/1800):0;
+ const leg=(dx,dz,offset)=>{const front=dx>0, cycle=(((o.pasture?animal.phase/(2*Math.PI):t/530+i*.13)+offset)%1+1)%1;let reach=0,lift=0;if(galloping){if(cycle<.43){reach=.39-.78*cycle/.43;}else{let q=(cycle-.43)/.57;reach=-.39+.78*(q*q*(3-2*q));lift=.43*Math.sin(Math.PI*q);}if(o.pasture&&!animal.trot){reach*=.57;lift*=.42;}}const hip=[x+dx,y-.12,z+dz],hoof=[x+dx+reach+(!galloping&&!front?-.10:0),.09+lift,z+dz];const vx=hoof[0]-hip[0],vy=hoof[1]-hip[1],len=Math.hypot(vx,vy)||1;const bend=Math.sqrt(Math.max(.002,.56*.56-len*len/4));const sign=front?-1:1;const knee=!galloping?[hip[0]+(front?0:.12),hip[1]*.53,z+dz]:[(hip[0]+hoof[0])/2+sign*(-vy/len)*bend,(hip[1]+hoof[1])/2+sign*(vx/len)*bend,z+dz];const segment=(A,B,r1,r2,col)=>{const u=P(...A),v=P(...B),k=o.pasture?unit:unit*1.12/(1+(z+dz)*.075),ang=Math.atan2(v[1]-u[1],v[0]-u[0])+Math.PI/2, nx=Math.cos(ang)*k,ny=Math.sin(ang)*k;c.beginPath();c.moveTo(u[0]+nx*r1,u[1]+ny*r1);c.lineTo(v[0]+nx*r2,v[1]+ny*r2);c.lineTo(v[0]-nx*r2,v[1]-ny*r2);c.lineTo(u[0]-nx*r1,u[1]-ny*r1);c.closePath();c.fillStyle=col;c.fill();};segment(hip,knee,front?.105:.16,.065,coat);segment(knee,hoof,.065,.045,coat);ell(...knee,.067,.07,.065,coat);ell(hoof[0]+.035,hoof[1],hoof[2],.095,.065,.075,'#44352e');};leg(-.65,.30,0);leg(.65,.30,.38);if(L.kind===3)wings(x,y,z,1);ell(x,y,z,.94,L.kind===2?.60:.52,L.kind===2?.51:.42,coat);if(L.kind===3)wings(x,y,z,-1);const elapsed=t-(o.actionStart??-10000), react=o.care&&elapsed>=0&&elapsed<1800?Math.sin(Math.PI*elapsed/1800):0;
  const pet=o.action==='pet'?react:0, feed=o.action==='feed'?react:0, brush=o.action==='brush'?react:0;
  const nod=-.24*pet-.43*feed+.045*brush*Math.sin(t/90), lean=.12*pet+.20*feed;
  ell(x+.52+lean*.4,y+.43+nod*.4,z,.30,.60,.29,coat,-.45+nod*.5);
@@ -2782,10 +2792,10 @@ function paint3D(o,t){
  const hx=x+.99+lean,hy=y+.88+nod+(galloping?.035*Math.sin(t/85+i):o.care?.025*Math.sin(t/800):0);
  ell(hx,hy,z,.46,.34,.32,coat,-.12+nod*.4);
  const ear=pet*.35+brush*.22*Math.sin(t/100);
- ell(hx-.20,hy+.31,z-.12,.105,.23,.10,coat,-.20-ear);ell(hx-.08,hy+.31,z+.15,.10,.22,.10,coat,.10+ear);ell(hx-.18,hy+.35,z-.19,.045,.13,.035,'#c69482',-.20-ear);ell(hx-.14,hy+.26,z,.23,.11,.29,mane,-.15);if(lookSkills.has('god')){for(let j=0;j<4;j++)line([x+.25+j*.10,y+.64+j*.14,z-.23],[x+.40+j*.10,y+.77+j*.14,z-.27],'#9ceeff',Math.max(1.5,unit*.052));}
+ ell(hx-.20,hy+.31,z-.12,.105,.23,.10,coat,-.20-ear);ell(hx-.08,hy+.31,z+.15,.10,.22,.10,coat,.10+ear);ell(hx-.18,hy+.35,z-.19,.045,.13,.035,'#c69482',-.20-ear);ell(hx-.14,hy+.26,z,.23,.11,.29,mane,-.15);
  const blink=o.care?Math.max(pet,Math.pow(Math.max(0,Math.cos(t/690)),80)):0;
- ell(hx+.07,hy+.08,z-.30,.085,.10*(1-.94*blink),.045,lookSkills.has('calm')?'#71e8ff':L.eye||'#241b18');if(blink<.55)ell(hx+.095,hy+.12,z-.345,.028,.033,.016,'#ffffff');
- const tailTip=[x-1.3,y-.25+(galloping?b*.15:o.care?.07*Math.sin(t/480)+.20*brush*Math.sin(t/110)+.12*pet:0),z+.25*brush*Math.sin(t/100)];line([x-.78,y+.1,z],tailTip,mane,unit*.13);if(lookSkills.has('miracle')){const colors=['#ff596e','#ffc845','#57db91','#59aaff','#bb76ff'];colors.forEach((col,j)=>{let a=j/5,b=(j+1)/5;const start=[x-.78,y+.1,z];line(start.map((v,k)=>v+(tailTip[k]-v)*a),start.map((v,k)=>v+(tailTip[k]-v)*b),col,unit*.105);});}
+ ell(hx+.07,hy+.08,z-.30,.085,.10*(1-.94*blink),.045,L.eye||'#241b18');if(blink<.55)ell(hx+.095,hy+.12,z-.345,.028,.033,.016,'#ffffff');
+ const tailTip=[x-1.3,y-.25+(galloping?b*.15:o.care?.07*Math.sin(t/480)+.20*brush*Math.sin(t/110)+.12*pet:0),z+.25*brush*Math.sin(t/100)];line([x-.78,y+.1,z],tailTip,mane,unit*.13);
  leg(-.65,-.30,.14);leg(.65,-.30,.52);
  if(!o.care&&!o.preview){ell(x-.1,y+.36,z,.42,.15,.39,silks[i]);ell(x+.05,y+.76,z,.24,.39,.22,silks[i],-.55);ell(x+.3,y+1.09,z,.20,.22,.20,'#d6a27d');ell(x+.3,y+1.24,z,.23,.15,.23,silks[i]);line([x+.02,y+.65,z-.2],[x+.24,y+.12,z-.34],'#eee8dc',unit*.13);line([x+.18,y+.83,z-.18],[x+.8,y+.75,z-.2],silks[i],unit*.1);}
  crest(L,hx,hy,z);
@@ -2853,9 +2863,9 @@ $('race').onclick = async () => { if (busy)
     $('urge').onclick=()=>{if(!busy||urged||!tactical)return; urged=true; urgeStart=pos[0]/100; urgePower=urgeStart>=.65&&urgeStart<=.82?.18:urgeStart<.65?.07:.12; $('urge').disabled=true; $('urgeHint').textContent=urgePower===.18?'好タイミング！':urgeStart<.65?'早めの追い出し':'遅めの追い出し';}; let timer = setInterval(() => { tick++; let crossed = []; const previous = [...pos], previousPlaces=racePlaces(previous,finishTimes); racers.forEach((r, i) => { if(Number.isFinite(finishTimes[i]))return; let [speed, sta, pow, guts, intel] = r.s, p = pos[i] / 100, weights = [[.39, .12, .25, .12, .12], [.30, .25, .16, .15, .14], [.22, .39, .10, .15, .14]][d]; let base = r.s.reduce((sum, v, j) => sum + v * weights[j], 0); let fatigue = Math.max(0, p - .35) * (100 - sta) * (.004 + d * .003); if(demo?.challenge&&i===1)fatigue=Math.max(0,fatigue); const skills = r.skills || [];
     const has = k => skills.includes(k);
     const place = 1 + previousPlaces.indexOf(i);
-    if (has('stamina')) fatigue *= .8; if(has('phoenix')) fatigue*=.5; if(has('underlord')) fatigue*=.5;
-    let pace = (.65 + base / 75) * (1 - fatigue) * (r.type === d ? 1.08 : 1) * ((has('calm')||has('absolute')) ? 1 + (noise[i]-1)*.25 : noise[i]) * ((has('calm')||has('absolute')) ? .985 + Math.random()*.03 : .94 + Math.random()*.12); pace *= 1 + (p < .2 ? pow / 500 : p > .75 ? guts / 450 : intel / 900); const active = skills.filter(k => ({wind:p<.25, rocket:p<.08, stamina:p>.35, fight:place>=4, king:place===1, kick:p>=.65, calm:true, distance:r.type===d, miracle:p>=.65&&place===5, god:true,swift:p<.25||p>=.65,phoenix:p>.35||place>=4,divine:true,absolute:place===1,reverse:p>=.65&&place>=4,sunrun:p<.25,underlord:true,skywing:p>=.65,thunderjudge:true})[k]);
-    const boosts = {wind:.15, rocket:.25, fight:.10, king:.05, kick:.20, distance:.10, miracle:.30, god:.10,swift:.25,phoenix:place>=4?.15:0,divine:p<.08?.30:.15,absolute:.15,reverse:.40,sunrun:.35,underlord:.12,skywing:.40,thunderjudge:p>=.65?.35:.20};
+    if (has('stamina')) fatigue *= .8; if(has('phoenix')&&fatigue>0) fatigue*=.2; if(has('underlord')) fatigue*=.5;
+    let pace = (.65 + base / 75) * (1 - fatigue) * (r.type === d ? 1.08 : 1) * ((has('calm')||has('absolute')) ? 1 + (noise[i]-1)*.25 : noise[i]) * ((has('calm')||has('absolute')) ? .985 + Math.random()*.03 : .94 + Math.random()*.12); pace *= 1 + (p < .2 ? pow / 500 : p > .75 ? guts / 450 : intel / 900); const active = skills.filter(k => ({wind:p<.25, rocket:p<.08, stamina:p>.35, fight:place>=4, king:place===1, kick:p>=.65, calm:true, distance:r.type===d, miracle:p>=.65&&place===5, god:true,swift:p<.25||p>=.65,phoenix:true,divine:true,absolute:true,reverse:p>=.65,sunrun:p<.25,underlord:true,skywing:p>=.65,thunderjudge:true})[k]);
+    const boosts = {wind:.15, rocket:.25, fight:.10, king:.05, kick:.20, distance:.10, miracle:.30, god:.10,swift:.40,phoenix:place>=2?.30:.15,divine:p<.25?.50:.25,absolute:place===1?.30:.10,reverse:place>=2?.60:.20,sunrun:.35,underlord:.12,skywing:.40,thunderjudge:p>=.65?.35:.20};
     pace *= (r.ground===ground?1.08:1-Math.abs(r.ground-ground)*.025);
     pace *= 1 + active.reduce((sum,k)=>sum+(boosts[k]||0),0);
     if(i===0&&tactical){
@@ -2895,6 +2905,7 @@ $('race').onclick = async () => { if (busy)
     if(demo){let rewardText='';if(demo.challenge&&winner===0){const r=demo.challenge,first=!state.challengeWins.includes(r.nickname);const money=first?r.reward:Math.floor(r.reward*.1);h.legendVictories=[...new Set([...(Array.isArray(h.legendVictories)?h.legendVictories:[]),r.nickname])];const hallEntry=state.hall.find(x=>x.id===h.id);if(hallEntry)hallEntry.legendVictories=[...h.legendVictories];if(first){state.challengeWins.push(r.nickname);if(!state.dresses.includes(r.dress))state.dresses.push(r.dress);}state.money+=money;h.bond=Math.min(100,Math.round(((Number(h.bond)||0)+(first?15:3))*10)/10);rewardText='<p>伝説馬撃破！ 賞金 +'+money.toLocaleString()+' G ／ 親密度 +'+(first?15:3)+(first?' ／ 限定衣装「'+dresses[r.dress][0]+'」獲得':'（再勝利報酬）')+'</p>';log('伝説馬撃破：'+r.nickname+' 賞金 '+money+' G');const acquired=tryRecruitLegend(r);if(acquired){rewardText+='<div class="legendRecruit"><strong>✦ 伝説馬獲得！ ✦</strong><canvas id="recruitPreview" width=480 height=260></canvas><h2>'+esc(name(acquired))+'</h2><p>保持馬に追加されました！</p></div>';}} $('racePhase').textContent='ゴール！';$('message').textContent=(demo.mode||'歴代最強馬決定戦')+'：'+name(racers[winner])+(racers.length===1?' 完走！':' 優勝！');$('raceRank').textContent=historical?'決定戦終了':rank+'着';$('raceResult').innerHTML='<h2>'+ (racers.length===1?'単独走行完了：':'🏆 ')+esc(name(racers[winner]))+'</h2><p>'+ (demo.mode||'歴代最強馬決定戦') +(racers.length===1?' 完走':' 優勝')+'（戦績への影響なし）</p>'+(historical?'':'<p>自分の馬：'+rank+'着 / '+racers.length+'頭</p>')+rewardText; $('raceResult').hidden=false;const recruitCanvas=$('recruitPreview');if(recruitCanvas){const recruited=state.owned[state.owned.length-1];paint3D({canvas:recruitCanvas,ctx:recruitCanvas.getContext('2d'),racers:[recruited],pos:[0],smooth:[0],distance:1200,preview:true},0);}if(!demo.mode)state.nextDistance=rand(0,2);busy=false;render();if(demo.challenge){const retry=document.createElement('button');retry.textContent='同じ伝説馬に再挑戦';retry.style.width='100%';retry.onclick=()=>{if(busy)return;const el=$('challengeHorse');if(!state.owned.some(x=>x.id===h.id))return;el.value=String(h.id);const i=challenges.indexOf(demo.challenge);document.querySelector('[data-challenge="'+i+'"]')?.click();};$('raceResult').append(retry);}return;} state.races++;
     const wasOwned = state.owned.some(x => x.id === h.id);
     const oldRank = rankIndex(h);
+    const rareAcquired=[];
 
     if (winner === 0) {
         state.wins++;
@@ -2909,8 +2920,7 @@ $('race').onclick = async () => { if (busy)
             h.rank = Math.max(oldRank, ranks.reduce((idx,r,i)=>h.streak>=rankRequirement(h,i)?i:idx,0));
             if(h.rank>oldRank) h.rankLosses=0;
         }
-        if (!state.owned.some(x => x.id === h.id))
-            state.owned.push(h);
+        if (!wasOwned){state.owned.push(h);if(speciesInfo(h))rareAcquired.push(h);}
     }
     else {
         state.streak = 0;
@@ -2941,7 +2951,7 @@ $('race').onclick = async () => { if (busy)
         notice.textContent = promotion;
         result.append(notice);
     }
-    if(winner===0){const special=racers.slice(1).find(x=>species.slice(12).some(v=>v[0]===x.species));if(special&&Math.random()<.30){const acquired={...special,id:state.next++,gen:1,parents:[],wins:0,losses:0,streak:0,best:0,rank:0,trophies:[0,0,0,0]};state.owned.push(acquired);const p=document.createElement('p');p.textContent=speciesInfo(acquired)[1]+' 獲得！';result.append(p);log(p.textContent);}}
+    if(winner===0){const special=racers.slice(1).find(x=>species.slice(12).some(v=>v[0]===x.species));if(special&&Math.random()<.30){const acquired={...special,id:state.next++,gen:1,parents:[],wins:0,losses:0,streak:0,best:0,rank:0,trophies:[0,0,0,0]};state.owned.push(acquired);rareAcquired.push(acquired);const p=document.createElement('p');p.textContent=speciesInfo(acquired)[1]+' 獲得！';result.append(p);log(p.textContent);}}
     result.hidden = false;
     state.nextDistance = rand(0,2);
     state.fresh = newCandidates();
@@ -2949,7 +2959,7 @@ $('race').onclick = async () => { if (busy)
     const wasHall=state.hall.some(x=>x.id===h.id);
     busy = false;
     render();
-    if(!wasHall&&state.hall.some(x=>x.id===h.id))playHall(h.id,true);
+    playRareAcquisitions(rareAcquired,()=>{if(!wasHall&&state.hall.some(x=>x.id===h.id))playHall(h.id,true);});
 } }, [125, 165, 220][d]); };
 $('reset').onclick = () => { if (confirm('全記録を消去しますか？')) {
     pastureIds.clear();pastureInitialized=false;pastureMode=false;pastureFollowId=null;pastureScene=null;dexMode='horse';
