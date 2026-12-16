@@ -597,6 +597,9 @@
 
 #track.threeD{position:relative;padding:0;overflow:hidden;background:#73994d}#track.threeD .race3d{display:block;width:100%;height:clamp(210px,56vw,340px)}#track.threeD .lane,#track.threeD .grandstand,#track.threeD .courseRail{display:none}#track.threeD .courseInfo{padding:4px 8px;background:#193326;color:white}
 .care3d{display:block;width:100%;height:clamp(250px,76vw,350px);border-radius:12px}#careArt{width:min(100%,420px)}
+.pick3d{display:block;width:100%;height:clamp(120px,40vw,190px);border-radius:10px;margin:8px 0;pointer-events:none}
+
+#hallCeremony{width:min(94vw,520px);max-height:94dvh;overflow:auto;border:1px solid #e9c56e;border-radius:20px;background:radial-gradient(ellipse at top,#66501f,#101a18 65%);color:#fff;text-align:center;padding:20px;position:relative}#hallCeremony::backdrop{background:#000d}#hallCeremony h2{color:#ffe3a0;font-size:32px;margin:8px 0}#hallCanvas{width:100%;height:220px;border-radius:12px;display:block}#hallCeremony button{width:100%;margin-top:12px}#hallConfetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}#hallConfetti i{position:absolute;top:-20px;width:7px;height:13px;background:#f5d477;animation:hallFall 2.8s ease-in both}@keyframes hallFall{to{transform:translate(35px,90vh) rotate(540deg);opacity:0}}#hallCeremony[open] .hallReveal{animation:hallReveal .9s ease-out both}@keyframes hallReveal{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}.hallReplay{width:100%;margin-top:8px;color:#ffe3a0;border-color:#d5b56c}@media(prefers-reduced-motion:reduce){#hallConfetti i,.hallReveal{animation:none!important}#hallConfetti{display:none}}
 </style>
     <main>
         <header class="hero">
@@ -728,6 +731,7 @@
     <div class="pedScroll"><div class="pedTree" id="pedigreeTree"></div></div>
 </dialog>
 <dialog id="cardImageDialog" style="max-width:min(92vw,480px);max-height:92vh;overflow:auto;background:#14221b;color:#fff;border:1px solid #c6a052;border-radius:14px;padding:14px"><h2>馬カード画像</h2><img id="cardImagePreview" alt="保存用馬カード" style="width:100%;height:auto;display:block"><p>iPhoneでは共有または画像を長押しして写真に保存できます。</p><a id="cardImageDownload" style="color:#e7c67d" download>PNG保存</a> <button id="cardImageShare" type="button">共有</button> <button type="button" onclick="document.getElementById('cardImageDialog').close()">閉じる</button></dialog>
+<dialog id="hallCeremony" aria-labelledby="hallTitle"><div id="hallConfetti" aria-hidden="true"></div><div class="hallReveal"><div style="font-size:48px">🏆</div><small>HALL OF FAME</small><h2 id="hallTitle">殿堂入り</h2><h3 id="hallName"></h3><canvas id="hallCanvas" aria-label="殿堂入り馬の立体モデル"></canvas><p id="hallReason"></p><p id="hallStats"></p><p id="hallValues"></p><button id="hallClose">閉じる</button></div></dialog>
 <script>
 const $ = id => document.getElementById(id), labels = ['スピード', 'スタミナ', 'パワー', '根性', '賢さ'], types = ['短距離', '中距離', '長距離'], rand = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
 let busy = false, selected = null, parents = new Set();
@@ -926,17 +930,31 @@ function openCardImage(id) {
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-card-image]');if(b && tab==='stable' && b.closest('#tab-stable')){e.preventDefault();e.stopPropagation();openCardImage(Number(b.dataset.cardImage));}},true);
 
-function card(h, owned, allowImage=false) { return `<div class="horse ${selected === h.id ? 'selected' : ''}" data-id="${h.id}"><div class="line"><strong>🐎 ${esc(name(h))}</strong><small>第${h.gen}世代</small></div>${!owned&&!allowImage&&state.fresh.includes(h)?`<div style="max-width:180px;margin:auto;background:#f4efe1;border-radius:12px">${careArt(h)}</div>`:""}${rankCard(h)}${skillCard(h)}${traits(h)}<p>${types[h.type]}適性 ｜ 合計 ${h.s.reduce((a, b) => a + b, 0)}</p>${h.s.map((v, i) => `<div class="line"><small>${labels[i]}</small><small>${v}</small></div><div class="bar"><i style="width:${v / (h.mythic?150:120) * 100}%"></i></div>`).join('')}<small>${h.parents.length ? '親: ' + esc(h.parents.join(' × ')) + ' ｜ ' : ''}${h.wins}勝・${h.losses || 0}敗・通常最高${h.best}連勝</small>${`<button type="button" class="pickHorse" ${busy ? 'disabled' : ''}>${selected === h.id ? '選択中 ✓' : 'この馬を選ぶ'}</button>`}${allowImage ? imageButton(h) : ""}${owned ? `<p><label><input type="checkbox" data-parent="${h.id}" ${parents.has(h.id) ? 'checked' : ''} ${busy ? 'disabled' : ''}> 交配候補</label></p>` : ''}</div>`; }
+function card(h, owned, allowImage=false, preview=false) { return `<div class="horse ${selected === h.id ? 'selected' : ''}" data-id="${h.id}"><div class="line"><strong>🐎 ${esc(name(h))}</strong><small>第${h.gen}世代</small></div>${preview?`<canvas class="pick3d" data-preview="${h.id}" aria-label="${esc(name(h))}の立体モデル"></canvas>`:""}${rankCard(h)}${skillCard(h)}${traits(h)}<p>${types[h.type]}適性 ｜ 合計 ${h.s.reduce((a, b) => a + b, 0)}</p>${h.s.map((v, i) => `<div class="line"><small>${labels[i]}</small><small>${v}</small></div><div class="bar"><i style="width:${v / (h.mythic?150:120) * 100}%"></i></div>`).join('')}<small>${h.parents.length ? '親: ' + esc(h.parents.join(' × ')) + ' ｜ ' : ''}${h.wins}勝・${h.losses || 0}敗・通常最高${h.best}連勝</small>${`<button type="button" class="pickHorse" ${busy ? 'disabled' : ''}>${selected === h.id ? '選択中 ✓' : 'この馬を選ぶ'}</button>`}${allowImage ? imageButton(h) : ""}${owned ? `<p><label><input type="checkbox" data-parent="${h.id}" ${parents.has(h.id) ? 'checked' : ''} ${busy ? 'disabled' : ''}> 交配候補</label></p>` : ''}</div>`; }
 let tab = "select";
-function showTab(t) { if (busy) return; tab = t; document.querySelectorAll("section[id^=tab-]").forEach(e => e.hidden = e.id !== "tab-" + t); document.querySelectorAll("[data-tab]").forEach(e => e.classList.toggle("active", e.dataset.tab === t)); }
+function drawPickPreviews(){if(tab!=="select")return;document.querySelectorAll('.pick3d').forEach(canvas=>{const h=[...state.fresh,...state.owned].find(h=>String(h.id)===canvas.dataset.preview);const ctx=canvas.getContext('2d');if(h&&ctx)paint3D({canvas,ctx,racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);});}
+window.addEventListener('resize',()=>requestAnimationFrame(drawPickPreviews));
+function showTab(t) { if (busy) return; tab = t; document.querySelectorAll("section[id^=tab-]").forEach(e => e.hidden = e.id !== "tab-" + t); document.querySelectorAll("[data-tab]").forEach(e => e.classList.toggle("active", e.dataset.tab === t)); if(t==="select")requestAnimationFrame(drawPickPreviews); }
 document.querySelectorAll("[data-tab]").forEach(e => e.onclick = () => showTab(e.dataset.tab));
 $("nextBattle").onclick = () => { showTab("battle"); };
 $("backSelect").onclick = () => showTab("select");
+function playHall(id){
+ const entry=state.hall.find(x=>x.id===id);if(!entry||busy)return;
+ const h=entry.induction||entry, model={...h,nickname:entry.name};
+ $('hallName').textContent=entry.name;$('hallReason').textContent=h.reason||'殿堂入り記録';
+ $('hallStats').textContent=`第${h.gen}世代 ｜ ${h.wins||0}勝 ｜ 最高${h.best||0}連勝 ｜ GⅠ ${h.trophies?.[3]||0}勝`;
+ $('hallValues').textContent=labels.map((l,i)=>l+' '+h.s[i]).join(' ／ ');
+ $('hallConfetti').replaceChildren(...Array.from({length:32},(_,i)=>{const el=document.createElement('i');el.style.left=(i*37%100)+'%';el.style.animationDelay=(i%8*.12)+'s';return el;}));
+ const dialog=$('hallCeremony');if(!dialog.open)dialog.showModal();const canvas=$('hallCanvas');requestAnimationFrame(()=>{if(dialog.open)paint3D({canvas,ctx:canvas.getContext('2d'),racers:[model],pos:[0],smooth:[0],distance:1200,preview:true},0);});
+}
+$('hallClose').onclick=()=>$('hallCeremony').close();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hall-replay]');if(b)playHall(Number(b.dataset.hallReplay));});
+function hallReplay(h){return state.hall.some(x=>x.id===h.id)?`<button class="hallReplay" data-hall-replay="${h.id}" ${busy?'disabled':''}>🏆 殿堂入り演出を見る</button>`:'';}
 function recordHall(h) {
     if(rankIndex(h)===8 || h.best>=20 || (h.trophies?.[3]||0)>=3) {
         const i=state.hall.findIndex(x=>x.id===h.id);
         const entry={...pedigreeSnapshot(h),id:h.id,wins:h.wins};
-        if(i<0){state.hall.push(entry);log(name(h)+' 殿堂入り！');}else state.hall[i]=entry;
+        if(i<0){entry.induction={...entry,bond:h.bond||0,dress:h.dress,reason:(h.trophies?.[3]||0)>=3?'GⅠ 3勝達成':'SSSランク達成'};state.hall.push(entry);log(name(h)+' 殿堂入り！');}else {entry.induction=state.hall[i].induction||{...state.hall[i],reason:'過去の殿堂入り記録'};state.hall[i]=entry;}
     }
 }
 let exhibition = null;
@@ -1037,12 +1055,12 @@ function render() {
     renderVersus();
     renderCare();
     for(const h of [...state.owned,...state.retired]) recordHall(h);
-    $('hall').innerHTML=state.hall.map(h=>`<div class="horse"><strong>🏆 ${esc(h.name)}</strong><p>${h.wins}勝・通常最高${h.best}連勝</p>${traits(h)}${imageButton(h)}</div>`).join('')||'殿堂入り馬はいません（SSSまたはGⅠ 3勝）';
+    $('hall').innerHTML=state.hall.map(h=>`<div class="horse"><strong>🏆 ${esc(h.name)}</strong><p>${h.wins}勝・通常最高${h.best}連勝</p>${traits(h)}${imageButton(h)}${hallReplay(h)}</div>`).join('')||'殿堂入り馬はいません（SSSまたはGⅠ 3勝）';
     renderLegends(); $('grade').disabled=busy;
  $('score').innerHTML = `<div class="metric"><small>所持金 ${state.money.toLocaleString()} G</small><br><small>通算勝利</small><strong>${state.wins}<small> / ${state.races}戦</small></strong></div>
 <div class="metric"><small>連勝</small><strong>${state.streak}</strong></div>
 <div class="metric"><small>最高連勝</small><strong>${state.best}</strong></div>
-<div class="metric"><small>難易度</small><strong>${selectedHorse() ? `Lv.${rankIndex(selectedHorse()) + 1} (${ranks[rankIndex(selectedHorse())][1]})` : "—"}</strong></div>`; $('fresh').innerHTML = state.fresh.map(h => card(h, false)).join(''); $('owned').innerHTML = state.owned.map(h => card(h, false)).join('') || '<small>まだ保持馬がいません。</small>'; $('stable').innerHTML = state.owned.map(h => `<div>${card(h, false, true)}${h.gen > 1 ? `<button class="pedButton" data-pedigree="${h.id}">血統図を見る</button>` : ''}</div>`).join('') || 'まだ保持馬がいません。'; $('breeding').innerHTML = state.owned.map(h => `<div class="breedChoice ${parents.has(h.id) ? 'parent' : ''}" data-breed="${h.id}">${card(h, false)}<button style="width:100%;margin-top:6px" ${busy ? 'disabled' : ''}>${parents.has(h.id) ? '選択解除' : '親に選ぶ'}</button></div>`).join('') || '勝利して馬を獲得してください。'; $('breedStatus').textContent = state.owned.length < 2 ? '交配には保持馬が2匹以上必要です。' : `親の選択：${parents.size}/2匹`; document.querySelectorAll('[data-breed]').forEach(e => e.onclick = () => { if (busy)
+<div class="metric"><small>難易度</small><strong>${selectedHorse() ? `Lv.${rankIndex(selectedHorse()) + 1} (${ranks[rankIndex(selectedHorse())][1]})` : "—"}</strong></div>`; $('fresh').innerHTML = state.fresh.map(h => card(h, false, false, true)).join(''); $('owned').innerHTML = state.owned.map(h => card(h, false, false, true)).join('') || '<small>まだ保持馬がいません。</small>'; $('stable').innerHTML = state.owned.map(h => `<div>${card(h, false, true)}${hallReplay(h)}${h.gen > 1 ? `<button class="pedButton" data-pedigree="${h.id}">血統図を見る</button>` : ''}</div>`).join('') || 'まだ保持馬がいません。'; $('breeding').innerHTML = state.owned.map(h => `<div class="breedChoice ${parents.has(h.id) ? 'parent' : ''}" data-breed="${h.id}">${card(h, false)}<button style="width:100%;margin-top:6px" ${busy ? 'disabled' : ''}>${parents.has(h.id) ? '選択解除' : '親に選ぶ'}</button></div>`).join('') || '勝利して馬を獲得してください。'; $('breedStatus').textContent = state.owned.length < 2 ? '交配には保持馬が2匹以上必要です。' : `親の選択：${parents.size}/2匹`; document.querySelectorAll('[data-breed]').forEach(e => e.onclick = () => { if (busy)
     return; let id = Number(e.dataset.breed); if (parents.has(id))
     parents.delete(id);
 else if (parents.size < 2)
@@ -1058,7 +1076,7 @@ else if (parents.size < 2)
 }); document.querySelectorAll('[data-parent]').forEach(e => e.onchange = () => { let id = Number(e.dataset.parent); if (e.checked && parents.size < 2)
     parents.add(id);
 else
-    parents.delete(id); render(); }); save(); }
+    parents.delete(id); render(); }); save(); if(tab==="select")requestAnimationFrame(drawPickPreviews); }
 async function playBirth(a, b, c, genes, mutations) { const wait = ms => new Promise(r => setTimeout(r, ms)); $('birthA').textContent = name(a); $('birthB').textContent = name(b); $('birthParents').hidden = false; $('birthParents').classList.remove('merge'); $('birthLight').hidden = true; $('birthChild').hidden = true; $('birthDone').hidden = true; $('birthNaming').hidden = true; $('birthName').value = ''; $('birthGenes').replaceChildren(); $('birthTitle').textContent = '血統の継承'; $('birthStatus').textContent = '2匹の血統が交わる…'; $('birthOverlay').hidden = false; await wait(700); $('birthParents').classList.add('merge'); $('birthLight').hidden = false; await wait(1100); $('birthParents').hidden = true; $('birthLight').hidden = true; $('birthTitle').textContent = '新たな命、誕生！'; $('birthChildName').textContent = name(c); $('birthGen').textContent = '第' + c.gen + '世代 ｜ ' + types[c.type] + '適性 ｜ '+ranks[rankIndex(c)][1]+'ランク'; $('birthTotal').textContent = ''; $('birthChild').hidden = false; $('birthStatus').textContent = '能力を継承中…'; for (let i = 0; i < labels.length; i++) {
     await wait(400);
     let row = document.createElement('div');
@@ -1088,6 +1106,7 @@ $('birthDone').onclick = () => {
     busy = false;
     render();
     showTab('select');
+    if(state.hall.some(x=>x.id===child.id))playHall(child.id);
 };
 $('breed').onclick = () => { if (busy || parents.size !== 2)
     return; let [a, b] = [...parents].map(id => state.owned.find(h => h.id === id)); if (!a || !b)
@@ -1139,14 +1158,14 @@ function start3D(racers){
 }
 function paint3D(o,t){
  const {canvas,ctx:c,racers,pos,smooth,distance}=o; const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const dpr=Math.min(2,devicePixelRatio||1);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}c.setTransform(dpr,0,0,dpr,0,0);
- const running=!o.care && $('track').classList.contains('running');pos.forEach((v,i)=>smooth[i]+=(v-smooth[i])*.18);
- const cam=smooth[0]*distance/100, unit=o.care?Math.min(w/4.5,h/3.65):w/15, center=o.care?w*.48:w*.43;
+ const running=!o.care && !o.preview && $('track').classList.contains('running');pos.forEach((v,i)=>smooth[i]+=(v-smooth[i])*.18);
+ const cam=smooth[0]*distance/100, unit=o.preview?Math.min(w/4.1,h/3.2):o.care?Math.min(w/4.5,h/3.65):w/15, center=o.preview?w*.48:o.care?w*.48:w*.43;
  // Perspective projection: longitudinal x, lateral z, vertical y.
- function P(x,y,z){if(o.care){let k=unit*1.25/(1-x*.10);return [w*.5+z*k,h*.87-y*k-x*unit*.09];}let k=unit*1.12/(1+z*.075);return [center+(x-z*.34)*k,(o.care?h*.81:h*.82)-z*unit*.57-y*k];}
+ function P(x,y,z){if(o.preview)return [center+(x-z*.38)*unit,h*.86-y*unit-z*unit*.28];if(o.care){let k=unit*1.25/(1-x*.10);return [w*.5+z*k,h*.87-y*k-x*unit*.09];}let k=unit*1.12/(1+z*.075);return [center+(x-z*.34)*k,(o.care?h*.81:h*.82)-z*unit*.57-y*k];}
  function poly(points,color,stroke){c.beginPath();points.forEach((v,i)=>{const a=P(...v);i?c.lineTo(...a):c.moveTo(...a)});c.closePath();c.fillStyle=color;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke();}}
  function line(a,b,color,width){const A=P(...a),B=P(...b);c.beginPath();c.moveTo(...A);c.lineTo(...B);c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.stroke();}
  const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#a9d8ef');sky.addColorStop(.55,'#e8efcf');sky.addColorStop(1,'#557c42');c.fillStyle=sky;c.fillRect(0,0,w,h);
- if(o.care){
+ if(o.preview){const bg=c.createLinearGradient(0,0,0,h);bg.addColorStop(0,"#f9f4e7");bg.addColorStop(1,"#d8c9a9");c.fillStyle=bg;c.fillRect(0,0,w,h);}else if(o.care){
  const ground=c.createLinearGradient(0,h*.42,0,h);ground.addColorStop(0,'#a8c77d');ground.addColorStop(1,'#6e9b51');c.fillStyle=ground;c.fillRect(0,h*.43,w,h*.57);
  for(let j=0;j<3;j++){c.fillStyle=['#8eb879','#80a86c','#70985e'][j];c.beginPath();c.moveTo(0,h*.49);c.quadraticCurveTo(w*.25,h*(.20+j*.07),w*.55,h*.44);c.quadraticCurveTo(w*.8,h*(.25+j*.06),w,h*.44);c.lineTo(w,h*.58);c.lineTo(0,h*.58);c.fill();}
  for(let j=0;j<9;j++){let X=j*w/8;c.fillStyle='#e9dfc4';c.fillRect(X,h*.46,5,h*.16);}c.fillStyle='#f4ead5';c.fillRect(0,h*.49,w,5);c.fillRect(0,h*.56,w,5);
@@ -1179,7 +1198,7 @@ function paint3D(o,t){
  return;
  }
  const silks=['#e8c45b','#dc5353','#58a9df','#f3f0df','#a77bd9'];
- for(let i=racers.length-1;i>=0;i--){let x=(smooth[i]-smooth[0])*distance/100*.12,z=o.care?0:1+i*1.8;if(x<-18||x>18)continue;let coat=coats[racers[i].coat??0][1],a=running?Math.sin(t/85+i):0,b=running?Math.cos(t/85+i):0,y=1.15+(running?.10*Math.sin(t/85+i-.6):o.care?.012*Math.sin(t/650):0);const shadow=P(x,0,z);c.fillStyle='#263d2855';c.beginPath();c.ellipse(shadow[0],shadow[1],unit*1.1,unit*.17,0,0,Math.PI*2);c.fill();
+ for(let i=racers.length-1;i>=0;i--){let x=(smooth[i]-smooth[0])*distance/100*.12,z=(o.care||o.preview)?0:1+i*1.8;if(x<-18||x>18)continue;let coat=coats[racers[i].coat??0][1],a=running?Math.sin(t/85+i):0,b=running?Math.cos(t/85+i):0,y=1.15+(running?.10*Math.sin(t/85+i-.6):o.care?.012*Math.sin(t/650):0);const shadow=P(x,0,z);c.fillStyle='#263d2855';c.beginPath();c.ellipse(shadow[0],shadow[1],unit*1.1,unit*.17,0,0,Math.PI*2);c.fill();
  const leg=(dx,dz,offset)=>{const front=dx>0, cycle=((t/530+i*.13+offset)%1+1)%1;let reach=0,lift=0;if(running){if(cycle<.43){reach=.39-.78*cycle/.43;}else{let q=(cycle-.43)/.57;reach=-.39+.78*(q*q*(3-2*q));lift=.43*Math.sin(Math.PI*q);}}const hip=[x+dx,y-.12,z+dz],hoof=[x+dx+reach+(!running&&!front?-.10:0),.09+lift,z+dz];const vx=hoof[0]-hip[0],vy=hoof[1]-hip[1],len=Math.hypot(vx,vy)||1;const bend=Math.sqrt(Math.max(.002,.56*.56-len*len/4));const sign=front?-1:1;const knee=!running?[hip[0]+(front?0:.12),hip[1]*.53,z+dz]:[(hip[0]+hoof[0])/2+sign*(-vy/len)*bend,(hip[1]+hoof[1])/2+sign*(vx/len)*bend,z+dz];const segment=(A,B,r1,r2,col)=>{const u=P(...A),v=P(...B),k=unit*1.12/(1+(z+dz)*.075),ang=Math.atan2(v[1]-u[1],v[0]-u[0])+Math.PI/2, nx=Math.cos(ang)*k,ny=Math.sin(ang)*k;c.beginPath();c.moveTo(u[0]+nx*r1,u[1]+ny*r1);c.lineTo(v[0]+nx*r2,v[1]+ny*r2);c.lineTo(v[0]-nx*r2,v[1]-ny*r2);c.lineTo(u[0]-nx*r1,u[1]-ny*r1);c.closePath();c.fillStyle=col;c.fill();};segment(hip,knee,front?.105:.16,.065,coat);segment(knee,hoof,.065,.045,coat);ell(...knee,.067,.07,.065,coat);ell(hoof[0]+.035,hoof[1],hoof[2],.095,.065,.075,'#44352e');};leg(-.65,.30,0);leg(.65,.30,.38);ell(x,y,z,.94,.52,.42,coat);const elapsed=t-(o.actionStart??-10000), react=o.care&&elapsed>=0&&elapsed<1800?Math.sin(Math.PI*elapsed/1800):0;
  const pet=o.action==='pet'?react:0, feed=o.action==='feed'?react:0, brush=o.action==='brush'?react:0;
  const nod=-.24*pet-.43*feed+.045*brush*Math.sin(t/90), lean=.12*pet+.20*feed;
@@ -1194,9 +1213,9 @@ function paint3D(o,t){
  ell(hx+.07,hy+.08,z-.30,.085,.10*(1-.94*blink),.045,'#241b18');if(blink<.55)ell(hx+.095,hy+.12,z-.345,.028,.033,.016,'#ffffff');
  line([x-.78,y+.1,z],[x-1.3,y-.25+(running?b*.15:o.care?.07*Math.sin(t/480)+.20*brush*Math.sin(t/110)+.12*pet:0),z+.25*brush*Math.sin(t/100)],mane,unit*.13);
  leg(-.65,-.30,.14);leg(.65,-.30,.52);
- if(!o.care){ell(x-.1,y+.36,z,.42,.15,.39,silks[i]);ell(x+.05,y+.76,z,.24,.39,.22,silks[i],-.55);ell(x+.3,y+1.09,z,.20,.22,.20,'#d6a27d');ell(x+.3,y+1.24,z,.23,.15,.23,silks[i]);line([x+.02,y+.65,z-.2],[x+.24,y+.12,z-.34],'#eee8dc',unit*.13);line([x+.18,y+.83,z-.18],[x+.8,y+.75,z-.2],silks[i],unit*.1);}
+ if(!o.care&&!o.preview){ell(x-.1,y+.36,z,.42,.15,.39,silks[i]);ell(x+.05,y+.76,z,.24,.39,.22,silks[i],-.55);ell(x+.3,y+1.09,z,.20,.22,.20,'#d6a27d');ell(x+.3,y+1.24,z,.23,.15,.23,silks[i]);line([x+.02,y+.65,z-.2],[x+.24,y+.12,z-.34],'#eee8dc',unit*.13);line([x+.18,y+.83,z-.18],[x+.8,y+.75,z-.2],silks[i],unit*.1);}
  if(Number(racers[i].bond)>=100)bondBadge(x+.48,y+.12,z-.44);
- if(o.care)continue; const label=P(x,y+1.48,z);c.font='bold 10px system-ui';c.textAlign='center';let n=name(racers[i]);let tw=c.measureText(n).width+8;c.fillStyle='#10231c';c.fillRect(label[0]-tw/2,label[1]-11,tw,14);c.strokeStyle=i===0?'#e7c67d':'#526f59';c.strokeRect(label[0]-tw/2,label[1]-11,tw,14);c.fillStyle='#fff';c.fillText(n,label[0],label[1]);if($('r'+i)?.classList.contains('skillActive')){c.strokeStyle='#ffe37b';c.lineWidth=2;c.beginPath();c.ellipse(shadow[0],shadow[1]-unit*.65,unit*1.35,unit*.9,0,0,Math.PI*2);c.stroke();}
+ if(o.care||o.preview)continue; const label=P(x,y+1.48,z);c.font='bold 10px system-ui';c.textAlign='center';let n=name(racers[i]);let tw=c.measureText(n).width+8;c.fillStyle='#10231c';c.fillRect(label[0]-tw/2,label[1]-11,tw,14);c.strokeStyle=i===0?'#e7c67d':'#526f59';c.strokeRect(label[0]-tw/2,label[1]-11,tw,14);c.fillStyle='#fff';c.fillText(n,label[0],label[1]);if($('r'+i)?.classList.contains('skillActive')){c.strokeStyle='#ffe37b';c.lineWidth=2;c.beginPath();c.ellipse(shadow[0],shadow[1]-unit*.65,unit*1.35,unit*.9,0,0,Math.PI*2);c.stroke();}
  }
 }
 
@@ -1334,8 +1353,10 @@ $('race').onclick = async () => { if (busy)
     state.nextDistance = rand(0,2);
     state.fresh = newCandidates();
     selected = state.owned.some(x => x.id === h.id) ? h.id : null;
+    const wasHall=state.hall.some(x=>x.id===h.id);
     busy = false;
     render();
+    if(!wasHall&&state.hall.some(x=>x.id===h.id))playHall(h.id);
 } }, [125, 165, 220][d]); };
 $('reset').onclick = () => { if (confirm('全記録を消去しますか？')) {
     init();
