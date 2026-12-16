@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="血統競馬">
 <meta name="theme-color" content="#123b2a">
-<title>血統競馬 Ver.116.0</title>
+<title>血統競馬 Ver.117.0</title>
 <style>
     * {
         box-sizing:border-box
@@ -800,7 +800,7 @@ body{background:radial-gradient(ellipse at 50% 0,#28523b 0,transparent 55%),repe
         <p id="careLimit"></p><div class="toolbar careActions"><button data-care="pet" hidden tabindex="-1" aria-hidden="true">♡ なでる</button><button data-care="feed">🥕 ニンジン</button><button data-care="brush">✦ ブラッシング</button></div>
         
     </div></div>
-</section></div><footer class="gameFooter"><details class="panel" id="backupPanel"><summary>セーブ管理（バックアップ・復元）</summary><p id="previousInfo"></p><button id="previousRestore" hidden>前回の控えから復元</button><p>自動バックアップは同じ保存先に1回分だけ残ります。端末外にもファイル保存してください。</p><p>プライベートブラウズを閉じる前にコードまたはファイルを保存してください。</p><button id="backupMake">セーブコード発行</button> <button id="backupCopy">コピー</button> <button id="backupFile">ファイル保存</button><textarea id="backupOut" readonly rows="3" style="width:100%" placeholder="発行したコード"></textarea><textarea id="backupIn" rows="3" style="width:100%" placeholder="復元するコードを貼り付け"></textarea><button id="backupRestore">コードから復元</button><p>ファイルから復元：<input id="backupPick" type="file" accept=".txt,.json,text/plain,application/json"></p><p id="backupNotice" role="status"></p></details><small>血統競馬 • Ver.116.0</small></footer></main>
+</section></div><footer class="gameFooter"><details class="panel" id="backupPanel"><summary>セーブ管理（バックアップ・復元）</summary><p id="previousInfo"></p><button id="previousRestore" hidden>前回の控えから復元</button><p>自動バックアップは同じ保存先に1回分だけ残ります。端末外にもファイル保存してください。</p><p>プライベートブラウズを閉じる前にコードまたはファイルを保存してください。</p><button id="backupMake">セーブコード発行</button> <button id="backupCopy">コピー</button> <button id="backupFile">ファイル保存</button><textarea id="backupOut" readonly rows="3" style="width:100%" placeholder="発行したコード"></textarea><textarea id="backupIn" rows="3" style="width:100%" placeholder="復元するコードを貼り付け"></textarea><button id="backupRestore">コードから復元</button><p>ファイルから復元：<input id="backupPick" type="file" accept=".txt,.json,text/plain,application/json"></p><p id="backupNotice" role="status"></p></details><small>血統競馬 • Ver.117.0</small></footer></main>
     <div id="birthOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="birthTitle">
         <div class="birthBox"><small>BREEDING CEREMONY</small>
             <h2 id="birthTitle">血統の継承</h2>
@@ -2718,7 +2718,7 @@ $('gachaDialog').addEventListener('close',()=>{clearTimeout(gachaTimer);gachaPen
 $('stable').addEventListener('change',e=>{const el=e.target;if(!el.matches('[data-equip-horse]')||busy)return;const h=carePool().find(h=>String(h.id)===el.dataset.equipHorse),slot=el.dataset.slot,v=Number(el.value);if(!h||!equipSlots.includes(slot))return;if(v===-1||dresses[v]&&equipSlot(v)===slot&&dressUsed(v,h)<dressCount(v))h[slot]=v;openEquip.add(h.id);render();});
 $('stable').addEventListener('toggle',e=>{if(!e.target.matches('[data-equip-panel]')||!e.target.isConnected)return;const id=Number(e.target.dataset.equipPanel);if(e.target.open)openEquip.add(id);else openEquip.delete(id);},true);
 setInterval(()=>{const h=carePool().find(h=>h.id===careId);if(h&&!$('tab-care').hidden)updateCareLimit(h);},1000);
-let pastureMode=false,pastureIds=new Set(),pastureInitialized=false,pastureScene=null,pastureFollowId=null;
+let pastureMode=false,pastureIds=new Set(),pastureScene=null,pastureFollowId=null;
 const pastureBounds={x:17,z:11};
 let pastureFreeMode=false,pastureZoom=1;
 function pastureDestination(a){a.tx=(Math.random()*2-1)*(pastureBounds.x-2);a.tz=(Math.random()*2-1)*(pastureBounds.z-2);a.pause=0;a.speed=.65+Math.random()*.55;a.trot=Math.random()<.22;if(a.trot)a.speed*=1.7;}
@@ -2768,7 +2768,7 @@ $('pastureAll').onclick=()=>{if(!busy){pastureIds=new Set(carePool().map(h=>h.id
 function renderPasture(){
  $('pasturePanel').hidden=!pastureMode;$('careSinglePanel').hidden=pastureMode;
  for(const [id,active] of [['careSingle',!pastureMode],['carePasture',pastureMode]]){$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active));$(id).disabled=busy;}
- const pool=carePool();if(!pastureInitialized&&pastureMode){pastureIds=new Set(pool.map(h=>h.id));pastureInitialized=true;}
+ const pool=carePool(); // 放牧は初期状態0頭。明示的に選んだ馬だけ追加する。
  for(const id of pastureIds)if(!pool.some(h=>h.id===id))pastureIds.delete(id);
  if(!pastureMode){pastureScene=null;return;}
  const horses=pool.filter(h=>pastureIds.has(h.id));
@@ -3756,7 +3756,7 @@ $('race').onclick = async () => { if (busy)
     playRareAcquisitions(rareAcquired,()=>{if(!wasHall&&state.hall.some(x=>x.id===h.id))playHall(h.id,true);});
 } }, [125, 165, 220][d]); };
 $('reset').onclick = () => { if (confirm('全記録を消去しますか？')) {
-    pastureIds.clear();pastureInitialized=false;pastureMode=false;pastureFollowId=null;pastureScene=null;dexMode='horse';
+    pastureIds.clear();pastureMode=false;pastureFollowId=null;pastureScene=null;dexMode='horse';
     resetRequested=true;init();albumId=null;albumPage=0;$('albumFilter').value='all';$('albumSearch').value='';$('saleSearch').value='';$('saleNotice').textContent='';
     clearTimeout(medalTimer);$('medalToast').hidden=true;medalLevel=0;
     legendPicks.clear();
@@ -3981,7 +3981,7 @@ function renderHints(){
  for(const [mode,id] of [['skills','hintSkills'],['blood','hintBlood'],['play','hintPlay']]){$(id).classList.toggle('active',hintMode===mode);$(id).setAttribute('aria-pressed',String(hintMode===mode));}
  const el=$('hintContent');if(hintMode==='skills'){el.innerHTML='<h3>覚醒能力 '+awaken.length+'種</h3><p>別々の親が材料能力を持つと確定覚醒。父母は逆でも可。成立した材料は子に残りません。</p>'+awaken.map(([a,b,k])=>'<div class="wakeRow"><b>'+esc(skillDefs[k][0])+'</b><br>'+esc(skillDefs[a][0])+' × '+esc(skillDefs[b][0])+'<small>'+esc(skillDefs[k][1])+'</small></div>').join('');}
  else if(hintMode==='blood'){let rows=[];for(let m=1;m<=15;m++){const id=bloodSpecies(m);if(id)rows.push('<div class="wakeRow"><b>'+esc(species.find(x=>x[0]===id)[1])+'</b><br>'+legendNames.filter((_,i)=>m&(1<<i)).map(esc).join(' × ')+'</div>');}el.innerHTML='<h3>伝説血統の交配</h3><p>両親の伝説血統を合算。指定の系統のみを揃えると対応する馬が誕生します。四神が全て揃う場合は麒麟馬が優先されます。</p>'+rows.join('')+'<h3>四神血統</h3><div class="wakeRow"><b>麒麟馬</b><br>白虎馬 × 青龍馬 × 朱雀馬 × 玄武馬の血統を数世代かけて集める</div><h3>交配の基本</h3><p>牡馬・牝馬各1頭。交配は各馬生涯1回。両親は現役継続。能力値1項目を確定継承でき、残りは親のどちらかから50%で継承。固有能力も親ごと・能力ごとに50%で継承。変異率は通常8%、大1%、超0.1%、神話0.01%。</p>'+newGuide();}
- else el.innerHTML='<h3>操作とルール</h3><div class="wakeRow"><b>放牧場</b><br>頭数制限なし。画面をドラッグして自由移動、馬をタップして追従、＋−で拡大縮小。交配した相手と親子は一緒に放牧すると交流します。鑑賞専用で能力・親密度は変化しません。</div><div class="wakeRow"><b>ふれあい</b><br>馬の顔を指でなぞると撫でられます。親密度上昇は撫でる0.2、ニンジン0.5、ブラッシング0.3。直近1時間で最大2.0。</div><div class="wakeRow"><b>新規馬・ガチャ</b><br>初回1頭無料。候補とのレース勝利後、通常50%・レア30%で加入。装備は外見専用で重複も所持品になります。</div><div class="wakeRow"><b>売却・調教</b><br>お気に入りと最後の1頭は売却不可。装備は手元に戻り、図鑑・実績・思い出は残ります。調教料金は1回ごとに基本料金の20%加算。能力上限なし。</div><div class="wakeRow"><b>伝説・対戦</b><br>伝説馬は初勝利で賞金と限定衣装。歴代最強馬決定戦・対戦コードは通常戦績に影響しません。</div><div class="wakeRow"><b>思い出</b><br>当時のモデル情報から写真を再描画します。旧セーブの日時が不明な記録は引継ぎとして表示。</div><div class="wakeRow"><b>図鑑報酬</b><br>25% / 50% / 75% / 100%：5,000 / 15,000 / 30,000 / 100,000 G。覚醒にんにんまるは全実績解除報酬。</div>';
+ else el.innerHTML='<h3>操作とルール</h3><div class="wakeRow"><b>放牧場</b><br>初期状態は0頭。放牧する馬を選択してください。頭数制限なし。画面をドラッグして自由移動、馬をタップして追従、＋−で拡大縮小。交配した相手と親子は一緒に放牧すると交流します。鑑賞専用で能力・親密度は変化しません。</div><div class="wakeRow"><b>ふれあい</b><br>馬の顔を指でなぞると撫でられます。親密度上昇は撫でる0.2、ニンジン0.5、ブラッシング0.3。直近1時間で最大2.0。</div><div class="wakeRow"><b>新規馬・ガチャ</b><br>初回1頭無料。候補とのレース勝利後、通常50%・レア30%で加入。装備は外見専用で重複も所持品になります。</div><div class="wakeRow"><b>売却・調教</b><br>お気に入りと最後の1頭は売却不可。装備は手元に戻り、図鑑・実績・思い出は残ります。調教料金は1回ごとに基本料金の20%加算。能力上限なし。</div><div class="wakeRow"><b>伝説・対戦</b><br>伝説馬は初勝利で賞金と限定衣装。歴代最強馬決定戦・対戦コードは通常戦績に影響しません。</div><div class="wakeRow"><b>思い出</b><br>当時のモデル情報から写真を再描画します。旧セーブの日時が不明な記録は引継ぎとして表示。</div><div class="wakeRow"><b>図鑑報酬</b><br>25% / 50% / 75% / 100%：5,000 / 15,000 / 30,000 / 100,000 G。覚醒にんにんまるは全実績解除報酬。</div>';
 }
 for(const [mode,id] of [['skills','hintSkills'],['blood','hintBlood'],['play','hintPlay']])$(id).onclick=()=>{hintMode=mode;renderHints();};
 let petStroke=null;const art115=$('careArt');
