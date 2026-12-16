@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="血統競馬">
 <meta name="theme-color" content="#101c19">
-<title>血統競馬 Ver.65.0</title>
+<title>血統競馬 Ver.66.0</title>
 <style>
     * {
         box-sizing:border-box
@@ -809,8 +809,9 @@ function inheritSkills(a, b) {
     const add = k => { if(k && !result.includes(k)){if(result.length>=3) result.pop();result.push(k);} };
     if(latent.length && Math.random()<.10) add(latent[rand(0,latent.length-1)]);
     const combos = awaken.filter(([x,y])=>((a.skills||[]).includes(x)&&(b.skills||[]).includes(y))||((b.skills||[]).includes(x)&&(a.skills||[]).includes(y)));
-    if(combos.length && Math.random()<.10) add(combos[rand(0,combos.length-1)][2]);
-    return result.filter(Boolean);
+    // Guaranteed cross-awakening takes priority over all other inheritance.
+    const guaranteed = [...new Set(combos.map(x=>x[2]))];
+    return [...new Set([...guaranteed, ...result.filter(Boolean)])].slice(0,3);
 }
 function skillCard(h) {
     return '<div class="skillBox"><small>固有能力</small>' + ((h.skills || []).filter(k => skillDefs[k]).map(k => `<div class="skillTag">✦ ${skillDefs[k][0]}<small>${skillDefs[k][1]}</small></div>`).join('') || '<small>なし</small>') + '</div>';
