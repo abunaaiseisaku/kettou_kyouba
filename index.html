@@ -398,17 +398,110 @@
             animation:none
         }
     }
+
+    /* Premium racing interface */
+    :root {
+        color-scheme: dark;
+        --gold: #e7c67d;
+        --muted: #a1b3aa;
+        --edge: #34483f;
+    }
+    body {
+        background: radial-gradient(ellipse at 80% 0%, #25483b 0%, transparent 42%), linear-gradient(135deg, #101a18, #080e10 70%);
+        min-height: 100vh;
+        color: #f1f3ed;
+        font-family: system-ui, "Yu Gothic", sans-serif;
+    }
+    main { max-width: 1180px; padding: 28px; }
+    .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 36px 30px;
+        border: 1px solid #a78b514d;
+        border-radius: 20px;
+        background: linear-gradient(115deg, #101b18 20%, #1c3b30 100%);
+    }
+    .hero::after {
+        content: "♞";
+        position: absolute;
+        right: 4%; top: -65px;
+        font-size: 270px;
+        color: #e7c67d14;
+        pointer-events: none;
+    }
+    .hero small { letter-spacing: .28em; color: var(--gold); font-weight: 700; }
+    h1 { font-size: clamp(36px, 6vw, 62px); letter-spacing: .12em; font-family: "Yu Mincho", Georgia, serif; color: var(--gold); }
+    .hero p { color: var(--muted); margin-bottom: 0; }
+    h2 { letter-spacing: .06em; margin: 28px 0 14px; }
+    section > h2 { border-left: 3px solid var(--gold); padding-left: 12px; }
+    small { color: var(--muted); }
+    .panel, .horse { background: linear-gradient(145deg, #1c2b27, #111d1b); border: 1px solid var(--edge); border-radius: 16px; box-shadow: 0 8px 24px #0003; padding: 20px; }
+    #score { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 18px 8px; }
+    .metric { padding: 4px 16px; border-right: 1px solid var(--edge); }
+    .metric:last-child { border: 0; }
+    .metric small { display: block; font-size: 11px; letter-spacing: .12em; }
+    .metric strong { display: block; color: var(--gold); font-size: 28px; font-variant-numeric: tabular-nums; }
+    .metric strong small { display: inline; letter-spacing: 0; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px; background: #0b1413; border: 1px solid var(--edge); border-radius: 14px; }
+    .tabs button { background: transparent; color: var(--muted); border: 1px solid transparent; box-shadow: none; padding: 14px 8px; }
+    .tabs button.active { background: #e7c67d; color: #172019; }
+    .tabs button span { display: block; font-size: 10px; letter-spacing: .14em; opacity: .75; margin-bottom: 3px; }
+    button, select { border: 1px solid #c5a35e; background: linear-gradient(135deg,#f0d99c,#c7a35c); color: #18201a; font-weight: 700; border-radius: 9px; transition: filter .15s, transform .15s; }
+    button:not(:disabled):hover { filter: brightness(1.12); }
+    button:not(:disabled):active { transform: translateY(1px); }
+    button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #fff0c2; outline-offset: 3px; }
+    .cards { grid-template-columns: repeat(auto-fit,minmax(min(100%,245px),1fr)); gap: 16px; }
+    .horse { position: relative; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+    .horse:hover { border-color: #ad955e; }
+    .horse.selected, .breedChoice.parent .horse { outline: 1px solid var(--gold); border-color: var(--gold); box-shadow: 0 0 22px #e7c67d25; }
+    .horse .line:first-child { align-items: center; }
+    .horse .line:first-child strong { font-size: 19px; overflow-wrap: anywhere; }
+    .horse .line:first-child small { flex-shrink: 0; border: 1px solid #52665a; padding: 4px 7px; border-radius: 5px; }
+    .horse p { color: var(--gold); font-size: 13px; border-bottom: 1px solid var(--edge); padding-bottom: 12px; }
+    .horse .line small:last-child { font-variant-numeric: tabular-nums; color: #e7e9df; }
+    .bar { height: 7px; background: #080f0e; margin: 5px 0 11px; }
+    .bar i { background: linear-gradient(90deg,#498c72,#a8d5a5); border-radius: 8px; }
+    .horse .bar:nth-of-type(4n) i { background: linear-gradient(90deg,#a78b51,#ead19b); }
+    input[type=text] { background: #0b1513; border-color: #536b5c; }
+    .track { border: 3px solid #8f9f83; border-radius: 12px; padding: 12px; background: repeating-linear-gradient(90deg,#315b40 0 55px,#38664a 55px 110px); box-shadow: inset 0 0 28px #0004; }
+    .lane { border-bottom: 1px dashed #c7d5b38a; }
+    .runner.player { filter: drop-shadow(0 0 7px #ffda79); }
+    .runner small { background: #0c1c17c9; border-radius: 4px; padding: 2px 5px; }
+    .raceHud { background: #0b1513; border: 1px solid var(--edge); color: var(--gold); padding: 15px; }
+    .raceProgress { margin: 10px 0; background: #0b1513; }
+    .raceProgress i { background: linear-gradient(90deg,#9d793a,#ffe2a0); }
+    .raceResult { background: linear-gradient(135deg,#243d30,#111d1b); }
+    .birthBox { background: radial-gradient(ellipse at top,#355543,#101b18 75%); border: 1px solid var(--gold); box-shadow: 0 0 70px #e7c67d25; }
+    #history p { padding: 10px 0; margin: 0; border-bottom: 1px solid var(--edge); }
+    #history p:last-child { border: 0; }
+    #reset { background: transparent; color: #e4b5ad; border-color: #835e56; }
+    @media (max-width: 600px) {
+        main { padding: 12px; }
+        .hero { padding: 24px 18px; }
+        .hero::after { font-size: 190px; top: -30px; }
+        .metric { padding: 5px 8px; }
+        .metric strong { font-size: 20px; }
+        .metric small { font-size: 10px; }
+        .tabs button { font-size: 12px; padding: 10px 2px; }
+        .tabs button span { font-size: 8px; }
+        .panel, .horse { padding: 14px; }
+        .runner { font-size: 25px; }
+        .lane { margin-right: 45px; }
+    }
 </style>
-    <main><small>BREED • RACE • EVOLVE</small>
+    <main>
+        <header class="hero">
+        <small>BREED • RACE • EVOLVE</small>
         <h1>血統競馬</h1>
         <p>勝利で馬を獲得し、交配で最強の血統を育てよう。</p>
+        </header>
         <div class="panel" id="score">
         </div>
         <nav class="toolbar tabs">
-            <button data-tab="select">馬選択</button>
-            <button data-tab="battle">バトル</button>
-            <button data-tab="stable">保持確認</button>
-            <button data-tab="breed">交配</button>
+            <button data-tab="select"><span>01 / SELECT</span>馬選択</button>
+            <button data-tab="battle"><span>02 / RACE</span>バトル</button>
+            <button data-tab="stable"><span>03 / STABLE</span>保持確認</button>
+            <button data-tab="breed"><span>04 / BREED</span>交配</button>
         </nav>
         <section id="tab-select">
             <h2>新規候補 3匹</h2>
@@ -530,7 +623,10 @@ function showTab(t) { tab = t; document.querySelectorAll("section[id^=tab-]").fo
 document.querySelectorAll("[data-tab]").forEach(e => e.onclick = () => showTab(e.dataset.tab));
 $("nextBattle").onclick = () => { rename(); showTab("battle"); };
 $("backSelect").onclick = () => showTab("select");
-function render() { $('score').innerHTML = `<div class="toolbar">通算 ${state.wins}勝 / ${state.races}戦　｜　連勝 ${state.streak}　｜　最高 ${state.best}連勝　｜　難易度 ${1 + Math.floor(state.wins / 3)}</div>`; $('fresh').innerHTML = state.fresh.map(h => card(h, false)).join(''); $('owned').innerHTML = state.owned.map(h => card(h, false)).join('') || '<small>まだ保持馬がいません。</small>'; $('stable').innerHTML = state.owned.map(h => card(h, false)).join('') || 'まだ保持馬がいません。'; $('breeding').innerHTML = state.owned.map(h => `<div class="breedChoice ${parents.has(h.id) ? 'parent' : ''}" data-breed="${h.id}">${card(h, false)}<button style="width:100%;margin-top:6px" ${busy ? 'disabled' : ''}>${parents.has(h.id) ? '選択解除' : '親に選ぶ'}</button></div>`).join('') || '勝利して馬を獲得してください。'; $('breedStatus').textContent = state.owned.length < 2 ? '交配には保持馬が2匹以上必要です。' : `親の選択：${parents.size}/2匹`; document.querySelectorAll('[data-breed]').forEach(e => e.onclick = () => { if (busy)
+function render() { $('score').innerHTML = `<div class="metric"><small>通算勝利</small><strong>${state.wins}<small> / ${state.races}戦</small></strong></div>
+<div class="metric"><small>連勝</small><strong>${state.streak}</strong></div>
+<div class="metric"><small>最高連勝</small><strong>${state.best}</strong></div>
+<div class="metric"><small>難易度</small><strong>Lv.${1 + Math.floor(state.wins / 3)}</strong></div>`; $('fresh').innerHTML = state.fresh.map(h => card(h, false)).join(''); $('owned').innerHTML = state.owned.map(h => card(h, false)).join('') || '<small>まだ保持馬がいません。</small>'; $('stable').innerHTML = state.owned.map(h => card(h, false)).join('') || 'まだ保持馬がいません。'; $('breeding').innerHTML = state.owned.map(h => `<div class="breedChoice ${parents.has(h.id) ? 'parent' : ''}" data-breed="${h.id}">${card(h, false)}<button style="width:100%;margin-top:6px" ${busy ? 'disabled' : ''}>${parents.has(h.id) ? '選択解除' : '親に選ぶ'}</button></div>`).join('') || '勝利して馬を獲得してください。'; $('breedStatus').textContent = state.owned.length < 2 ? '交配には保持馬が2匹以上必要です。' : `親の選択：${parents.size}/2匹`; document.querySelectorAll('[data-breed]').forEach(e => e.onclick = () => { if (busy)
     return; let id = Number(e.dataset.breed); if (parents.has(id))
     parents.delete(id);
 else if (parents.size < 2)
