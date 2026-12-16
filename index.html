@@ -611,7 +611,7 @@
             <button data-tab="battle"><span>02 / RACE</span>バトル</button>
             <button data-tab="stable"><span>03 / STABLE</span>保持確認</button>
             <button data-tab="breed"><span>04 / BREED</span>交配</button>
-        <button data-tab="legend"><span>05 / LEGENDS</span>歴代最強馬</button><button data-tab="care"><span>06 / CARE</span>ふれあい</button><button data-tab="versus"><span>07 / VS</span>対戦コード</button></nav>
+        <button data-tab="legend"><span>05 / LEGENDS</span>歴代最強馬</button><button data-tab="care"><span>06 / CARE</span>ふれあい</button><button data-tab="versus"><span>07 / VS</span>対戦コード</button><button data-tab="challenge"><span>CHALLENGE</span>伝説の馬</button></nav>
         <section id="tab-select">
             <h2>新規候補 3匹</h2>
             <div class="cards" id="fresh">
@@ -675,7 +675,7 @@
                 </p><small>指定した1項目は確定継承。残りは親のどちらかから50%で継承。各能力に通常8%、大1%、超0.1%、神話0.01%の変異。両親は交配後に引退し、歴代馬に記録されます。</small>
             </div>
         </section>
-    <section id="tab-legend" hidden><h2>歴代最強馬決定戦</h2><p>保持馬・引退馬・殿堂入り馬から1〜5頭を選択。1頭の場合は単独走行。戦績には影響しません。</p><div id="legendList" class="cards"></div><button id="legendRace">決定戦を開催</button></section>
+    <section id="tab-challenge" hidden><h2>伝説の馬への挑戦</h2><p>架空の伝説馬との一騎打ち。初勝利で賞金を獲得。通常戦績・ランクには影響しません。</p><label>保持馬<select id="challengeHorse"></select></label><div id="challengeList" class="cards"></div></section><section id="tab-legend" hidden><h2>歴代最強馬決定戦</h2><p>保持馬・引退馬・殿堂入り馬から1〜5頭を選択。1頭の場合は単独走行。戦績には影響しません。</p><div id="legendList" class="cards"></div><button id="legendRace">決定戦を開催</button></section>
 <section id="tab-versus" hidden>
 <h2>友達の馬と対戦</h2><p>保持馬を選び、コードをLINEなどで共有できます。戦績には影響しません。</p>
 <label for="vsHorse">自分の馬</label><select id="vsHorse"></select>
@@ -749,11 +749,11 @@ function newCandidates() {
     });
 }
 
-const coats = [['鹿毛','#75472e'],['栗毛','#b77b42'],['黒鹿毛','#30231f'],['芦毛','#a0a4aa'],['白毛','#f4f1e8']];
+const coats = [['鹿毛','#75472e'],['栗毛','#b77b42'],['黒鹿毛','#30231f'],['芦毛','#a0a4aa'],['白毛','#f4f1e8'],['青毛','#20252d'],['栃栗毛','#824326'],['尾花栗毛','#d69b55'],['月毛','#e7c68c'],['河原毛','#bca477'],['銀毛','#c5cbd0'],['赤鹿毛','#a64d32']];
 const grounds = ['良','稍重','重','不良'];
 const gradeReq = [0,3,4,5]; // rankIndex: F, C, B, A
 const gradeNames = ['通常','GⅢ','GⅡ','GⅠ'];
-const randomCoat = () => Math.random()<.02 ? 4 : rand(0,3);
+const randomCoat = () => Math.random()<.02 ? 4 : [0,1,2,3,5,6,7,8,9,10,11][rand(0,10)];
 function traits(h) { return `<p>毛色：${coats[h.coat ?? 0][0]} ｜ 馬場適性：${grounds[h.ground ?? 0]}</p>${[3,2,1].some(g => h.trophies?.[g]>0) ? `<div class="gradeStamps">${[3,2,1].filter(g => h.trophies?.[g]>0).map(g => `<span class="gradeStamp grade${g}">🏆 ${gradeNames[g]}優勝</span>`).join('')}</div>` : ''}`; }
 const awaken = [['wind','kick','swift'],['stamina','fight','phoenix'],['god','rocket','divine'],['king','calm','absolute'],['kick','miracle','reverse']];
 const skillDefs = {
@@ -926,7 +926,7 @@ function openCardImage(id) {
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-card-image]');if(b && tab==='stable' && b.closest('#tab-stable')){e.preventDefault();e.stopPropagation();openCardImage(Number(b.dataset.cardImage));}},true);
 
-function card(h, owned, allowImage=false) { return `<div class="horse ${selected === h.id ? 'selected' : ''}" data-id="${h.id}"><div class="line"><strong>🐎 ${esc(name(h))}</strong><small>第${h.gen}世代</small></div>${rankCard(h)}${skillCard(h)}${traits(h)}<p>${types[h.type]}適性 ｜ 合計 ${h.s.reduce((a, b) => a + b, 0)}</p>${h.s.map((v, i) => `<div class="line"><small>${labels[i]}</small><small>${v}</small></div><div class="bar"><i style="width:${v / (h.mythic?150:120) * 100}%"></i></div>`).join('')}<small>${h.parents.length ? '親: ' + esc(h.parents.join(' × ')) + ' ｜ ' : ''}${h.wins}勝・${h.losses || 0}敗・通常最高${h.best}連勝</small>${`<button type="button" class="pickHorse" ${busy ? 'disabled' : ''}>${selected === h.id ? '選択中 ✓' : 'この馬を選ぶ'}</button>`}${allowImage ? imageButton(h) : ""}${owned ? `<p><label><input type="checkbox" data-parent="${h.id}" ${parents.has(h.id) ? 'checked' : ''} ${busy ? 'disabled' : ''}> 交配候補</label></p>` : ''}</div>`; }
+function card(h, owned, allowImage=false) { return `<div class="horse ${selected === h.id ? 'selected' : ''}" data-id="${h.id}"><div class="line"><strong>🐎 ${esc(name(h))}</strong><small>第${h.gen}世代</small></div>${!owned&&!allowImage&&state.fresh.includes(h)?`<div style="max-width:180px;margin:auto;background:#f4efe1;border-radius:12px">${careArt(h)}</div>`:""}${rankCard(h)}${skillCard(h)}${traits(h)}<p>${types[h.type]}適性 ｜ 合計 ${h.s.reduce((a, b) => a + b, 0)}</p>${h.s.map((v, i) => `<div class="line"><small>${labels[i]}</small><small>${v}</small></div><div class="bar"><i style="width:${v / (h.mythic?150:120) * 100}%"></i></div>`).join('')}<small>${h.parents.length ? '親: ' + esc(h.parents.join(' × ')) + ' ｜ ' : ''}${h.wins}勝・${h.losses || 0}敗・通常最高${h.best}連勝</small>${`<button type="button" class="pickHorse" ${busy ? 'disabled' : ''}>${selected === h.id ? '選択中 ✓' : 'この馬を選ぶ'}</button>`}${allowImage ? imageButton(h) : ""}${owned ? `<p><label><input type="checkbox" data-parent="${h.id}" ${parents.has(h.id) ? 'checked' : ''} ${busy ? 'disabled' : ''}> 交配候補</label></p>` : ''}</div>`; }
 let tab = "select";
 function showTab(t) { if (busy) return; tab = t; document.querySelectorAll("section[id^=tab-]").forEach(e => e.hidden = e.id !== "tab-" + t); document.querySelectorAll("[data-tab]").forEach(e => e.classList.toggle("active", e.dataset.tab === t)); }
 document.querySelectorAll("[data-tab]").forEach(e => e.onclick = () => showTab(e.dataset.tab));
@@ -958,12 +958,12 @@ function careArt(h) {
     <g class="cuteEyes"><ellipse cx="188" cy="55" rx="4.8" ry="5.2" fill="#171717"/><circle cx="189" cy="53" r="1.6" fill="white" stroke="none"/></g><path class="cuteSmileEyes" d="M183 55 Q188 51 193 55" opacity="0" fill="none" stroke-width="2"/>
     </g></svg>`;
 }
-const dresses=[['赤いスカーフ','#b83d49',35],['青いスカーフ','#387bb8',35],['王室マント','#7846a0',15],['星空マント','#243c78',10],['黄金の礼装','#d4a62e',5]];
+const dresses=[['赤いスカーフ','#b83d49',12],['青いスカーフ','#387bb8',12],['王室マント','#7846a0',5],['星空マント','#243c78',5],['黄金の礼装','#d4a62e',2],['緑のスカーフ','#39805a',12],['桃色スカーフ','#df8cae',12],['白いスカーフ','#eee9df',11],['橙のスカーフ','#e89545',11],['騎士の礼装','#8394aa',5],['桜マント','#ed9ab9',5],['深紅のマント','#8b2638',5],['虹色の礼装','#69b9b5',1],['黒金の礼装','#25252d',1],['雪の礼装','#e1f4ff',1]];
 state.dresses=Array.isArray(state.dresses)?state.dresses.filter(i=>Number.isInteger(i)&&dresses[i]):[];
 function careUsed(h){const now=Date.now();h.careHistory=(Array.isArray(h.careHistory)?h.careHistory:[]).filter(v=>Array.isArray(v)&&v[0]>now-3600000&&v[0]<=now);return Math.round(h.careHistory.reduce((a,v)=>a+v[1],0)*10)/10;}
 function updateCareLimit(h){$('careLimit').textContent='直近1時間のふれあい上昇：'+careUsed(h).toFixed(1)+' / 2.0';}
 let careScene3D=null;
-$('dressDraw').onclick=()=>{if(busy||state.money<500)return;state.money-=500;let r=Math.random()*100,i=dresses.findIndex(d=>(r-=d[2])<0);if(i<0)i=4;let duplicate=state.dresses.includes(i);if(duplicate)state.money+=200;else state.dresses.push(i);render();renderCare();$('dressResult').textContent=dresses[i][0]+(duplicate?'（重複：200 G返還）':' を獲得！');save();};
+$('dressDraw').onclick=()=>{if(busy||state.money<500)return;state.money-=500;let r=Math.random()*100,i=dresses.findIndex(d=>(r-=d[2])<0);if(i<0)i=dresses.length-1;let duplicate=state.dresses.includes(i);if(duplicate)state.money+=200;else state.dresses.push(i);render();renderCare();$('dressResult').textContent=dresses[i][0]+(duplicate?'（重複：200 G返還）':' を獲得！');save();};
 $('dressSelect').onchange=()=>{const h=carePool().find(h=>h.id===careId);if(!h||busy)return;const v=Number($('dressSelect').value);h.dress=state.dresses.includes(v)?v:-1;save();};
 setInterval(()=>{const h=carePool().find(h=>h.id===careId);if(h&&!$('tab-care').hidden)updateCareLimit(h);},1000);
 function renderCare() {
@@ -1032,6 +1032,7 @@ function renderTraining(){
  $('trainDo').onclick=()=>{if(busy||!h||!state.owned.includes(h)||used>=5||state.money<t.cost||h.s[trainingStat]>=cap)return; const gain=Math.min(t.gain,cap-h.s[trainingStat]); if(!confirm(`${t.cost} Gで${name(h)}の${labels[trainingStat]}を+${gain}しますか？`))return; state.money-=t.cost;h.s[trainingStat]+=gain;h.training=used+1;log(`${name(h)}：調教 ${labels[trainingStat]} +${gain}（${h.training}/5回）`);render();};
 }
 function render() {
+    renderChallenge();
     renderTraining();
     renderVersus();
     renderCare();
@@ -1169,7 +1170,7 @@ function paint3D(o,t){
  ell(0,y,0,.94,.51,.43,coat);
  for(const z of [-.32,.32]){ell(.63,.61,z,.12,.51,.105,coat);ell(.66,.10,z,.13,.09,.11,'#44352e');}
  ell(.53,y+.40+nod*.4,0,.32,.60,.30,coat,-.38);
- const outfit=dresses[racers[0].dress];if(outfit){ell(.66,y+.22+nod*.15,0,.30,.18,.34,outfit[1],-.25);poly([[.94,y+.27,0],[.87,y-.12,-.19],[.87,y-.12,.19]],outfit[1]);if(racers[0].dress>=2)line([.88,y+.12,-.22],[.88,y+.12,.22],'#f5d788',3);}
+ const outfit=dresses[racers[0].dress];if(outfit){ell(.66,y+.22+nod*.15,0,.30,.18,.34,outfit[1],-.25);poly([[.94,y+.27,0],[.87,y-.12,-.19],[.87,y-.12,.19]],outfit[1]);if(![0,1,5,6,7,8].includes(racers[0].dress))line([.88,y+.12,-.22],[.88,y+.12,.22],'#f5d788',3);}
  for(const z of [-.24,.24]){let wiggle=.04*Math.sin(t/120)*brush+.05*pet;ell(hx-.12,hy+.35,z*(1+wiggle),.105,.24,.105,coat);ell(hx-.015,hy+.37,z*(1+wiggle),.035,.15,.06,'#c69482');}
  ell(hx,hy,0,.43,.37,.36,coat);ell(hx+.27,hy-.13,0,.22,.20,.29,coat);
  ell(hx+.08,hy+.30,0,.23,.12,.25,mane);
@@ -1183,7 +1184,7 @@ function paint3D(o,t){
  const pet=o.action==='pet'?react:0, feed=o.action==='feed'?react:0, brush=o.action==='brush'?react:0;
  const nod=-.24*pet-.43*feed+.045*brush*Math.sin(t/90), lean=.12*pet+.20*feed;
  ell(x+.52+lean*.4,y+.43+nod*.4,z,.30,.60,.29,coat,-.45+nod*.5);
- const outfit=dresses[racers[i].dress];if(outfit){ell(x-.12,y+.12,z,.78,.44,.45,outfit[1]);ell(x+.55,y+.28,z,.28,.16,.32,outfit[1],-.35);if(racers[i].dress>=2)line([x-.78,y-.10,z-.43],[x+.35,y-.10,z-.43],'#f5d788',3);}
+ const outfit=dresses[racers[i].dress];if(outfit){ell(x-.12,y+.12,z,.78,.44,.45,outfit[1]);ell(x+.55,y+.28,z,.28,.16,.32,outfit[1],-.35);if(![0,1,5,6,7,8].includes(racers[i].dress))line([x-.78,y-.10,z-.43],[x+.35,y-.10,z-.43],'#f5d788',3);}
  const mane='#39291f';for(let j=0;j<4;j++)ell(x+.39+j*.10+lean*j/4,y+.55+j*.14+nod*j/4,z,.16,.20,.27,mane,-.4);
  const hx=x+.99+lean,hy=y+.88+nod+(running?.035*Math.sin(t/85+i):o.care?.025*Math.sin(t/800):0);
  ell(hx,hy,z,.46,.34,.32,coat,-.12+nod*.4);
@@ -1233,7 +1234,7 @@ $('race').onclick = async () => { if (busy)
     return; const demo=exhibition; exhibition=null; let h = demo ? demo[0] : [...state.fresh, ...state.owned].find(x => x.id === selected); if (!h)
     return; const grade=demo?0:$('grade').selectedIndex;
     if(!demo&&rankIndex(h)<gradeReq[grade]) { $('message').textContent='出走条件：'+ranks[gradeReq[grade]][1]+'ランク以上'; return; }
-    const tactical=!demo||demo.mode==='友達対戦';
+    const tactical=!demo||demo.mode==='友達対戦'||demo.mode==='伝説の馬';
     let urged=false, urgeStart=-1, urgePower=0;
     let energy=100, paceMode=1;
     const paceButtons=['paceSave','paceNormal','paceFast'];
@@ -1241,7 +1242,7 @@ $('race').onclick = async () => { if (busy)
     paceButtons.forEach(id=>$(id).disabled=true); energyUI();
     $('urge').disabled=true; $('urgeHint').textContent=tactical?'スタート後に1回使用可能':'歴代戦は自動走行';
     const weather=rand(0,2), ground=weather===2?rand(1,3):rand(0,1);
-    busy = true; let d = state.nextDistance, level = rankIndex(h) * 4, racers = demo || [h, ...makeRivals(h, level+grade*7)], pos = racers.map(() => 0), noise = racers.map(() => .94 + Math.random() * .12); $('track').innerHTML = '<div class="grandstand"><b>LIVE • '+gradeNames[grade]+' / '+["晴","曇","雨"][weather]+' / '+grounds[ground]+'</b></div>' + racers.map((r, i) => `<div class="lane"><div class="finish"></div><div class="runner ${i === 0 ? 'player' : ''}" id="r${i}">${raceHorseArt(i,r)}<small>${esc(name(r))}</small></div></div>`).join('') + '<div class="courseRail"></div><div class="courseInfo"><span>TRACKING CAMERA</span><span id="courseInfo"></span></div>'; start3D(racers); $('track').style.setProperty('--step', [125,165,220][d]+'ms'); drawCourse(pos, [1200,2000,3200][d]); $('raceResult').hidden = true; $('raceProgress').style.width = '0%'; $('raceRank').textContent = '順位 —'; $('raceRemain').textContent = '残り ' + [1200, 2000, 3200][d] + 'm'; $('racePhase').textContent = 'ゲート入り'; $('message').textContent = 'まもなくスタート！'; render(); const banner = document.createElement('div'); banner.className = 'raceBanner'; $('track').append(banner); let live = $('skillLive'); if (!live) { live = document.createElement('p'); live.id = 'skillLive'; $('track').after(live); } live.textContent = '固有能力：待機中'; let order = $('raceOrder'); if (!order) { order = document.createElement('div'); order.id = 'raceOrder'; order.className = 'raceOrder'; live.after(order); } updateRaceOrder(racers,pos); $('raceSetup').hidden=true; $('raceControls').hidden=!tactical; $('backSelect').hidden=true; $('raceView').scrollIntoView({block:'start',behavior:'instant'}); for (const word of ['3', '2', '1', 'START!']) {
+    busy = true; let d = demo?.challenge?.type ?? state.nextDistance, level = rankIndex(h) * 4, racers = demo || [h, ...makeRivals(h, level+[0,15,25,40][grade])], pos = racers.map(() => 0), noise = racers.map(() => .94 + Math.random() * .12); $('track').innerHTML = '<div class="grandstand"><b>LIVE • '+gradeNames[grade]+' / '+["晴","曇","雨"][weather]+' / '+grounds[ground]+'</b></div>' + racers.map((r, i) => `<div class="lane"><div class="finish"></div><div class="runner ${i === 0 ? 'player' : ''}" id="r${i}">${raceHorseArt(i,r)}<small>${esc(name(r))}</small></div></div>`).join('') + '<div class="courseRail"></div><div class="courseInfo"><span>TRACKING CAMERA</span><span id="courseInfo"></span></div>'; start3D(racers); $('track').style.setProperty('--step', [125,165,220][d]+'ms'); drawCourse(pos, [1200,2000,3200][d]); $('raceResult').hidden = true; $('raceProgress').style.width = '0%'; $('raceRank').textContent = '順位 —'; $('raceRemain').textContent = '残り ' + [1200, 2000, 3200][d] + 'm'; $('racePhase').textContent = 'ゲート入り'; $('message').textContent = 'まもなくスタート！'; render(); const banner = document.createElement('div'); banner.className = 'raceBanner'; $('track').append(banner); let live = $('skillLive'); if (!live) { live = document.createElement('p'); live.id = 'skillLive'; $('track').after(live); } live.textContent = '固有能力：待機中'; let order = $('raceOrder'); if (!order) { order = document.createElement('div'); order.id = 'raceOrder'; order.className = 'raceOrder'; live.after(order); } updateRaceOrder(racers,pos); $('raceSetup').hidden=true; $('raceControls').hidden=!tactical; $('backSelect').hidden=true; $('raceView').scrollIntoView({block:'start',behavior:'instant'}); for (const word of ['3', '2', '1', 'START!']) {
     banner.textContent = word;
     await new Promise(r => setTimeout(r, word === 'START!' ? 450 : 700));
 } banner.hidden = true; $('track').classList.add('running'); $('message').textContent = '各馬一斉にスタート！'; let tick = 0; let lastPhase = '';
@@ -1283,7 +1284,7 @@ $('race').onclick = async () => { if (busy)
     $('track').classList.remove('running');
     banner.hidden = true;
     let winner = crossed.sort((a, b) => a.t - b.t)[0].i;
-    if(demo){$('racePhase').textContent='ゴール！';$('message').textContent=(demo.mode||'歴代最強馬決定戦')+'：'+name(racers[winner])+(racers.length===1?' 完走！':' 優勝！');$('raceRank').textContent='決定戦終了';$('raceResult').innerHTML='<h2>'+ (racers.length===1?'単独走行完了：':'🏆 ')+esc(name(racers[winner]))+'</h2><p>'+ (demo.mode||'歴代最強馬決定戦') +(racers.length===1?' 完走':' 優勝')+'（戦績への影響なし）</p>'; $('raceResult').hidden=false;if(!demo.mode)state.nextDistance=rand(0,2);busy=false;render();return;} state.races++;
+    if(demo){if(demo.challenge&&winner===0&&!state.challengeWins.includes(demo.challenge.nickname)){state.challengeWins.push(demo.challenge.nickname);state.money+=demo.challenge.reward;log('伝説馬撃破：'+demo.challenge.nickname+' 賞金 '+demo.challenge.reward+' G');save();} $('racePhase').textContent='ゴール！';$('message').textContent=(demo.mode||'歴代最強馬決定戦')+'：'+name(racers[winner])+(racers.length===1?' 完走！':' 優勝！');$('raceRank').textContent='決定戦終了';$('raceResult').innerHTML='<h2>'+ (racers.length===1?'単独走行完了：':'🏆 ')+esc(name(racers[winner]))+'</h2><p>'+ (demo.mode||'歴代最強馬決定戦') +(racers.length===1?' 完走':' 優勝')+'（戦績への影響なし）</p>'+(demo.challenge&&winner===0?'<p>伝説馬撃破！ 初勝利報酬：'+demo.challenge.reward+' G（1回限り）</p>':''); $('raceResult').hidden=false;if(!demo.mode)state.nextDistance=rand(0,2);busy=false;render();return;} state.races++;
     const wasOwned = state.owned.some(x => x.id === h.id);
     const oldRank = rankIndex(h);
 
@@ -1360,7 +1361,7 @@ function decodeVersus(code) {
     if(code.length>4096 || !/^BH1\.[A-Za-z0-9+/]+={0,2}$/.test(code)) throw Error('コード形式が違います');
     const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(code.slice(4)),c=>c.charCodeAt(0))));
     const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
-    if(!x||typeof x.n!=='string'||!x.n.trim()||x.n.length>80||typeof x.m!=='boolean'||!Array.isArray(x.s)||x.s.length!==5||!x.s.every(v=>int(v,0,x.m?150:120))||!Array.isArray(x.k)||x.k.length>3||new Set(x.k).size!==x.k.length||!x.k.every(k=>typeof k==='string'&&Object.hasOwn(skillDefs,k))||!int(x.t,0,2)||!int(x.c,0,4)||!int(x.g,0,3)||!int(x.b,0,1000000)) throw Error('馬のデータが不正です');
+    if(!x||typeof x.n!=='string'||!x.n.trim()||x.n.length>80||typeof x.m!=='boolean'||!Array.isArray(x.s)||x.s.length!==5||!x.s.every(v=>int(v,0,x.m?150:120))||!Array.isArray(x.k)||x.k.length>3||new Set(x.k).size!==x.k.length||!x.k.every(k=>typeof k==='string'&&Object.hasOwn(skillDefs,k))||!int(x.t,0,2)||!int(x.c,0,coats.length-1)||!int(x.g,0,3)||!int(x.b,0,1000000)) throw Error('馬のデータが不正です');
     return {nickname:x.n,s:x.s,skills:x.k,type:x.t,coat:x.c,ground:x.g,best:x.b,mythic:x.m};
 }
 function renderVersus(){
@@ -1376,6 +1377,10 @@ $('vsCopy').onclick=async()=>{if(!$('vsOut').value)return;try{await navigator.cl
 $('vsIn').oninput=()=>{versusHorse=null;$('vsPreview').textContent='';renderVersus();};
 $('vsImport').onclick=()=>{try{versusHorse=decodeVersus($('vsIn').value.trim());$('vsPreview').innerHTML=`<div class="horse"><strong>${esc(name(versusHorse))} ／ ${ranks[rankIndex(versusHorse)][1]}</strong><p>${types[versusHorse.type]}適性</p>${versusHorse.s.map((v,i)=>`<p>${labels[i]}：${v}</p>`).join('')}${skillCard(versusHorse)}${traits(versusHorse)}</div>`;$('vsNotice').textContent='読み込み成功';}catch(e){versusHorse=null;$('vsPreview').textContent='';$('vsNotice').textContent='無効な対戦コードです。';}renderVersus();};
 $('vsRace').onclick=()=>{const h=state.owned.find(h=>String(h.id)===$('vsHorse').value);if(busy||!h||!versusHorse)return;const rival={...versusHorse};const cpu=makeRivals(h,rankIndex(h)*4).filter(r=>name(r)!==name(rival)).slice(0,3);exhibition=[h,rival,...cpu];exhibition.mode='友達対戦';showTab('battle');$('race').onclick();};
+
+const challenges=[{nickname:'疾風のアポロン',s:[100,80,96,85,90],type:0,coat:7,ground:0,skills:['wind','rocket'],reward:5000},{nickname:'漆黒のオーディン',s:[110,110,105,110,100],type:1,coat:5,ground:1,skills:['god','king'],reward:10000},{nickname:'白銀のペガサス',s:[115,130,110,125,120],type:2,coat:4,ground:0,skills:['phoenix','distance'],reward:20000},{nickname:'神域のゼウス',s:[145,145,140,145,140],type:1,coat:10,ground:0,skills:['divine','absolute','kick'],reward:50000}];
+state.challengeWins=Array.isArray(state.challengeWins)?state.challengeWins:[];
+function renderChallenge(){const el=$('challengeHorse'),old=el.value;el.innerHTML=state.owned.map(h=>`<option value="${h.id}">${esc(name(h))}</option>`).join('');if(state.owned.some(h=>String(h.id)===old))el.value=old;el.disabled=busy||!el.value;$('challengeList').innerHTML=challenges.map((r,i)=>`<div class="horse"><strong>${r.nickname} ${state.challengeWins.includes(r.nickname)?'✓ 撃破済み':''}</strong><div style="max-width:150px;background:#f4efe1;border-radius:10px">${careArt(r)}</div><p>${types[r.type]} / 合計 ${r.s.reduce((a,b)=>a+b,0)} / 初勝利 ${r.reward} G</p>${skillCard(r)}<button data-challenge="${i}" ${busy||!el.value?'disabled':''}>挑戦する</button></div>`).join('');document.querySelectorAll('[data-challenge]').forEach(b=>b.onclick=()=>{const h=state.owned.find(x=>String(x.id)===el.value),r=challenges[Number(b.dataset.challenge)];if(busy||!h||!r)return;exhibition=[h,{...r}];exhibition.mode='伝説の馬';exhibition.challenge=r;showTab('battle');$('race').onclick();});}
 
 showTab('select');
 render();
