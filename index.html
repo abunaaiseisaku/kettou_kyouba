@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="血統競馬">
 <meta name="theme-color" content="#123b2a">
-<title>血統競馬 Ver.105.0</title>
+<title>血統競馬 Ver.109.0</title>
 <style>
     * {
         box-sizing:border-box
@@ -658,18 +658,48 @@ body{background:radial-gradient(ellipse at 50% 0,#28523b 0,transparent 55%),repe
 #recruitHeading{margin:0;color:#ffe5a4}#recruitRules{margin:6px 0;font-size:14px}
 #recruitPanel button,#findStarter{width:100%}
 @media(max-width:420px){.secondaryTabs button{padding:5px 0;font-size:clamp(9px,2.6vw,11px)}#recruitPanel{padding:7px}}
+.secondaryTabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:650px){.secondaryTabs{grid-template-columns:repeat(3,minmax(0,1fr))}.secondaryTabs button{font-size:12px}.secondaryTabs button span{display:inline;margin-right:4px}}
+.saleIntro p{margin:4px 0 10px}.saleIntro summary{color:#ffe5a4;cursor:pointer}
+#saleSearch{display:block;width:100%;margin-top:12px;padding:11px;border-radius:8px;border:1px solid #b19860;background:#10291e;color:#fff}
+#saleNotice{color:#ffe29c;position:sticky;top:6px;z-index:6;background:#193f2d;border-radius:8px}
+#saleNotice:not(:empty){padding:10px;border:1px solid #daba74}#saleNotice:empty{display:none}
+#saleList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:10px}
+.saleRow{display:flex;align-items:center;gap:10px;padding:13px;background:#fff4dc;color:#26382b;border-radius:12px;border:1px solid #d5bb80}
+.saleRow div{flex:1;min-width:0;overflow-wrap:anywhere}.saleRow small{display:block;color:#54604d;font-size:12px}
+.saleRow button{font-size:14px;padding:9px;min-width:98px}.saleRow button:disabled{opacity:1;background:#e1d9c4;color:#73501c;border-color:#cabc9c}
+#saleDialog{width:min(93vw,430px);background:#112f24;color:#fff7e5;border:1px solid #d9bb76;border-radius:16px;padding:18px;max-height:90dvh;overflow:auto;overflow-wrap:anywhere}
+#saleDialog::backdrop{background:#06120cda}#saleDialog h2{margin:0 0 10px}#salePreview{width:100%;height:170px;display:block;border-radius:9px;margin-bottom:9px}#saleName,#saleDialog b{color:#ffe099}#saleDialog p{font-size:14px}#saleDialog button{flex:1;padding:10px 2px}#saleCancel{background:#234b39;color:#fff}#saleWarning{color:#ffccab}
 </style>
     <main>
         <header class="hero">
         <div class="brandMark" aria-hidden="true">♞</div><div class="brandText"><small>BREED • RACE • EVOLVE</small><h1>血統競馬</h1><p>勝利を重ね、伝説の血統へ。</p></div><div class="heroMoney"><small>所持金</small><strong id="headerMoney">0 G</strong></div>
         </header>
 
-        <div class="panel" id="score">
+        <aside id="storageHelp" hidden class="panel" role="alert"><p id="storageMessage"></p><button id="storageTools">セーブ管理を開く</button> <button id="rawExport" hidden>元データを退避</button></aside><div id="gameContent"><div class="panel" id="score">
         </div>
-        <nav class="tabs" aria-label="ゲームメニュー"><div class="primaryTabs"><button type="button" data-tab="select"><span aria-hidden="true">♞</span>馬選択</button><button type="button" data-tab="battle"><span aria-hidden="true">⚑</span>バトル</button><button type="button" data-tab="stable"><span aria-hidden="true">▤</span>保持確認</button><button type="button" data-tab="breed"><span aria-hidden="true">♡</span>交配</button><button type="button" data-tab="challenge"><span aria-hidden="true">♛</span>伝説馬</button><button type="button" data-tab="collection"><span aria-hidden="true">▥</span>馬図鑑</button></div><div class="secondaryTabs"><button type="button" data-tab="recruit"><span aria-hidden="true">✦</span>新規馬</button><button type="button" data-tab="care"><span aria-hidden="true">♡</span>ふれあい</button><button type="button" data-tab="legend"><span aria-hidden="true">♜</span>歴代最強馬</button><button type="button" data-tab="versus"><span aria-hidden="true">⇄</span>対戦コード</button><button id="medalNav" type="button" data-tab="medals"><span aria-hidden="true">🏆</span>実績<b id="medalNew" hidden></b></button></div></nav>
+        <nav class="tabs" aria-label="ゲームメニュー"><div class="primaryTabs"><button type="button" data-tab="select"><span aria-hidden="true">♞</span>馬選択</button><button type="button" data-tab="battle"><span aria-hidden="true">⚑</span>バトル</button><button type="button" data-tab="stable"><span aria-hidden="true">▤</span>保持確認</button><button type="button" data-tab="breed"><span aria-hidden="true">♡</span>交配</button><button type="button" data-tab="challenge"><span aria-hidden="true">♛</span>伝説馬</button><button type="button" data-tab="collection"><span aria-hidden="true">▥</span>馬図鑑</button></div><div class="secondaryTabs"><button type="button" data-tab="recruit"><span aria-hidden="true">✦</span>新規馬</button><button type="button" data-tab="care"><span aria-hidden="true">♡</span>ふれあい</button><button type="button" data-tab="legend"><span aria-hidden="true">♜</span>歴代最強馬</button><button type="button" data-tab="versus"><span aria-hidden="true">⇄</span>対戦コード</button><button id="medalNav" type="button" data-tab="medals"><span aria-hidden="true">🏆</span>実績<b id="medalNew" hidden></b></button><button type="button" data-tab="sale"><span aria-hidden="true">￥</span>売却</button></div></nav><section id="tab-sale" hidden>
+ <div class="sectionHead"><h2>保持馬の売却</h2><small id="saleCount"></small></div>
+ <div class="panel saleIntro">
+  <p>★ お気に入りと最後の1頭は売却できません。お気に入りの変更は「馬選択」から。</p>
+  <details><summary>売却価格と残る記録</summary><p>基本額はFからSSSの順に500、700、1,000、1,500、2,000、3,000、4,000、6,000、10,000 G。能力合計と同額のGを加算し、レア馬はさらに2,000 G、伝説馬は5,000 Gを加算します。</p><p>装備は手元に戻ります。図鑑・実績・殿堂入り記録と、子孫の血統図には売却後も記録が残ります。</p></details>
+  <input type="search" id="saleSearch" aria-label="馬名や種類で検索" placeholder="馬名・種類で検索">
+ </div>
+ <p id="saleNotice" role="status"></p><div id="saleList"></div>
+</section>
+<dialog id="saleDialog" aria-labelledby="saleTitle">
+ <h2 id="saleTitle">この馬を売却しますか？</h2>
+ <canvas id="salePreview" aria-label="売却する馬"></canvas>
+ <strong id="saleName"></strong><p id="saleDetails"></p>
+ <div class="line"><span>売却価格</span><b id="salePrice"></b></div>
+ <div class="line"><span>売却後の所持金</span><b id="saleBalance"></b></div>
+ <p id="saleWarning"></p>
+ <div class="line"><button id="saleCancel" autofocus>キャンセル</button><button id="saleConfirm">売却する</button></div>
+</dialog>
+
 <section id="tab-medals" hidden><div class="collectionHero"><small>ACHIEVEMENTS</small><h2 id="medalTotal"></h2><div class="bar"><i id="medalFill"></i></div></div>
 <p id="medalNote"></p>
-<div class="masterPrize"><canvas id="masterPortrait" aria-label="覚醒にんにんまる"></canvas><div><small>血統競馬マスター限定報酬</small><strong>覚醒にんにんまる</strong><span id="masterStatus"></span></div></div><div class="dexSwitch"><button type="button" id="medalTier0">初級</button><button type="button" id="medalTier1">上級</button></div><div class="cards" id="medalGrid"></div></section>
+<div class="masterPrize"><canvas id="masterPortrait" aria-label="覚醒にんにんまる"></canvas><div><small>馬図鑑コンプリート報酬</small><strong>覚醒にんにんまる</strong><span id="masterStatus"></span></div></div><div class="dexSwitch"><button type="button" id="medalTier0">初級</button><button type="button" id="medalTier1">上級</button></div><div class="cards" id="medalGrid"></div></section>
 <div id="medalToast" hidden role="status"></div>
         <section id="tab-collection" hidden><div class="toolbar dexSwitch"><button id="dexHorseBtn" type="button">馬の種類</button><button id="dexSkillBtn" type="button">固有能力</button></div><div id="collectionList"></div><div id="skillCollectionList" hidden></div></section><section id="tab-recruit" hidden>
  <div class="panel"><h2 id="recruitHeading"></h2><p id="recruitRules"></p><label id="recruitPicker">出走する保持馬<select id="recruitHorse"></select></label></div>
@@ -757,7 +787,7 @@ body{background:radial-gradient(ellipse at 50% 0,#28523b 0,transparent 55%),repe
         <p id="careLimit"></p><div class="toolbar careActions"><button data-care="pet">♡ なでる</button><button data-care="feed">🥕 ニンジン</button><button data-care="brush">✦ ブラッシング</button></div>
         <small>ふれあいとレースで親密度が上昇。MAXで金のハートバッジを獲得！</small>
     </div></div>
-</section><footer class="gameFooter"><details class="panel" id="backupPanel"><summary>セーブ管理（バックアップ・復元）</summary><p>プライベートブラウズを閉じる前にコードまたはファイルを保存してください。</p><button id="backupMake">セーブコード発行</button> <button id="backupCopy">コピー</button> <button id="backupFile">ファイル保存</button><textarea id="backupOut" readonly rows="3" style="width:100%" placeholder="発行したコード"></textarea><textarea id="backupIn" rows="3" style="width:100%" placeholder="復元するコードを貼り付け"></textarea><button id="backupRestore">コードから復元</button><p>ファイルから復元：<input id="backupPick" type="file" accept=".txt,.json,text/plain,application/json"></p><p id="backupNotice" role="status"></p></details><small>血統競馬 • Ver.105.0</small></footer></main>
+</section></div><footer class="gameFooter"><details class="panel" id="backupPanel"><summary>セーブ管理（バックアップ・復元）</summary><p id="previousInfo"></p><button id="previousRestore" hidden>前回の控えから復元</button><p>自動バックアップは同じ保存先に1回分だけ残ります。端末外にもファイル保存してください。</p><p>プライベートブラウズを閉じる前にコードまたはファイルを保存してください。</p><button id="backupMake">セーブコード発行</button> <button id="backupCopy">コピー</button> <button id="backupFile">ファイル保存</button><textarea id="backupOut" readonly rows="3" style="width:100%" placeholder="発行したコード"></textarea><textarea id="backupIn" rows="3" style="width:100%" placeholder="復元するコードを貼り付け"></textarea><button id="backupRestore">コードから復元</button><p>ファイルから復元：<input id="backupPick" type="file" accept=".txt,.json,text/plain,application/json"></p><p id="backupNotice" role="status"></p></details><small>血統競馬 • Ver.109.0</small></footer></main>
     <div id="birthOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="birthTitle">
         <div class="birthBox"><small>BREEDING CEREMONY</small>
             <h2 id="birthTitle">血統の継承</h2>
@@ -818,7 +848,7 @@ const grounds = ['良','稍重','重','不良'];
 const gradeReq = [0,3,4,5]; // rankIndex: F, C, B, A
 const gradeNames = ['通常','GⅢ','GⅡ','GⅠ'];
 const randomCoat = () => Math.random()<.02 ? 4 : [0,1,2,3,5,6,7,8,9,10,11][rand(0,10)];
-function traits(h) { return `${speciesInfo(h)?'<span class="gradeStamp">✦ '+speciesInfo(h)[1]+'</span>':''}${h.legendOrigin?'<span class="gradeStamp" style="color:#f3d17c">✦ '+(h.legendOrigin===specialLegendName?'特別伝説馬':'伝説馬')+'</span>':''}<p>${sexLabel(h)} ｜ 毛色：${coats[h.coat ?? 0][0]} ｜ 馬場適性：${grounds[h.ground ?? 0]}</p><div class="gradeStamps">${[3,2,1].map(g => `<span class="gradeStamp grade${g}">🏆 ${gradeNames[g]} ${h.trophies?.[g]||0}勝</span>`).join('')}</div>`; }
+function traits(h) { return (guardianMask(h)?'<span class="gradeStamp" style="color:#ffe292">四神血統　'+guardianText(guardianMask(h))+'</span>':'')+`${speciesInfo(h)?'<span class="gradeStamp">✦ '+speciesInfo(h)[1]+'</span>':''}${h.legendOrigin?'<span class="gradeStamp" style="color:#f3d17c">✦ '+(h.legendOrigin===specialLegendName?'特別伝説馬':'伝説馬')+'</span>':''}<p>${sexLabel(h)} ｜ 毛色：${coats[h.coat ?? 0][0]} ｜ 馬場適性：${grounds[h.ground ?? 0]}</p><div class="gradeStamps">${[3,2,1].map(g => `<span class="gradeStamp grade${g}">🏆 ${gradeNames[g]} ${h.trophies?.[g]||0}勝</span>`).join('')}</div>`; }
 const awaken = [['wind','kick','swift'],['stamina','fight','phoenix'],['god','rocket','divine'],['king','calm','absolute'],['kick','miracle','reverse']];
 const legendSkills=['sunrun','underlord','skywing','thunderjudge'];
 const skillDefs = {
@@ -893,13 +923,27 @@ const newBeasts=[
  ['abyss','深淵馬','#133b56','#6ff0ec',14,'血統限定種','深淵の引力','終盤で2位以下',6,'fin','void','fish','#6351cc','moon',(p,n)=>p>=.65&&n>1],
  ['forest','森羅馬','#336242','#c0ec71',0,'レース限定馬','木漏れ日','良馬場',3,'antler','leaf','fan','#269451','wind',(p,n,d,r,g)=>g===0],
  ['peak','岩峰馬','#785744','#ffc78c',2,'レース限定馬','山越え','長距離の中盤',8,'bull','shard','arrow','#b96f34','hoof',(p,n,d)=>d===2&&p>=.25&&p<.65],
- ['dusk','夕凪馬','#813d6c','#ffbc75',3,'レース限定馬','茜の翼','残り25%から',7,'moon','butterfly','mist','#ca567f','wing',p=>p>=.75]
+ ['dusk','夕凪馬','#813d6c','#ffbc75',3,'レース限定馬','茜の翼','残り25%から',7,'moon','butterfly','mist','#ca567f','wing',p=>p>=.75],
+ ['byakko','白虎馬','#f2f3ed','#293144',.005,'希少種','白虎の疾駆','序盤',8,'tiger','stripes','stripe','#354456','hoof',p=>p<.25],
+ ['seiryu','青龍馬','#1377a9','#5bfff0',.005,'希少種','蒼龍の舞','中盤',5,'antler','fin','fish','#084383','wind',p=>p>=.25&&p<.65],
+ ['suzaku','朱雀馬','#c22124','#ffb13b',.005,'希少種','紅蓮飛翔','終盤',6,'beak','plume','flame','#df3032','flame',p=>p>=.65],
+ ['genbu','玄武馬','#224843','#81dfae',.005,'希少種','玄武の歩み','長距離',4,'bull','shell','snake','#122b30','ring',(p,n,d)=>d===2],
+ ['kirin','麒麟馬','#db9c22','#fff598',null,'血統限定種','四神の加護','常時',4,'horn','divine','fan','#b3601a','crown',()=>true],
+ ['kitsune','九尾馬','#f4e4cb','#ff7152',.003,'希少種','狐火','中盤で2位以下',6,'fox','embers','fox','#cd3325','star',(p,n)=>p>=.25&&p<.65&&n>=2],
+ ['mecha','機械馬','#56677e','#47f6ff',.004,'希少種','起動加速','最初の10%',12,'machine','engine','bolt','#293045','rocket',p=>p<.1],
+ ['bones','骸骨馬','#292936','#eff5eb',.003,'希少種','蒼い鬼火','終盤で2位以下',7,'ram','bones','arrow','#2389ef','moon',(p,n)=>p>=.65&&n>=2],
+ ['venom','毒沼馬','#673576','#a0ff44',.004,'希少種','毒霧潜行','重・不良馬場',5,'wisp','toxic','snake','#943cc7','orb',(p,n,d,r,g)=>g>=2],
+ ['frostwyrm','氷龍馬','#68bcdc','#dbfaff',.002,'希少種','氷河の咆哮','走行率30%以上60%未満',6,'fork','bat','shard','#307acc','snow',p=>p>=.30&&p<.60],
+ ['firebird','不死鳥馬','#dc6525','#ffe54e',.002,'希少種','再燃','残り20%で2位以下',10,'beak','storm','flame','#c11b24','feather',(p,n)=>p>=.8&&n>=2],
+ ['chrono','時空馬','#3e356b','#ffda76',.001,'希少種','時の跳躍','走行率45%以上60%未満',11,'spear','clock','comet','#7452cc','compass',p=>p>=.45&&p<.60],
+ ['chaos','混沌馬','#38203f','#ff679a',.0008,'希少種','混沌の渦','中盤で3位以下',8,'bull','chaos','arrow','#682994','tri',(p,n)=>p>=.25&&p<.65&&n>=3],
+ ['cosmos','宇宙馬','#171440','#99aaff',.0005,'希少種','銀河の軌跡','残り15%から',12,'star','galaxy','prism','#884ede','orb',p=>p>=.85]
 ];
 const bloodTrio={},courseBeasts={},speciesGroup=new Map(species.map(([k],i)=>[k,i<5?'希少種':i<12?'血統限定種':'レース限定馬']));
 for(const [id,title,coat,mane,n,group] of newBeasts){
  speciesGroup.set(id,group);
  species.push([id,title,coat,mane,group==='希少種'?n:undefined]);
- if(group==='血統限定種')bloodTrio[n]=id;
+ if(group==='血統限定種'&&n!==null)bloodTrio[n]=id;
  if(group==='レース限定馬')courseBeasts[n]=id;
 }
 const randomSpeciesPool=species.filter(x=>speciesGroup.get(x[0])==='希少種');
@@ -943,6 +987,17 @@ function grantSpeciesPower(h){
 
 function speciesInfo(h){return species.find(x=>x[0]===h.species);}
 function rareSpecies(){let v=Math.random();for(const x of randomSpeciesPool){v-=x[4];if(v<0)return x[0];}}
+const guardians=['byakko','seiryu','suzaku','genbu'];
+function guardianMask(h){
+ if(!h)return 0;
+ if(h.species==='kirin')return 15;
+ const i=guardians.indexOf(h.species);
+ return (i<0?0:1<<i)|((h.guardianBlood??(h.ancestors||[]).reduce((n,a)=>n|guardianMask(a),0))&15);
+}
+function guardianText(mask){return ['白虎','青龍','朱雀','玄武'].filter((_,i)=>mask&(1<<i)).join('・')}
+function childSpecies(a,b){
+ return (guardianMask(a)|guardianMask(b))===15?'kirin':bloodSpecies(blood(a)|blood(b))||rareSpecies()
+}
 function blood(h){return (h.ancestors||[]).reduce((m,a)=>m|blood(a),(Number(h.legendBlood)||0)|(legendNames.includes(h.legendOrigin)?1<<legendNames.indexOf(h.legendOrigin):0))&15;}
 function bloodSpecies(m){return bloodTrio[m]||({3:'eclipse',5:'sunwing',9:'solar',6:'fallen',10:'hellbolt',12:'skybolt',15:'creation'})[m];}
 function collectionKey(h){return speciesInfo(h)?'s:'+h.species:(legendNames.includes(h.legendOrigin)||h.legendOrigin===specialLegendName)?'l:'+h.legendOrigin:'c:'+(h.coat??0);}
@@ -962,29 +1017,108 @@ function renderSkillCollection(){
 }
 let dexMode='horse';
 function newGuide(){
- return '<details class="panel" '+(document.querySelector('#rareGuide')?.open?'open':'')+' id="rareGuide"><summary style="cursor:pointer;color:#ffe3a0;font-weight:bold">新しい幻獣12種の入手ヒント</summary><p>希少種の確率は候補1頭ごと。血統限定種は両親の伝説血統を合わせて指定の3系統だけを揃えます。レース限定馬は対象レースで限定馬が10%で出現し、勝利時に30%で加入します。候補が複数なら出現枠は抽選です。</p>'+newBeasts.map(([id,title,,,n,group,skill])=>{
- const hint=group==='希少種'?'候補 '+Number((n*100).toFixed(3))+'%':group==='血統限定種'?legendNames.filter((v,i)=>n&(1<<i)).map(v=>v.split('の')[1]).join(' × '):venueNames[n];
+ return '<details class="panel" '+(document.querySelector('#rareGuide')?.open?'open':'')+' id="rareGuide"><summary style="cursor:pointer;color:#ffe3a0;font-weight:bold">追加幻獣26種の入手ヒント</summary><p>希少種の出現率は候補1頭ごと。勝利後の獲得率は30%。麒麟馬は両親の四神血統が全てそろうと確定で誕生します。ほかの追加血統限定種は両親の伝説血統を合わせて指定の3系統だけを揃えます。レース限定馬は対象レースで限定馬が10%で出現し、勝利時に30%で加入します。候補が複数なら出現枠は抽選です。</p>'+[...newBeasts.slice(12),...newBeasts.slice(0,12)].map(([id,title,,,n,group,skill])=>{
+ const hint=id==='kirin'?'白虎・青龍・朱雀・玄武の4系統を交配で集める':group==='希少種'?'候補 '+Number((n*100).toFixed(3))+'%':group==='血統限定種'?legendNames.filter((v,i)=>n&(1<<i)).map(v=>v.split('の')[1]).join(' × '):venueNames[n];
  return '<p><b>'+title+'</b>　'+hint+'<br><small>✦ '+skill+'　'+skillDefs['rare_'+id][1]+'</small></p>'
  }).join('')+'</details>';
 }
+const horseBookEntries=[...coats.map((x,i)=>['c:'+i,x[0],x[1],'通常毛色']),...legendNames.map((x,i)=>['l:'+x,x,['#e5ad39','#242333','#e9efff','#fff0c5'][i],'伝説馬']),...species.map(x=>['s:'+x[0],x[1],x[2],speciesGroup.get(x[0])])];
+function missingHorses(){
+ const owned=new Set(state.collection||[]);
+ return horseBookEntries.filter(([key])=>!owned.has(key)).length;
+}
 function renderCollection(){
- const entries=[...coats.map((x,i)=>['c:'+i,x[0],x[1],'通常毛色']),...legendNames.map((x,i)=>['l:'+x,x,['#e5ad39','#242333','#e9efff','#fff0c5'][i],'伝説馬']),...species.map(x=>['s:'+x[0],x[1],x[2],speciesGroup.get(x[0])])];
+ const entries=horseBookEntries;
  const valid=new Set(entries.map(x=>x[0]));state.collection=[...new Set([...(Array.isArray(state.collection)?state.collection:[]),...state.owned.map(collectionKey),...state.hall.map(collectionKey)])].filter(k=>valid.has(k));
  state.collectionRewards=Array.isArray(state.collectionRewards)?state.collectionRewards:[];
  const count=state.collection.length;for(const [pct,g] of [[25,5000],[50,15000],[75,30000],[100,100000]])if(count*100>=entries.length*pct&&!state.collectionRewards.includes(pct)){state.collectionRewards.push(pct);state.money+=g;log('馬図鑑 '+pct+'%達成！ +'+g+' G');}
- $('collectionList').innerHTML='<div class="collectionHero"><small>HORSE COLLECTION</small><h2>収集 '+count+' / '+entries.length+' 種</h2><div class="bar"><i style="width:'+(100*count/entries.length)+'%"></i></div></div><p>獲得済みの種類を永久登録。25 / 50 / 75 / 100%報酬：5,000 / 15,000 / 30,000 / 100,000 G</p>'+newGuide()+['通常毛色','伝説馬','希少種','血統限定種','レース限定馬'].map(group=>'<h3>'+group+'</h3><div class="cards">'+entries.filter(x=>x[3]===group).map(x=>{const found=state.collection.includes(x[0]);return '<div class="horse">'+(found?'<canvas class="dex3d" data-dex="'+esc(x[0])+'" aria-label="'+esc(x[1])+'の立体モデル"></canvas>':'<div class="dexUnknown" aria-label="未発見">?</div>')+'<strong>'+ (found?x[1]:'？？？')+'</strong><p>'+(found?'獲得済み':'未発見')+'</p></div>';}).join('')+'</div>').join('');
+ $('collectionList').innerHTML='<div class="collectionHero"><small>HORSE COLLECTION</small><h2>収集 '+count+' / '+entries.length+' 種</h2><div class="bar"><i style="width:'+(100*count/entries.length)+'%"></i></div></div><p>獲得済みの種類を永久登録。25 / 50 / 75 / 100%報酬：5,000 / 15,000 / 30,000 / 100,000 G</p><div class="panel" style="color:#ffe3a0"><b>覚醒にんにんまる</b><br>'+(state.masterGranted?'✓ 獲得済み':'本人を除く全'+entries.length+'種類の登録で自動加入。あと'+missingHorses()+'種類です。')+'</div>'+newGuide()+['通常毛色','伝説馬','希少種','血統限定種','レース限定馬'].map(group=>'<h3>'+group+'</h3><div class="cards">'+entries.filter(x=>x[3]===group).map(x=>{const found=state.collection.includes(x[0]);return '<div class="horse">'+(found?'<canvas class="dex3d" data-dex="'+esc(x[0])+'" aria-label="'+esc(x[1])+'の立体モデル"></canvas>':'<div class="dexUnknown" aria-label="未発見">?</div>')+'<strong>'+ (found?x[1]:'？？？')+'</strong><p>'+(found?'獲得済み':'未発見')+'</p></div>';}).join('')+'</div>').join('');
  $('collectionList').innerHTML+='<h3>特別伝説馬（収集対象外）</h3><div class="cards"><div class="horse"><canvas class="dex3d" data-dex="l:'+specialLegendName+'"></canvas><strong>'+specialLegendName+'</strong><p>'+masterLabel()+' '+(state.challengeWins?.includes(specialLegendName)?'／ 撃破済み':'')+'</p></div></div>';
  $('skillCollectionList').innerHTML=renderSkillCollection();updateDexMode();
 }
 function horse(level = 0) { return grantSpeciesPower({ id: state.next++, species:rareSpecies(), sex:randomSex(), coat:randomCoat(), ground:rand(0,3), trophies:[0,0,0,0], skills: initialSkills(), s: labels.map(() => rand(25 + level, Math.min(120, 85 + level))), type: rand(0, 2), gen: 1, parents: [], wins: 0, losses: 0, streak: 0, best: 0 }); }
 function init() { state = { dresses:[],challengeWins:[],money: 0, next: 1, wins: 0, races: 0, streak: 0, best: 0, owned: [], retired: [], hall: [], fresh: [], history: [], nextDistance: rand(0,2) }; state.fresh = newCandidates(); }
-try {
-    state = JSON.parse(localStorage.getItem('bloodhorse-v1'));
-    if (!state || !Array.isArray(state.fresh))
-        init();
+const MAIN='bloodhorse-v1', PREV=MAIN+'-previous', RAW=MAIN+'-damaged';
+let baseline=null, locked=false, booting=true, resetRequested=false, readOK=false;
+function warnSave(text){
+ $('storageHelp').hidden=false;$('storageMessage').textContent=text;
 }
-catch {
-    init();
+function progressOf(x){
+ return !!(x&&(x.owned?.length||x.retired?.length||x.hall?.length||x.races||x.wins||x.money||x.collection?.length||x.challengeWins?.length));
+}
+function openTools(){
+ $('backupPanel').open=true;$('backupPanel').scrollIntoView({block:'start'});
+}
+$('storageTools').onclick=openTools;
+function readPrevious(){
+ try{
+ const raw=localStorage.getItem(PREV);
+ if(!raw)return null;
+ const x=JSON.parse(raw);return progressOf(x)?x:null;
+ }catch{return null}
+}
+function refreshPrevious(){
+ const x=readPrevious();
+ $('previousRestore').hidden=!x;
+ $('previousInfo').textContent=x?'前回の控え　保持馬 '+x.owned.length+'頭 ／ '+x.races+'戦 ／ '+x.money+' G':'この保存先には自動バックアップがありません。';
+}
+function offerRaw(raw){
+ if(!raw)return;
+ $('rawExport').hidden=false;
+ $('rawExport').onclick=()=>{
+ const link=document.createElement('a');
+ link.download='bloodhorse-original-'+Date.now()+'.txt';
+ link.href=URL.createObjectURL(new Blob([raw],{type:'text/plain'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),15000)
+ };
+}
+try{
+ baseline=localStorage.getItem(MAIN);readOK=true;
+ if(baseline===null)init();
+ else{
+ state=JSON.parse(baseline);
+ if(!state||!Array.isArray(state.owned)||!Array.isArray(state.history)||!Number.isSafeInteger(state.next)||!['wins','money','races','streak','best'].every(k=>Number.isSafeInteger(state[k])&&state[k]>=0))throw Error();
+ if(!Array.isArray(state.fresh)||!state.fresh.length){
+ if(!progressOf(state))throw Error();
+ state.fresh=newCandidates();
+ warnSave('候補の一覧だけを再作成しました。残っている記録をファイル保存してください。');
+ }
+ if(!Array.isArray(state.hall||[])||![...state.owned,...state.fresh,...(state.hall||[]),...(Array.isArray(state.retired)?state.retired:[])].every(h=>h&&Array.isArray(h.s)&&h.s.length===5&&h.s.every(Number.isFinite)&&Number.isSafeInteger(h.id)))throw Error();
+ }
+ if(!progressOf(state)){
+ warnSave(readPrevious()?'前回の控えが残っています。新しく始める前に「セーブ管理」で確認してください。':baseline===null?'この保存先にはセーブが見つかりません。初めてなら下から初期馬を選べます。':'保存されている戦績・保持馬は0です。以前の記録がある場合はセーブ管理を確認してください。');
+ }
+}catch{
+ locked=true;init();
+ warnSave(readOK?'セーブを読み込めません。元の記録を保護し、自動保存を停止しました。':'端末の保存先にアクセスできません。自動保存を停止しました。');
+ offerRaw(baseline);
+}
+refreshPrevious();
+function writeGame(data,explicit=false){
+ const before=localStorage.getItem(MAIN);
+ if(!readOK||before!==baseline)throw Error('別画面で保存内容が変わったため上書きしません。今の記録をファイル保存してください。');
+ const next=JSON.stringify(data);
+ if(next===before)return true;
+ if(before){
+ let old;try{old=JSON.parse(before)}catch{}
+ if(locked&&explicit)localStorage.setItem(RAW,before);
+ else if(progressOf(old)){
+  try{localStorage.setItem(PREV,before)}
+  catch(e){if(explicit||resetRequested)throw e;warnSave('控えの更新に失敗しました。ファイルにも保存してください。')}
+ }
+ }
+ localStorage.setItem(MAIN,next);baseline=next;resetRequested=false;
+ refreshPrevious();return true;
+}
+function save(){
+ if(booting||locked||(!resetRequested&&!progressOf(state)))return;
+ try{
+ const first=!baseline||!progressOf(JSON.parse(baseline));
+ if(first&&readPrevious()&&!resetRequested&&!state.owned.length){
+ warnSave('以前の控えが残っています。セーブ管理で復元するか、現在のプレイをファイル保存してください。');return;
+ }
+ if(first)$('storageHelp').hidden=true;
+ writeGame(state);
+ }catch(e){warnSave('自動保存失敗。'+(e.name==='QuotaExceededError'?'容量不足です。':'')+'この画面を閉じず、セーブ管理でファイル保存してください。'+e.message)}
 }
 if (![0,1,2].includes(state.nextDistance)) state.nextDistance = rand(0,2);
 state.money = Number.isSafeInteger(state.money) && state.money >= 0 ? state.money : 0;
@@ -1010,10 +1144,6 @@ for (const h of [...state.owned, ...state.fresh, ...state.retired]) {
     }
 }
 for(const h of state.hall){const live=state.owned.find(x=>x.id===h.id); if(live)h.sex=live.sex;}
-function save() { try {
-    localStorage.setItem('bloodhorse-v1', JSON.stringify(state));
-}
-catch { } }
 function name(h) { return h.nickname || 'ホース ' + h.id; }
 function esc(v) { return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function log(t) { state.history.unshift(t); state.history = state.history.slice(0, 100); }
@@ -1051,7 +1181,7 @@ function rankCard(h) {
 // Store a snapshot of each parent, including all recorded ancestors.
 function pedigreeSnapshot(h) {
     return {
-        name: name(h), species:h.species, legendBlood:blood(h), legendOrigin:h.legendOrigin, sex:h.sex, type:h.type, mythic:!!h.mythic, coat:h.coat, ground:h.ground, trophies:[...(h.trophies||[0,0,0,0])], gen: h.gen, skills: [...(h.skills || [])], s: [...h.s], best: h.best || 0, rank:rankIndex(h), losses: h.losses || 0,
+        name: name(h), species:h.species, guardianBlood:guardianMask(h), legendBlood:blood(h), legendOrigin:h.legendOrigin, sex:h.sex, type:h.type, mythic:!!h.mythic, coat:h.coat, ground:h.ground, trophies:[...(h.trophies||[0,0,0,0])], gen: h.gen, skills: [...(h.skills || [])], s: [...h.s], best: h.best || 0, rank:rankIndex(h), losses: h.losses || 0,
         ancestors: h.ancestors || (h.parents || []).map(n => ({ name: n, unknown: true, ancestors: [] }))
     };
 }
@@ -2402,7 +2532,7 @@ function drawPickPreviews(){if(tab==="collection"){drawCollectionPreviews();retu
 window.addEventListener('resize',()=>requestAnimationFrame(drawPickPreviews));
 function mountChallengeRace(){const panel=$('challengeRacePanel');panel.hidden=false;for(const id of ['raceView','message','raceResult'])panel.append($ (id));}
 function restoreBattleRace(){const panel=[$('challengeRacePanel'),$('recruitPanel')].find(p=>!p.hidden);if(!panel)return;const home=$('raceSetup').parentElement;for(const id of ['raceView','message','raceResult'])home.insertBefore($(id),$('backSelect').parentElement);panel.hidden=true;clearRaceView();}
-function showTab(t) { if (busy) return; if(t!==tab)restoreBattleRace(); tab = t; document.querySelectorAll("section[id^=tab-]").forEach(e => e.hidden = e.id !== "tab-" + t); document.querySelectorAll("[data-tab]").forEach(e => {const active=e.dataset.tab===t;e.classList.toggle("active",active);e.setAttribute("aria-current",active?"page":"false");}); if(t==="medals")updateMedals(true);if(t==="challenge")renderChallenge(); if(t==="recruit")scheduleRareCandidates(); if(t==="battle")requestAnimationFrame(drawBattlePreview); if(t==="recruit"||t==="select"||t==="challenge"||t==="stable"||t==="collection")requestAnimationFrame(drawPickPreviews); }
+function showTab(t) { if (busy) return; if(t!==tab)restoreBattleRace(); tab = t; document.querySelectorAll("section[id^=tab-]").forEach(e => e.hidden = e.id !== "tab-" + t); document.querySelectorAll("[data-tab]").forEach(e => {const active=e.dataset.tab===t;e.classList.toggle("active",active);e.setAttribute("aria-current",active?"page":"false");}); if(t==='sale'){$('saleNotice').textContent='';renderSale()}if(t==="medals")updateMedals(true);if(t==="challenge")renderChallenge(); if(t==="recruit")scheduleRareCandidates(); if(t==="battle")requestAnimationFrame(drawBattlePreview); if(t==="recruit"||t==="select"||t==="challenge"||t==="stable"||t==="collection")requestAnimationFrame(drawPickPreviews); }
 document.querySelectorAll("[data-tab]").forEach(e => e.onclick = () => {if(busy)return;showTab(e.dataset.tab);window.scrollTo(0,0);});
 $('goChallenge').onclick=()=>{if(!busy){showTab('challenge');window.scrollTo(0,0);}};
 function drawBattlePreview(){const canvas=$('battlePreview'),h=selectedHorse();canvas.hidden=!h;if(h&&!$('tab-battle').hidden&&!$('raceSetup').hidden){const ctx=canvas.getContext('2d');if(ctx)paint3D({canvas,ctx,racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);}}
@@ -2424,7 +2554,7 @@ $('hallClose').onclick=()=>{$('hallCeremony').hidden=true;scheduleRareCandidates
 // Distinct reveals for candidates, course appearances, and permanent acquisitions.
 let rareRevealActive=false,rareCandidateScheduled=false;
 function scheduleRareCandidates(){
- if(rareCandidateScheduled)return;rareCandidateScheduled=true;
+ if(rareCandidateScheduled||locked||(!state.owned.length&&readPrevious()))return;rareCandidateScheduled=true;
  requestAnimationFrame(()=>{rareCandidateScheduled=false;if(tab!=='recruit'||busy||rareRevealActive||!$('hallCeremony').hidden||!$('birthOverlay').hidden)return;
   const seen=new Set(Array.isArray(state.rareCandidateSeen)?state.rareCandidateSeen:[]);
   const pending=state.fresh.filter(h=>randomSpeciesPool.some(sp=>sp[0]===h.species)&&!seen.has(h.id));
@@ -2446,7 +2576,7 @@ function playRareAcquisitions(horses,done=()=>{},mode=false){
   dialog.classList.toggle('rareAppearance',appearance);dialog.classList.toggle('rareCandidate',candidate);
   $('rareCanvas').setAttribute('aria-label',appearance||candidate?'出現した馬の立体モデル':'獲得馬の立体モデル');
   const stats='能力合計 '+h.s.reduce((a,b)=>a+b,0);
-  $('rareStats').textContent=appearance?(venueNames[scene3D?.venue]||'限定レース')+' ｜ '+stats+' ｜ このレースに勝利すると30%の確率で獲得！':candidate?stats+(state.owned.length?' ｜ この馬に勝つと必ず仲間になります！':' ｜ 初期馬として無料で選べます！'):stats+' ｜ 第'+(h.gen||1)+'世代 ｜ 保持馬に登録済み';
+  $('rareStats').textContent=appearance?(venueNames[scene3D?.venue]||'限定レース')+' ｜ '+stats+' ｜ このレースに勝利すると30%の確率で獲得！':candidate?stats+(state.owned.length?' ｜ この馬に勝つと30%で獲得！ 勝負後は3頭とも入れ替わります。':' ｜ 初期馬として無料で選べます！'):stats+' ｜ 第'+(h.gen||1)+'世代 ｜ 保持馬に登録済み';
   $('rareContinue').textContent=appearance?'レースへ進む':queue.length?'次の馬へ':candidate?'新規馬へ':'閉じる';
   if(!dialog.open&&!dialog.classList.contains('rareFallback')){try{dialog.showModal();}catch(e){dialog.classList.add('rareFallback');dialog.setAttribute('open','');document.querySelector('main').inert=true;}}
   if(candidate){state.rareCandidateSeen=[...new Set([...(state.rareCandidateSeen||[]).filter(id=>state.fresh.some(x=>x.id===id)),h.id])];save();}
@@ -2608,6 +2738,8 @@ function renderInheritance(){
     if([...el.options].some(o=>o.value===previous)) el.value=previous;
     el.disabled=busy||pair.length!==2;
     $('inheritHint').textContent=el.value?'選択した親の能力値を必ず継承します（突然変異で上昇する場合あり）。':'親を2頭選ぶと確定継承を指定できます。子は高い方の親ランクを継承します。';
+    const mask=pair.reduce((m,h)=>m|guardianMask(h),0);
+    if(mask)$('inheritHint').textContent+='　四神血統：'+guardianText(mask)+(mask===15&&validPair()?' ｜ 麒麟馬の誕生確定！':' ｜ 4系統で麒麟馬が誕生します。');
 }
 $('inheritLock').onchange=renderInheritance;
 function statScale(h,i){return Math.max(120,...(h?.s||[]));}
@@ -2626,15 +2758,16 @@ function renderTraining(){
  $('trainHorse').onchange=e=>{trainingHorse=e.target.value;renderTraining()}; $('trainStat').onchange=e=>{trainingStat=Number(e.target.value);renderTraining()}; $('trainCoach').onchange=e=>{trainingCoach=Number(e.target.value);renderTraining()};
  $('trainDo').onclick=()=>{if(busy||!h||!carePool().includes(h)||!gain||state.money<cost)return; if(!confirm(`${cost} Gで${name(h)}の${labels[trainingStat]}の${effect}を+${gain}しますか？`))return; state.money-=cost;h.s[trainingStat]+=gain;h.training=used+1;log(`${name(h)}：調教 ${labels[trainingStat]} ${effect} +${gain}（${h.training}回）`);render();};
 }
+function recruitRate(h){return speciesInfo(h)?0.30:0.50}
 function renderRecruit(){
  const free=!state.owned.length,el=$('recruitHorse');
  $('recruitPicker').hidden=free;
  $('recruitHeading').textContent=free?'最初の1頭を選ぼう':'新規馬と一騎打ち';
- $('recruitRules').textContent=free?'好きな1頭を無料で迎えられます。2頭目からは保持馬で勝負しよう。':'勝てば相手が必ず仲間になります。負けても再挑戦できます。挑戦は無料で、戦績・ランクには影響しません。通常・重賞レース後は候補が入れ替わります。';
+ $('recruitRules').textContent=free?'好きな1頭を無料で迎えられます。2頭目からは保持馬で勝負しよう。':'勝利時の獲得率は通常馬50%、レア馬30%。勝敗にかかわらず1戦で3頭とも入れ替わります。挑戦は無料で、戦績・ランクには影響しません。通常・重賞レース後は候補が入れ替わります。';
  el.replaceChildren(...state.owned.map(h=>new Option(name(h)+' ｜ '+types[h.type]+' 合計 '+h.s.reduce((a,b)=>a+b,0),h.id)));
  if(selectedHorse())el.value=String(selected);
  el.disabled=busy;
- $('fresh').innerHTML=state.fresh.map(h=>card(h,false,false,true).replace('この馬を選ぶ',free?'無料で迎える':'この馬と勝負（'+[1200,2000,3200][h.type]+'m）')).join('');
+ $('fresh').innerHTML=state.fresh.map(h=>card(h,false,false,true).replace('この馬を選ぶ',free?'無料で迎える':'勝負する（'+[1200,2000,3200][h.type]+'m）｜ 勝利時 '+Math.round(recruitRate(h)*100)+'%')).join('');
  for(const b of $('fresh').querySelectorAll('.pickHorse')){
   const id=Number(b.closest('[data-id]').dataset.id);
   b.onclick=()=>startRecruit(id);
@@ -2645,13 +2778,14 @@ function recruitCandidate(target){
  if(index<0||state.owned.some(h=>h.id===target.id))return false;
  const free=!state.owned.length;
  state.owned.push(target);
- const next=horse();next.nickname=randomName([...state.fresh.map(name),...state.owned.map(name)]);
- state.fresh[index]=next;
+ if(free){const next=horse();next.nickname=randomName([...state.fresh.map(name),...state.owned.map(name)]);
+ state.fresh[index]=next;}
  log((free?'初期馬を無料で獲得：':'一騎打ちで獲得：')+name(target));
  return true;
 }
 function startRecruit(id){
  if(busy||rareRevealActive)return;
+ if(!state.owned.length&&readPrevious()&&!confirm('前回の控えが残っています。復元するにはキャンセルしてセーブ管理へ進んでください。新しいプレイを始めますか？'))return;
  const target=state.fresh.find(h=>h.id===id);
  if(!target)return;
  if(!state.owned.length){
@@ -2667,18 +2801,26 @@ function startRecruit(id){
  for(const key of ['raceView','message','raceResult'])panel.append($(key));
  $('race').onclick();
 }
+function settleRecruit(target,won){
+ if(!state.fresh.includes(target))return false;
+ const got=won&&Math.random()<recruitRate(target)&&recruitCandidate(target);
+ state.fresh=newCandidates();state.rareCandidateSeen=[];
+ if(!got)log('新規馬獲得戦：'+name(target)+(won?'に勝利・獲得ならず':'に敗北'));
+ return got;
+}
 function finishRecruit(target,won){
- const got=won&&recruitCandidate(target);
+ const got=settleRecruit(target,won);
  busy=false;
  $('racePhase').textContent='ゴール！';
  $('raceRank').textContent=won?'1着':'2着';
  $('message').textContent='新規馬獲得戦 ｜ 戦績・ランクへの影響なし';
  const result=$('raceResult');
  result.hidden=false;result.className='raceResult'+(got?' win':'');
- result.innerHTML='<h2>'+(got?'新規馬獲得！':'惜しくも敗北')+'</h2><p>'+esc(name(target))+(got?'を保持馬に追加しました。':'に無料で再挑戦できます。')+'</p>';
- const btn=document.createElement('button');btn.textContent=got?'獲得した馬でバトルへ':'もう一度勝負する';
- btn.onclick=()=>{if(busy)return;if(!got){startRecruit(target.id);return}selected=target.id;showTab('battle');render();window.scrollTo(0,0)};
- result.append(btn);render();if(got)playRareAcquisitions([target]);
+ result.innerHTML='<h2>'+(got?'新規馬獲得！':won?'勝利！ 獲得ならず':'惜しくも敗北')+'</h2><p>'+esc(name(target))+(got?'を保持馬に追加しました。':won?'は仲間になりませんでした。':'に敗れました。')+'</p><p>候補3頭を入れ替えました。</p>';
+ const next=document.createElement('button');next.textContent='次の3頭を見る';
+ next.onclick=()=>{if(busy)return;restoreBattleRace();$('recruitHeading').scrollIntoView({block:'start'});scheduleRareCandidates()};result.append(next);
+ if(got){const b=document.createElement('button');b.textContent='獲得した馬でバトルへ';b.style.marginTop='8px';b.onclick=()=>{if(busy)return;selected=target.id;showTab('battle');render();window.scrollTo(0,0)};result.append(b)}
+ render();if(got)playRareAcquisitions([target]);
 }
 
 $('findStarter').onclick=()=>showTab('recruit');
@@ -2695,12 +2837,79 @@ $('rerollFresh').onclick = () => {
 let medalLevel=0,medalTimer;
 const medalLevels=['初級','上級'];
 // Both tiers use the same persistent records. A cleared goal stays cleared after demotion.
+let salePending=null;
+const saleBases=[500,700,1000,1500,2000,3000,4000,6000,10000];
+function saleTotal(h){return h.s.reduce((n,v)=>n+v,0)}
+function saleKind(h){return h.legendOrigin?'伝説馬':speciesInfo(h)?.[1]||coats[h.coat??0][0]}
+function saleValue(h){return saleBases[rankIndex(h)]+saleTotal(h)+(h.legendOrigin?5000:speciesInfo(h)?2000:0)}
+function saleBlock(h){
+ if(!h||!state.owned.includes(h))return '対象外';
+ if(h.favorite)return '★ 保護中';
+ if(state.owned.length<=1)return '最後の1頭';
+ if(locked||busy||booting)return '処理中';
+ if(!Number.isSafeInteger(state.money+saleValue(h)))return '金額上限';
+ return '';
+}
+function renderSale(){
+ if(tab!=='sale')return;
+ const q=$('saleSearch').value.trim().toLowerCase();
+ const list=state.owned.filter(h=>(name(h)+' '+saleKind(h)).toLowerCase().includes(q));
+ $('saleCount').textContent='売却可能 '+state.owned.filter(h=>!saleBlock(h)).length+' / '+state.owned.length+'頭';
+ $('saleList').innerHTML=list.map(h=>{
+ const reason=saleBlock(h);
+ return '<article class="saleRow"><div><strong>'+(h.favorite?'★ ':'')+esc(name(h))+'</strong><small>'+esc(saleKind(h))+' ｜ '+sexLabel(h)+' ｜ 第'+h.gen+'世代</small><small>'+ranks[rankIndex(h)][1]+'ランク ｜ 合計 '+saleTotal(h)+' ｜ '+breedRight(h)+'</small><b>'+saleValue(h).toLocaleString()+' G</b></div><button type="button" data-sell="'+h.id+'" '+(reason?'disabled':'')+'>'+(reason||'売却を確認')+'</button></article>';
+ }).join('')||(state.owned.length?'該当する馬がいません。':'保持馬がいません。');
+}
+$('saleSearch').oninput=()=>{$('saleNotice').textContent='';renderSale()};
+$('saleList').onclick=e=>{
+ const b=e.target.closest('[data-sell]');
+ if(!b||tab!=='sale'||b.disabled)return;
+ const h=state.owned.find(x=>x.id===Number(b.dataset.sell));
+ if(saleBlock(h))return;
+ const price=saleValue(h);
+ salePending={h,price};
+ $('saleName').textContent=name(h)+' ｜ '+saleKind(h);
+ $('saleDetails').textContent=sexLabel(h)+' ｜ 第'+h.gen+'世代 ｜ '+ranks[rankIndex(h)][1]+'ランク ｜ 合計 '+saleTotal(h)+'\n　'+breedRight(h);
+ $('salePrice').textContent=price.toLocaleString()+' G';
+ $('saleBalance').textContent=(state.money+price).toLocaleString()+' G';
+ $('saleWarning').textContent=(h.legendOrigin===specialLegendName?'全種収集の報酬は1度限りです。売却しても再配布されません。':'売却後は買い戻せません。')+(selected===h.id?'出走馬の選択も解除します。':'')+(parents.has(h.id)?'交配の選択も解除します。':'');
+ $('saleDialog').showModal();
+ const canvas=$('salePreview');
+ paint3D({canvas,ctx:canvas.getContext('2d'),racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);
+};
+function cancelSale(){salePending=null;$('saleDialog').close()}
+$('saleCancel').onclick=cancelSale;
+$('saleDialog').oncancel=()=>{salePending=null};
+$('saleConfirm').onclick=()=>{
+ if(!salePending||!$('saleDialog').open||tab!=='sale')return;
+ const {h,price}=salePending;cancelSale();
+ if(saleBlock(h)||price!==saleValue(h)){
+  $('saleNotice').textContent='状態が変わったため売却を中止しました。';renderSale();return;
+ }
+ const record=name(h)+'を売却　+'+price.toLocaleString()+' G';
+ const sold=state.soldStats||{};
+ const soldStats={born:(sold.born||0)+(h.parents?.length===2?1:0),
+ grades:[0,1,2,3].map(i=>(sold.grades?.[i]||0)+(h.trophies?.[i]||0)),
+ gen:Math.max(sold.gen||0,h.gen||0),training:Math.max(sold.training||0,h.training||0),
+ rank:Math.max(sold.rank||0,recoveryRank(h),ranks.reduce((n,r,i)=>h.best>=r[0]?i:n,0)),
+ bond:Math.max(sold.bond||0,h.bond||0)};
+ const next={...state,soldStats,owned:state.owned.filter(x=>x!==h),money:state.money+price,history:[record,...state.history].slice(0,100)};
+ try{writeGame(next,true)}catch(err){$('saleNotice').textContent='保存できないため売却を中止しました。'+err.message;return}
+ state=next;
+ if(selected===h.id){selected=null;clearRaceView()}
+ parents.delete(h.id);legendPicks.delete(h.id);pastureIds.delete(h.id);openEquip.delete(h.id);
+ if(careId===h.id)careId=null;
+ if(trainingHorse===String(h.id))trainingHorse='';
+ $('vsOut').value='';
+ render();$('saleNotice').textContent=record+' ｜ 残り'+state.owned.length+'頭';
+};
 function medalGoals(){
+ const sold=state.soldStats||{};
  const pool=[...state.owned,...state.retired],book=state.collection||[];
  const max=f=>pool.reduce((n,h)=>Math.max(n,Number(f(h))||0),0);
- const grade=g=>pool.reduce((n,h)=>n+(Number(h.trophies?.[g])||0),0);
+ const grade=g=>(sold.grades?.[g]||0)+pool.reduce((n,h)=>n+(Number(h.trophies?.[g])||0),0);
  const g1=grade(3), legends=challenges.filter(r=>state.challengeWins.includes(r.nickname)).length;
- const rank=Math.max(state.hall.length?8:0,max(h=>Math.max(recoveryRank(h),ranks.reduce((n,r,i)=>h.best>=r[0]?i:n,0))));
+ const rank=Math.max(sold.rank||0,state.hall.length?8:0,max(h=>Math.max(recoveryRank(h),ranks.reduce((n,r,i)=>h.best>=r[0]?i:n,0))));
  const skills=Object.keys(skillDefs).filter(k=>Object.hasOwn(state.skillCollection||{},k)).length;
  const rare=species.filter(s=>book.includes('s:'+s[0])).length;
  return [
@@ -2708,12 +2917,12 @@ function medalGoals(){
  ['streak','連勝の始まり','無敗の快進撃','通算の最高連勝数',state.best,3,20,'連勝'],
  ['rank','実力馬の誕生','殿堂の主役','到達した最高ランク',rank,3,8,''],
  ['grade','重賞デビュー','GⅠの覇者',['GⅢ・GⅡ・GⅠの合計勝利数','GⅠの合計勝利数'],[grade(1)+grade(2)+g1,g1],1,10,'勝'],
- ['breed','はじめての交配','名門牧場','交配で生まれた子の数',pool.filter(h=>h.parents?.length===2).length,1,20,'頭'],
- ['gen','血統の継承','十代の系譜','育てた血統の最高世代',max(h=>h.gen),3,10,'世代'],
- ['train','初めての調教','専属トレーナー','同じ馬の調教回数',max(h=>h.training),1,15,'回'],
- ['bond','心を通わせて','一心同体','1頭の親密度',max(h=>h.bond),20,100,''],
- ['book','牧場の仲間','馬図鑑の達人','馬図鑑の登録数',book.length,5,33,'種'],
- ['rare','幻獣との出会い','幻獣の収集家','希少種・血統限定種・レース限定馬の登録数',rare,1,17,'種'],
+ ['breed','はじめての交配','名門牧場','交配で生まれた子の数',(sold.born||0)+pool.filter(h=>h.parents?.length===2).length,1,20,'頭'],
+ ['gen','血統の継承','十代の系譜','育てた血統の最高世代',Math.max(sold.gen||0,max(h=>h.gen)),3,10,'世代'],
+ ['train','初めての調教','専属トレーナー','同じ馬の調教回数',Math.max(sold.training||0,max(h=>h.training)),1,15,'回'],
+ ['bond','心を通わせて','一心同体','1頭の親密度',Math.max(sold.bond||0,max(h=>h.bond)),20,100,''],
+ ['book','牧場の仲間','馬図鑑の達人',['馬図鑑の登録数','覚醒にんにんまるを除く全種類を登録'],book.length,5,horseBookEntries.length,'種'],
+ ['rare','幻獣との出会い','幻獣の収集家','希少種・血統限定種・レース限定馬の登録数',rare,1,species.length,'種'],
  ['skill','才能の発見','能力の探究者','固有能力図鑑の登録数',skills,5,36,'種'],
  ['legends','伝説への挑戦','伝説を超えて',['倒した伝説馬の数','覚醒にんにんまるを含む全伝説馬を撃破'],legends,1,challenges.length,'頭']
  ].flatMap(([id,a,b,desc,values,l,h,unit])=>[0,1].map(level=>({
@@ -2722,16 +2931,16 @@ function medalGoals(){
  })));
 }
 function masterLabel(){
- return '血統競馬マスター限定報酬'+(state.masterGranted?'（獲得済み）':'（全24実績で獲得）');
+ return '馬図鑑コンプリート報酬'+(state.masterGranted?'（獲得済み）':'（あと'+missingHorses()+'種類）');
 }
-function awardMaster(){
- if(state.masterGranted||busy)return false;
+function awardBookReward(){
+ if(state.masterGranted||busy||missingHorses()!==0)return false;
  const r=challenges.find(h=>h.special);
  if(state.owned.some(h=>h.legendOrigin===specialLegendName)){state.masterGranted=true;save();return false}
  const reward=makeLegendHorse(r);
  state.owned.push(reward);
  state.masterGranted=true;
- log('血統競馬マスター達成！ '+specialLegendName+'を保持馬に追加');
+ log('馬図鑑コンプリート！ '+specialLegendName+'を保持馬に追加');
  save();
  return true;
 }
@@ -2746,6 +2955,7 @@ function updateMedals(opening=false){
  const done=new Set(had?old.done:[]),seen=new Set(Array.isArray(old.seen)?old.seen:[]);
  const added=[];
  for(const g of goals){
+  if((g.id==='book-1'||g.id==='rare-1')&&g.value<g.target){done.delete(g.id);seen.delete(g.id);}
   if(!done.has(g.id)&&g.value>=g.target){done.add(g.id);added.push(g)}
   g.done=done.has(g.id);g.fresh=g.done&&!seen.has(g.id);
  }
@@ -2761,14 +2971,14 @@ function updateMedals(opening=false){
   $('medalToast').textContent='🏆 '+medalLevels[added[0].level]+'実績達成　'+added[0].title+(added.length>1?' ほか'+(added.length-1)+'件':'');
   $('medalToast').hidden=false;medalTimer=setTimeout(()=>$('medalToast').hidden=true,3600);
  }
- const granted=count===goals.length&&awardMaster();
+ const granted=awardBookReward();
  if(granted){
   clearTimeout(medalTimer);
-  $('medalToast').textContent='🏆 血統競馬マスター達成！ '+specialLegendName+'を保持馬に追加しました。';
+  $('medalToast').textContent='🏆 馬図鑑コンプリート！ '+specialLegendName+'を保持馬に追加しました。';
   $('medalToast').hidden=false;medalTimer=setTimeout(()=>$('medalToast').hidden=true,6500);
  }
  if(opening||tab==='medals'){
-  $('masterStatus').textContent=state.masterGranted?'✓ 獲得済み ｜ 保持確認で見られます':'全実績達成で自動加入 ｜ あと'+(goals.length-count)+'件';
+  $('masterStatus').textContent=state.masterGranted?'✓ 獲得済み ｜ 保持確認で見られます':'本人を除く全'+horseBookEntries.length+'種類で自動加入 ｜ あと'+missingHorses()+'種類';
   requestAnimationFrame(drawMaster);
   $('medalTotal').textContent='実績　'+count+' / '+goals.length;
   $('medalFill').style.width=100*count/goals.length+'%';
@@ -2796,6 +3006,7 @@ function render() {
     $('dressMoney').textContent='所持金：'+state.money.toLocaleString()+' G';document.querySelectorAll('[data-draw]').forEach(b=>b.disabled=busy||state.money<500);
     $('rerollFresh').disabled = busy || state.money < freshRerollCost;
     $('rerollNotice').textContent = state.money < freshRerollCost ? '候補の引き直しには1,500 G必要です。' : '';
+    renderSale();
     renderChallenge();
     renderTraining();
     renderVersus();
@@ -2859,7 +3070,7 @@ $('birthDone').onclick = () => {
 };
 $('breed').onclick = () => { if (busy || !validPair())
     return; let [a, b] = [...parents].map(id => breedPool().find(h => h.id === id)); if (!a || !b)
-    return; const [lockId,lockStat]=$('inheritLock').value.split(':').map(Number); let mutations = [], genes = [], mutationKinds = {}, mythic = false; let c = { id: state.next++, sex:randomSex(), gen: Math.max(a.gen, b.gen) + 1, coat:Math.random()<.02?randomCoat():(Math.random()<.5?a.coat:b.coat), ground:Math.random()<.5?a.ground:b.ground, trophies:[0,0,0,0], skills: inheritSkills(a, b), type: Math.random() < .5 ? a.type : b.type, parents: [name(a), name(b)], ancestors: [pedigreeSnapshot(a), pedigreeSnapshot(b)], wins: 0, losses: 0, streak: 0, best: 0, rank:Math.max(rankIndex(a),rankIndex(b)), training:0, s: a.s.map((v, i) => { let from = i===lockStat && (lockId===a.id||lockId===b.id) ? (lockId===a.id?0:1) : (Math.random() < .5 ? 0 : 1); genes.push(from); let n = from === 0 ? v : b.s[i]; const roll=Math.random(); let bonus=0, kind=''; if(roll<.0001){mythic=true;bonus=rand(40,50);kind='神話変異';}else if(roll<.0011){bonus=rand(40,50);kind='超変異';}else if(roll<.0111){bonus=rand(20,30);kind='大変異';}else if(roll<.0911){bonus=rand(5,15);kind='通常変異';} if(kind){mutations.push(labels[i]);mutationKinds[labels[i]]=kind;} return n+bonus; }) }; c.legendBlood=blood(a)|blood(b); c.species=bloodSpecies(c.legendBlood)||rareSpecies();grantSpeciesPower(c); c.mythic=mythic||a.mythic||b.mythic; c.mutationKinds=mutationKinds; for (const parent of [a,b]) parent.breedUsed=true; c.breedUsed=false; state.owned.push(c); parents.clear(); clearRaceView(); selected = c.id; let msg = `${name(c)} 誕生（第${c.gen}世代、親 ${name(a)} × ${name(b)}・両親は現役継続）${mutations.length ? ' ／ 突然変異: ' + mutations.join('、') : ''}`; log(msg); $('breedResult').textContent = msg; busy = true; render(); playBirth(a, b, c, genes, mutations); };
+    return; const [lockId,lockStat]=$('inheritLock').value.split(':').map(Number); let mutations = [], genes = [], mutationKinds = {}, mythic = false; let c = { id: state.next++, sex:randomSex(), gen: Math.max(a.gen, b.gen) + 1, coat:Math.random()<.02?randomCoat():(Math.random()<.5?a.coat:b.coat), ground:Math.random()<.5?a.ground:b.ground, trophies:[0,0,0,0], skills: inheritSkills(a, b), type: Math.random() < .5 ? a.type : b.type, parents: [name(a), name(b)], ancestors: [pedigreeSnapshot(a), pedigreeSnapshot(b)], wins: 0, losses: 0, streak: 0, best: 0, rank:Math.max(rankIndex(a),rankIndex(b)), training:0, s: a.s.map((v, i) => { let from = i===lockStat && (lockId===a.id||lockId===b.id) ? (lockId===a.id?0:1) : (Math.random() < .5 ? 0 : 1); genes.push(from); let n = from === 0 ? v : b.s[i]; const roll=Math.random(); let bonus=0, kind=''; if(roll<.0001){mythic=true;bonus=rand(40,50);kind='神話変異';}else if(roll<.0011){bonus=rand(40,50);kind='超変異';}else if(roll<.0111){bonus=rand(20,30);kind='大変異';}else if(roll<.0911){bonus=rand(5,15);kind='通常変異';} if(kind){mutations.push(labels[i]);mutationKinds[labels[i]]=kind;} return n+bonus; }) }; c.legendBlood=blood(a)|blood(b); c.guardianBlood=guardianMask(a)|guardianMask(b); c.species=childSpecies(a,b);grantSpeciesPower(c); c.mythic=mythic||a.mythic||b.mythic; c.mutationKinds=mutationKinds; for (const parent of [a,b]) parent.breedUsed=true; c.breedUsed=false; state.owned.push(c); parents.clear(); clearRaceView(); selected = c.id; let msg = `${name(c)} 誕生（第${c.gen}世代、親 ${name(a)} × ${name(b)}・両親は現役継続）${mutations.length ? ' ／ 突然変異: ' + mutations.join('、') : ''}`; log(msg); $('breedResult').textContent = msg; busy = true; render(); playBirth(a, b, c, genes, mutations); };
 const normalPrizes = [1000,1200,1500,2000,2500,3000,4000,6000,10000];
 function makeRivals(h, level, balanced=false) {
     const matched = balanced ? rand(0,3) : -1;
@@ -3035,6 +3246,11 @@ function paint3D(o,t){
  function gem(a,b,d,r,col){blade([a,b-r,d],[a,b+r,d],r*.62,col,ice)}
  if(part==='tail'){
  const root=[-.76,.1,0];
+ if(tail==='stripe'||tail==='snake'){
+ let last=root;
+ for(let j=1;j<=14;j++){const f=j/14,Q=[-.76-f*.96,.1+.32*f+.32*Math.sin(f*6.28+wave*.32),.08*Math.sin(f*6)];rod(last,Q,tail==='stripe'?(j%2?shine:'#faf7e8'):deep,.106);last=Q}
+ if(tail==='snake'){blade(last,[-1.46,.68,0],.124,deep,shine);gem(-1.58,.56,-.08,.045,'#f65e45')}return}
+
  if(tail==='fox'||tail==='mist'||tail==='flame'||tail==='fan'||tail==='prism'){
  const count=tail==='fox'?9:tail==='prism'?7:5;
  for(let j=0;j<count;j++){
@@ -3056,6 +3272,18 @@ function paint3D(o,t){
  }return;
  }
  if(part==='back'){
+ if(back==='clock'||back==='galaxy'||back==='divine'){
+ const center=[-.37,.98,.11];
+ arc(...center,.57,0,6.29,deep,.086);arc(...center,.61,0,6.29,shine,.032);
+ for(let j=0;j<12;j++){let a=j*.5236,pt=r=>[-.37+r*Math.cos(a),.98+r*Math.sin(a),.10];
+ if(back==='clock')rod(pt(.43),pt(.54),shine,.045);else gem(...pt(.58),j%3===0?.15:.056,back==='divine'?['#e6e4ed','#1acded','#ee3527','#21804f'][Math.floor(j/3)]:shine)}
+ if(back==='clock'){const a=t*.001;rod(center,[-.37+.39*Math.sin(a),.98+.39*Math.cos(a),.09],deep,.055);rod(center,[-.62,1.12,.09],deep,.065);gem(...center,.09,shine)}
+ if(back==='galaxy'){for(let j=0;j<26;j++){let a=j*.61+t*.0008;gem(-.37+j*.019*Math.cos(a),.98+j*.017*Math.sin(a),.12,.053,rain[j%7])}}
+ return}
+ if(back==='shell'){for(let j=0;j<10;j++){let a=j*.314,b=a+.314,p=(u,k)=>[-.17+.91*Math.cos(u),.23+.71*Math.sin(u),k];slab([p(a,-.33),p(b,-.33),p(b,.33),p(a,.33)],j%2?'#385849':'#426959');slab([p(a,-.33),p(b,-.33),[-.17,.26,-.43]],j%2?deep:'#33736a');rod(p(a,-.33),p(b,-.33),shine,.023)}return}
+ if(back==='engine'){for(const d of [-.32,.32]){slab([[-.89,.32,d],[-1.02,.85,d],[.08,.74,d],[.28,.29,d]],deep);for(let j=0;j<4;j++)rod([-.84+j*.2,.45,d],[-.90+j*.2,.74,d],shine,.05);blade([-.98,.58,d],[-1.63+wave*.15,.63,d],.12,shine)}return}
+ if(back==='toxic'||back==='embers'){for(let j=0;j<10;j++){let f=(t*.00045+j*.249)%1;const A=[-.89+j*.126,.42+.76*f,.09];if(back==='toxic')arc(...A,.09+.07*f,0,6.29,j%2?deep:shine,.039);else blade(A,[A[0]-.1,A[1]+.32,.06],.08,deep,shine)}return}
+
  if(back==='flower'||back==='leaf'){
  for(let j=0;j<7;j++){const f=j/6,base=[-.42,.48,.1],B=[-.37-1.09*Math.cos(f*2.16),.50+1.07*Math.sin(f*2.16),.23];
  blade(base,B,.208,deep,shine);
@@ -3078,9 +3306,17 @@ function paint3D(o,t){
  }return;
  }
  if(part==='wing'){
+ if(back==='stripes'||back==='bones'||back==='shell'){
+ for(let j=0;j<6;j++){const a=-.65+j*.24;
+ if(back==='stripes')blade([a,.39,-.32],[a+.12,-.08-(j%2)*.18,-.43],.067,deep,shine);
+ else if(back==='bones'){rod([a,.31,-.32],[a-.08,.06,-.43],shine,.061);rod([a-.08,.06,-.43],[a,-.25,-.36],shine,.052)}
+ else rod([a,.26,-.38],[-.18,.8,-.36],shine,.02)}
+ if(back==='bones')rod([-.68,.29,-.35],[.64,.29,-.35],shine,.066);return}
+ if(back==='chaos'){for(let j=0;j<8;j++)blade([.09,.2,.31],[-1.57+j*.08,1.58-j*.12,.86],.16,'#a98445',ice)}
+
  for(const k of [1,-1]){
  const A=[.16,.29,k*.32],tip=[-1.41,1.55+fly,k*1.06];
- if(back==='bat'){
+ if(back==='bat'||(back==='chaos'&&k===-1)){
  let joint=[-.35,1.31+fly,k*.76];const edge=[tip,[-1.13,1+fly,k*1.13],[-1.36,.67,k*1.14],[-.81,.68,k*.93],[-.93,.30,k*1.03],[-.47,.47,k*.79],[-.31,.16,k*.71],A];
  for(let j=0;j<edge.length-1;j++)slab([joint,edge[j],edge[j+1]],j%2?deep:L.coat);
  for(let j of [0,2,4,6,7])rod(joint,edge[j],shine,.032);blade(joint,[-.35,1.63+fly,k*.83],.075,deep);
@@ -3100,6 +3336,8 @@ function paint3D(o,t){
  }return;
  }
  const root=[.10,.26,0];
+ if(face==='machine'){rod([.19,.1,-.37],[.37,.1,-.16],shine,.088);blade([-.12,.24,0],[-.48,.77,0],.123,deep)}
+ if(face==='tiger'){for(let j=0;j<3;j++)blade([-.22+j*.115,.32,-.17],[-.11+j*.117,.06,-.33],.038,deep);for(let k of [-1,1])blade([.27,-.12,k*.16],[.29,-.43,k*.21],.064,'#ccccbc',ice)}
  if(back==='lion'){for(let j=0;j<15;j++){const a=j*.419;blade([-.32,.03,.03],[-.37+.68*Math.cos(a),.03+.76*Math.sin(a),.13],.15,deep,shine)}}
  if(face==='flower'){for(let j=0;j<5;j++){let a=j*1.257;blade([.06,.32,-.22],[.06+.33*Math.cos(a),.32+.33*Math.sin(a),-.23],.126,deep,shine)}gem(.06,.32,-.3,.1,'#ffda51')}
 
@@ -3390,7 +3628,7 @@ $('race').onclick = async () => { if (busy)
 } }, [125, 165, 220][d]); };
 $('reset').onclick = () => { if (confirm('全記録を消去しますか？')) {
     pastureIds.clear();pastureInitialized=false;pastureMode=false;pastureFollowId=null;pastureScene=null;dexMode='horse';
-    init();
+    resetRequested=true;init();$('saleSearch').value='';$('saleNotice').textContent='';
     clearTimeout(medalTimer);$('medalToast').hidden=true;medalLevel=0;
     legendPicks.clear();
     selected = null;
@@ -3474,18 +3712,23 @@ function challengePool(){return state.owned;}
 function renderChallenge(){const el=$('challengeHorse'),old=el.value,pool=challengePool(),chosen=selectedHorse();el.innerHTML=pool.map(h=>`<option value="${h.id}">${esc(name(h))}${state.owned.includes(h)?'':'（新規候補）'}</option>`).join('');if(chosen&&pool.includes(chosen))el.value=String(chosen.id);else if(pool.some(h=>String(h.id)===old))el.value=old;el.disabled=busy||!el.value;$('challengeSelectionNote').textContent=state.owned.some(h=>String(h.id)===el.value)?'馬選択の馬を引き継ぎます。':'新規馬タブで最初の1頭を無料で迎えてください。';el.onchange=()=>{if(busy)return;const h=pool.find(x=>String(x.id)===el.value);if(h){selected=h.id;render();}};$('challengeList').innerHTML=challenges.map((r,i)=>`<div class="horse" ${r.special?'style="border:2px solid #c39a43"':''}>${r.special?'<p class="gradeStamp" style="background:#503c24;color:#ffe5aa">✦ SPECIAL LEGEND / 特別伝説馬</p>':''}<strong>${r.nickname} ${state.challengeWins.includes(r.nickname)?'✓ 撃破済み':''}</strong><canvas class="pick3d challenge3d" data-challenge-preview="${i}" aria-label="${esc(r.nickname)}の立体モデル"></canvas><p>${r.special?'SSS ／ 牡 ♂ ／ ':''}${types[r.type]} / 合計 ${r.s.reduce((a,b)=>a+b,0)} / 初勝利 ${r.reward} G / 再勝利 ${Math.floor(r.reward*.1)} G</p><p class="legendVenueLabel">専用ステージ：${venueNames[r.venue]}</p><p>限定衣装：${dresses[r.dress][0]} ／ ${r.special?masterLabel():'勝利時の馬獲得率：'+Math.round(legendDropRates[i]*100)+'%'}</p>${r.special?'<p>'+r.s.map((v,j)=>labels[j]+' '+v).join(' ／ ')+'</p>':''}${skillCard(r)}<button data-challenge="${i}" ${busy||!el.value?'disabled':''}>挑戦する</button></div>`).join('');document.querySelectorAll('[data-challenge]').forEach(b=>b.onclick=()=>{const h=challengePool().find(x=>String(x.id)===el.value),r=challenges[Number(b.dataset.challenge)];if(busy||!h||!r)return;selected=h.id;exhibition=[h,{...r}];exhibition.mode='伝説の馬';exhibition.challenge=r;mountChallengeRace();$('race').onclick();});}
 
 
-function backupEncode(){const bytes=new TextEncoder().encode(JSON.stringify(state));let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return 'BHS1.'+btoa(raw);}
+function backupEncode(data=state){const bytes=new TextEncoder().encode(JSON.stringify(data));let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return 'BHS1.'+btoa(raw);}
 function backupDecode(code){code=code.trim();if(!code.startsWith('BHS1.'))throw Error('形式が違います');const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(code.slice(5)),c=>c.charCodeAt(0))));const validHorse=h=>h&&Number.isSafeInteger(h.id)&&Array.isArray(h.s)&&h.s.length===5&&h.s.every(v=>Number.isSafeInteger(v)&&v>=0)&&Number.isInteger(h.type)&&h.type>=0&&h.type<=2; if(!x||!['owned','fresh','retired','hall','history'].every(k=>Array.isArray(x[k]))||![...x.owned,...x.fresh,...x.retired,...x.hall].every(validHorse)||!['money','next','wins','races','streak','best'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)||![0,1,2].includes(x.nextDistance))throw Error('データが不正です');return x;}
 const backupNotice=t=>$('backupNotice').textContent=t;
 $('backupMake').onclick=()=>{if(busy)return backupNotice('レース・交配終了後に保存してください。');$('backupOut').value=backupEncode();backupNotice('発行しました。メモなどに保存してください。');};
 $('backupCopy').onclick=async()=>{if(!$('backupOut').value)return;try{await navigator.clipboard.writeText($('backupOut').value);backupNotice('コピーしました。');}catch{$('backupOut').focus();$('backupOut').select();backupNotice('選択したコードを手動でコピーしてください。');}};
 $('backupFile').onclick=()=>{if(busy)return backupNotice('処理終了後に保存してください。');const url=URL.createObjectURL(new Blob([backupEncode()],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='bloodhorse-save-'+new Date().toISOString().slice(0,10)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);backupNotice('保存先を確認してください。');};
-function backupRestore(code){if(busy)return backupNotice('処理終了後に復元してください。');try{const x=backupDecode(code);if(!confirm('現在のセーブデータを上書きします。よろしいですか？'))return;localStorage.setItem('bloodhorse-v1',JSON.stringify(x));location.reload();}catch(e){backupNotice('復元できません：'+e.message);}}
+function backupRestore(code){if(busy)return backupNotice('処理終了後に復元してください。');try{const x=backupDecode(code);if(!confirm('保持馬 '+x.owned.length+'頭 ／ '+x.races+'戦 ／ '+x.money+' G の記録で現在のデータを上書きしますか？'))return;writeGame(x,true);location.reload();}catch(e){backupNotice('復元できません：'+e.message);}}
 $('backupRestore').onclick=()=>backupRestore($('backupIn').value);
 $('backupPick').onchange=async()=>{const f=$('backupPick').files[0];if(f)try{backupRestore(await f.text());}catch(e){backupNotice('ファイルを読み込めません。');}finally{$('backupPick').value='';}};
 
-showTab(state.owned.length?'select':'recruit');
-render();
+$('previousRestore').onclick=()=>{const x=readPrevious();if(x)backupRestore(backupEncode(x))};
+if(locked){
+ $('gameContent').hidden=true;$('backupPanel').open=true;
+ for(const k of ['backupMake','backupCopy','backupFile'])$(k).disabled=true;
+}else{
+ try{showTab(state.owned.length?'select':'recruit');render();booting=false;}catch(e){locked=true;$('gameContent').hidden=true;offerRaw(baseline);warnSave('表示エラー。元データは上書きしていません。元データを退避してください。');console.error(e)}
+}
 let qrIncomingCode='';
 async function copyIncomingCode(manual=false){
     const code=qrIncomingCode;if(!code)return;
@@ -3498,7 +3741,7 @@ async function copyIncomingCode(manual=false){
 }
 $('qrCodeCopy').onclick=()=>copyIncomingCode(true);
 function loadCardChallenge(){
-    if(!location.hash.startsWith('#vs=')||busy)return;
+    if(locked||!location.hash.startsWith('#vs=')||busy)return;
     qrIncomingCode='';$('qrCopyPanel').hidden=true;
     showTab('versus');const code=normalizeVersus(location.hash);$('vsIn').value=code;$('vsImport').click();
     if(!versusHorse)return;
