@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="血統競馬">
 <meta name="theme-color" content="#101c19">
-<title>血統競馬 Ver.74.0</title>
+<title>血統競馬 Ver.79.0</title>
 <style>
     * {
         box-sizing:border-box
@@ -628,6 +628,7 @@
         <button data-tab="legend"><span>05 / LEGENDS</span>歴代最強馬</button><button data-tab="care"><span>06 / CARE</span>ふれあい</button><button data-tab="versus"><span>07 / VS</span>対戦コード</button><button data-tab="challenge"><span>CHALLENGE</span>伝説の馬</button></nav>
         <section id="tab-select">
             <h2>新規候補 3匹</h2>
+            <div class="panel"><button id="rerollFresh" type="button">新規馬を引き直す（1,500 G）</button><small id="rerollNotice" aria-live="polite"></small></div>
             <div class="cards" id="fresh">
             </div>
             <h2>保持馬から選択</h2>
@@ -772,7 +773,9 @@ const gradeNames = ['通常','GⅢ','GⅡ','GⅠ'];
 const randomCoat = () => Math.random()<.02 ? 4 : [0,1,2,3,5,6,7,8,9,10,11][rand(0,10)];
 function traits(h) { return `${h.legendOrigin?'<span class="gradeStamp" style="color:#f3d17c">✦ 伝説馬</span>':''}<p>${sexLabel(h)} ｜ 毛色：${coats[h.coat ?? 0][0]} ｜ 馬場適性：${grounds[h.ground ?? 0]}</p><div class="gradeStamps">${[3,2,1].map(g => `<span class="gradeStamp grade${g}">🏆 ${gradeNames[g]} ${h.trophies?.[g]||0}勝</span>`).join('')}</div>`; }
 const awaken = [['wind','kick','swift'],['stamina','fight','phoenix'],['god','rocket','divine'],['king','calm','absolute'],['kick','miracle','reverse']];
+const legendSkills=['sunrun','underlord','skywing','thunderjudge'];
 const skillDefs = {
+    sunrun:['太陽疾走','序盤の速度 +35%'], underlord:['冥界の覇者','常時速度 +12%・疲労50%軽減'], skywing:['天翔ける翼','終盤の速度 +40%'], thunderjudge:['神雷の裁き','常時速度 +20%・終盤 +35%'],
     swift:['韋駄天','序盤・終盤速度 +25%'], phoenix:['不死鳥','疲労半減・4位以下速度 +15%'], divine:['神域','常時速度 +15%・序盤さらに +15%'], absolute:['絶対王者','1位で速度 +15%・速度安定'], reverse:['天地逆転','終盤4位以下で速度 +40%'],
     wind: ['疾風', '序盤の速度 +15%'],
     rocket: ['ロケットスタート', 'スタート時の加速 +25%'],
@@ -786,7 +789,7 @@ const skillDefs = {
     god: ['神速', '常時速度 +10%']
 };
 function randomSkill(exclude = []) {
-    const pool = Object.keys(skillDefs).filter(k => !exclude.includes(k) && !awaken.some(x=>x[2]===k));
+    const pool = Object.keys(skillDefs).filter(k => !exclude.includes(k) && !legendSkills.includes(k) && !awaken.some(x=>x[2]===k));
     return pool[rand(0, pool.length - 1)];
 }
 function initialSkills(level = 0) {
@@ -877,13 +880,18 @@ function rankIndex(h) {
     return ranks.reduce((idx, r, i) => (h.best || 0) >= r[0] ? i : idx, 0);
 }
 function selectedHorse() { return [...state.fresh, ...state.owned].find(h => h.id === selected); }
+function recoveryRank(h) { return Math.max(rankIndex(h), Math.min(8, Number.isInteger(h.recoveryRank) ? h.recoveryRank : 0)); }
+function rankRequirement(h,i) { return i<=recoveryRank(h) ? Math.ceil(ranks[i][0]/2) : ranks[i][0]; }
+function rankLosses(h) { return Math.max(0,Math.min(2,Math.floor(Number(h.rankLosses)||0))); }
 function rankCard(h) {
     const i = rankIndex(h), r = ranks[i], next = ranks[i + 1];
     const streak = h.streak || 0;
+    const required = next ? rankRequirement(h,i+1) : 1;
     return `<div class="rankProgress" style="--rank:${r[3]}">
         <span class="rankTag"><b>${r[1]}</b>${r[2]}</span>
-        <p>現在 ${streak}連勝 ｜ ${next ? '次の格 '+next[1]+'：あと'+Math.max(0,next[0]-streak)+'連勝' : '最高ランク達成'}</p>
-        <div class="bar"><i style="width:${next ? Math.min(100,streak/next[0]*100) : 100}%"></i></div>
+        <p>現在 ${streak}連勝 ｜ ${next ? (i+1<=recoveryRank(h)?'ランク復帰 ':'次の格 ')+next[1]+'：あと'+Math.max(0,required-streak)+'連勝' : '最高ランク達成'}</p>
+        <p>${i>0 ? `降格まであと${3-rankLosses(h)}敗（${rankLosses(h)}/3敗）` : "Fランク：降格なし"}</p>
+        <div class="bar"><i style="width:${next ? Math.min(100,streak/required*100) : 100}%"></i></div>
     </div>`;
 }
 
@@ -2358,7 +2366,19 @@ function renderTraining(){
  $('trainHorse').onchange=e=>{trainingHorse=e.target.value;renderTraining()}; $('trainStat').onchange=e=>{trainingStat=Number(e.target.value);renderTraining()}; $('trainCoach').onchange=e=>{trainingCoach=Number(e.target.value);renderTraining()};
  $('trainDo').onclick=()=>{if(busy||!h||!carePool().includes(h)||!gain||state.money<cost)return; if(!confirm(`${cost} Gで${name(h)}の${labels[trainingStat]}の${effect}を+${gain}しますか？`))return; state.money-=cost;h.s[trainingStat]+=gain;h.training=used+1;log(`${name(h)}：調教 ${labels[trainingStat]} ${effect} +${gain}（${h.training}回）`);render();};
 }
+const freshRerollCost = 1500;
+$('rerollFresh').onclick = () => {
+    if (busy || state.money < freshRerollCost) return;
+    if (state.fresh.some(h => h.id === selected)) { selected = null; clearRaceView(); }
+    state.money -= freshRerollCost;
+    state.fresh = newCandidates();
+    log('新規候補3頭を引き直し（1,500 G）');
+    render();
+    $('rerollNotice').textContent = '新しい候補3頭を抽選しました。';
+};
 function render() {
+    $('rerollFresh').disabled = busy || state.money < freshRerollCost;
+    $('rerollNotice').textContent = state.money < freshRerollCost ? '所持金が不足しています。' : '';
     renderChallenge();
     renderTraining();
     renderVersus();
@@ -2369,7 +2389,7 @@ function render() {
  $('score').innerHTML = `<div class="metric"><small>所持金 ${state.money.toLocaleString()} G</small><br><small>通算勝利</small><strong>${state.wins}<small> / ${state.races}戦</small></strong></div>
 <div class="metric"><small>連勝</small><strong>${state.streak}</strong></div>
 <div class="metric"><small>最高連勝</small><strong>${state.best}</strong></div>
-<div class="metric"><small>難易度</small><strong>${selectedHorse() ? `Lv.${rankIndex(selectedHorse()) + 1} (${ranks[rankIndex(selectedHorse())][1]})` : "—"}</strong></div>`; $('fresh').innerHTML = state.fresh.map(h => card(h, false, false, true)).join(''); $('favoritesOnly').checked=favoritesOnly; $('favoritesOnly').disabled=busy; $('owned').innerHTML = state.owned.filter(h=>!favoritesOnly||h.favorite).map(favoriteCard).join('') || (favoritesOnly?'<small>お気に入りの馬がいません。</small>':'<small>まだ保持馬がいません。</small>'); $('owned').querySelectorAll('[data-favorite]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy)return;const h=state.owned.find(h=>String(h.id)===b.dataset.favorite);if(h){h.favorite=!h.favorite;render();}}); $('stable').innerHTML = carePool().map(h => `<div>${h.retiredReason==='breed'?'<p>引退馬</p>':''}${card(h, false, true, true)}<p>${breedRight(h)}</p>${hallReplay(h)}${h.gen > 1 ? `<button class="pedButton" data-pedigree="${h.id}">血統図を見る</button>` : ''}</div>`).join('') || 'まだ保持馬がいません。'; for(const id of parents)if(!breedPool().some(h=>h.id===id))parents.delete(id); $('breeding').innerHTML = breedPool().map(h => `<div class="breedChoice ${parents.has(h.id) ? 'parent' : ''}" data-breed="${h.id}">${card(h, false)}<small>${breedRight(h)}</small><button style="width:100%;margin-top:6px" ${busy || !compatibleParent(h.id) ? 'disabled' : ''}>${parents.has(h.id) ? '選択解除' : !compatibleParent(h.id)?'同性のため選択不可':'親に選ぶ'}</button></div>`).join('') || '交配可能な馬がいません。新しい馬を獲得してください。'; $('breedStatus').textContent = !['M','F'].every(sex=>breedPool().some(h=>h.sex===sex)) ? '交配可能な牡馬と牝馬が1頭ずつ必要です。' : `親の選択：${parents.size}/2匹`; document.querySelectorAll('[data-breed]').forEach(e => e.onclick = () => { if (busy)
+<div class="metric"><small>難易度</small><strong>${selectedHorse() ? `${ranks[rankIndex(selectedHorse())][1]}ランク` : "—"}</strong></div>`; $('fresh').innerHTML = state.fresh.map(h => card(h, false, false, true)).join(''); $('favoritesOnly').checked=favoritesOnly; $('favoritesOnly').disabled=busy; $('owned').innerHTML = state.owned.filter(h=>!favoritesOnly||h.favorite).map(favoriteCard).join('') || (favoritesOnly?'<small>お気に入りの馬がいません。</small>':'<small>まだ保持馬がいません。</small>'); $('owned').querySelectorAll('[data-favorite]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy)return;const h=state.owned.find(h=>String(h.id)===b.dataset.favorite);if(h){h.favorite=!h.favorite;render();}}); $('stable').innerHTML = carePool().map(h => `<div>${h.retiredReason==='breed'?'<p>引退馬</p>':''}${card(h, false, true, true)}<p>${breedRight(h)}</p>${hallReplay(h)}${h.gen > 1 ? `<button class="pedButton" data-pedigree="${h.id}">血統図を見る</button>` : ''}</div>`).join('') || 'まだ保持馬がいません。'; for(const id of parents)if(!breedPool().some(h=>h.id===id))parents.delete(id); $('breeding').innerHTML = breedPool().map(h => `<div class="breedChoice ${parents.has(h.id) ? 'parent' : ''}" data-breed="${h.id}">${card(h, false)}<small>${breedRight(h)}</small><button style="width:100%;margin-top:6px" ${busy || !compatibleParent(h.id) ? 'disabled' : ''}>${parents.has(h.id) ? '選択解除' : !compatibleParent(h.id)?'同性のため選択不可':'親に選ぶ'}</button></div>`).join('') || '交配可能な馬がいません。新しい馬を獲得してください。'; $('breedStatus').textContent = !['M','F'].every(sex=>breedPool().some(h=>h.sex===sex)) ? '交配可能な牡馬と牝馬が1頭ずつ必要です。' : `親の選択：${parents.size}/2匹`; document.querySelectorAll('[data-breed]').forEach(e => e.onclick = () => { if (busy)
     return; let id = Number(e.dataset.breed); if (parents.has(id))
     parents.delete(id);
 else if (parents.size < 2 && compatibleParent(id))
@@ -2604,9 +2624,9 @@ $('race').onclick = async () => { if (busy)
     $('urge').onclick=()=>{if(!busy||urged||!tactical)return; urged=true; urgeStart=pos[0]/100; urgePower=urgeStart>=.65&&urgeStart<=.82?.18:urgeStart<.65?.07:.12; $('urge').disabled=true; $('urgeHint').textContent=urgePower===.18?'好タイミング！':urgeStart<.65?'早めの追い出し':'遅めの追い出し';}; let timer = setInterval(() => { tick++; let crossed = []; const previous = [...pos]; racers.forEach((r, i) => { let [speed, sta, pow, guts, intel] = r.s, p = pos[i] / 100, weights = [[.39, .12, .25, .12, .12], [.30, .25, .16, .15, .14], [.22, .39, .10, .15, .14]][d]; let base = r.s.reduce((sum, v, j) => sum + v * weights[j], 0); let fatigue = Math.max(0, p - .35) * (100 - sta) * (.004 + d * .003); if(demo?.challenge&&i===1)fatigue=Math.max(0,fatigue); const skills = r.skills || [];
     const has = k => skills.includes(k);
     const place = 1 + previous.filter((v, j) => j !== i && v > previous[i]).length;
-    if (has('stamina')) fatigue *= .8; if(has('phoenix')) fatigue*=.5;
-    let pace = (.65 + base / 75) * (1 - fatigue) * (r.type === d ? 1.08 : 1) * ((has('calm')||has('absolute')) ? 1 + (noise[i]-1)*.25 : noise[i]) * ((has('calm')||has('absolute')) ? .985 + Math.random()*.03 : .94 + Math.random()*.12); pace *= 1 + (p < .2 ? pow / 500 : p > .75 ? guts / 450 : intel / 900); const active = skills.filter(k => ({wind:p<.25, rocket:p<.08, stamina:p>.35, fight:place>=4, king:place===1, kick:p>=.65, calm:true, distance:r.type===d, miracle:p>=.65&&place===5, god:true,swift:p<.25||p>=.65,phoenix:p>.35||place>=4,divine:true,absolute:place===1,reverse:p>=.65&&place>=4})[k]);
-    const boosts = {wind:.15, rocket:.25, fight:.10, king:.05, kick:.20, distance:.10, miracle:.30, god:.10,swift:.25,phoenix:place>=4?.15:0,divine:p<.08?.30:.15,absolute:.15,reverse:.40};
+    if (has('stamina')) fatigue *= .8; if(has('phoenix')) fatigue*=.5; if(has('underlord')) fatigue*=.5;
+    let pace = (.65 + base / 75) * (1 - fatigue) * (r.type === d ? 1.08 : 1) * ((has('calm')||has('absolute')) ? 1 + (noise[i]-1)*.25 : noise[i]) * ((has('calm')||has('absolute')) ? .985 + Math.random()*.03 : .94 + Math.random()*.12); pace *= 1 + (p < .2 ? pow / 500 : p > .75 ? guts / 450 : intel / 900); const active = skills.filter(k => ({wind:p<.25, rocket:p<.08, stamina:p>.35, fight:place>=4, king:place===1, kick:p>=.65, calm:true, distance:r.type===d, miracle:p>=.65&&place===5, god:true,swift:p<.25||p>=.65,phoenix:p>.35||place>=4,divine:true,absolute:place===1,reverse:p>=.65&&place>=4,sunrun:p<.25,underlord:true,skywing:p>=.65,thunderjudge:true})[k]);
+    const boosts = {wind:.15, rocket:.25, fight:.10, king:.05, kick:.20, distance:.10, miracle:.30, god:.10,swift:.25,phoenix:place>=4?.15:0,divine:p<.08?.30:.15,absolute:.15,reverse:.40,sunrun:.35,underlord:.12,skywing:.40,thunderjudge:p>=.65?.35:.20};
     pace *= (r.ground===ground?1.08:1-Math.abs(r.ground-ground)*.025);
     pace *= 1 + active.reduce((sum,k)=>sum+(boosts[k]||0),0);
     if(i===0&&tactical){
@@ -2651,14 +2671,15 @@ $('race').onclick = async () => { if (busy)
         if (grade === 0) {
             h.streak++;
             h.best = Math.max(h.best, h.streak);
-            h.rank = Math.max(oldRank, ranks.reduce((idx,r,i)=>h.streak>=r[0]?i:idx,0));
+            h.rank = Math.max(oldRank, ranks.reduce((idx,r,i)=>h.streak>=rankRequirement(h,i)?i:idx,0));
+            if(h.rank>oldRank) h.rankLosses=0;
         }
         if (!state.owned.some(x => x.id === h.id))
             state.owned.push(h);
     }
     else {
         state.streak = 0;
-        if (grade === 0) { h.streak = 0; h.rank = Math.max(0,oldRank-1); }
+        if (grade === 0) { h.streak = 0; h.rankLosses = oldRank>0 ? rankLosses(h)+1 : 0; if(h.rankLosses>=3){ h.recoveryRank = Math.max(recoveryRank(h),oldRank); h.rank = oldRank-1; h.rankLosses=0; } }
         if (state.owned.some(x => x.id === h.id)) {
             h.losses = (h.losses || 0) + 1; h.bond=Math.min(100,Math.round(((Number(h.bond)||0)+1)*10)/10);
 
@@ -2678,6 +2699,7 @@ $('race').onclick = async () => { if (busy)
     result.className = 'raceResult' + (winner === 0 ? ' win' : '');
     result.innerHTML = '<h2>' + (winner === 0 ? '🏆 勝利！' : 'FINISH — 敗北') + '</h2><p>優勝：' + esc(name(racers[winner])) + '</p><p>' + esc(winner === 0 ? (wasOwned ? '次のレースに挑戦できます。' : '保持馬に登録されました。') : '次のレースに挑戦しよう。') + '</p>';
     if(winner===0||demotion){const p=document.createElement('p');p.textContent=winner===0?`賞金 +${grade===0 ? normalPrizes[oldRank] : [0,2000,3500,5000][grade]} G ／ 親密度 +${[5,8,12,20][grade]}（上限100）`:demotion;result.append(p);}
+    if(grade===0 && winner!==0 && !demotion && newRank>0){const p=document.createElement("p");p.textContent=`降格まであと${3-rankLosses(h)}敗`;result.append(p);}
     if (promotion) {
         const notice = document.createElement('p');
         notice.className = 'rankUp';
@@ -2738,7 +2760,14 @@ $('vsIn').oninput=()=>{$('qrCopyPanel').hidden=true;versusHorse=null;$('vsPrevie
 $('vsImport').onclick=()=>{try{versusHorse=decodeVersus($('vsIn').value.trim());$('vsPreview').innerHTML=`<div class="horse"><strong>${esc(name(versusHorse))} ／ ${ranks[rankIndex(versusHorse)][1]}</strong><p>${types[versusHorse.type]}適性</p>${versusHorse.s.map((v,i)=>`<p>${labels[i]}：${v}</p>`).join('')}${skillCard(versusHorse)}${traits(versusHorse)}</div>`;$('vsNotice').textContent='読み込み成功';}catch(e){versusHorse=null;$('vsPreview').textContent='';$('vsNotice').textContent='無効な対戦コードです。';}renderVersus();};
 $('vsRace').onclick=()=>{const h=state.owned.find(h=>String(h.id)===$('vsHorse').value);if(busy||!h||!versusHorse)return;const rival={...versusHorse};const cpu=makeRivals(h,rankIndex(h)*4).filter(r=>name(r)!==name(rival)).slice(0,3);exhibition=[h,rival,...cpu];exhibition.mode='友達対戦';showTab('battle');$('race').onclick();};
 
-const challenges=[{nickname:'疾風のアポロン',s:[90,67,84,73,78],type:0,coat:7,ground:0,skills:['wind'],reward:5000,dress:15},{nickname:'漆黒のオーディン',s:[99,96,94,94,87],type:1,coat:5,ground:1,skills:['king'],reward:10000,dress:16},{nickname:'白銀のペガサス',s:[103,123,101,112,110],type:2,coat:4,ground:0,skills:['stamina','distance'],reward:20000,dress:17},{nickname:'神域のゼウス',s:[132,129,123,131,129],type:1,coat:10,ground:0,skills:['god','kick'],reward:50000,dress:18}];
+const challenges=[{nickname:'疾風のアポロン',s:[90,67,84,73,78],type:0,coat:7,ground:0,skills:['sunrun'],reward:5000,dress:15},{nickname:'漆黒のオーディン',s:[99,96,94,94,87],type:1,coat:5,ground:1,skills:['underlord'],reward:10000,dress:16},{nickname:'白銀のペガサス',s:[103,123,101,112,110],type:2,coat:4,ground:0,skills:['skywing'],reward:20000,dress:17},{nickname:'神域のゼウス',s:[132,129,123,131,129],type:1,coat:10,ground:0,skills:['thunderjudge'],reward:50000,dress:18}];
+function migrateLegendSkills(h){
+    const i=challenges.findIndex(r=>r.nickname===h.legendOrigin);
+    if(i>=0){const old=[['wind'],['king'],['stamina','distance'],['god','kick']][i];h.skills=[...new Set([legendSkills[i],...(h.skills||[]).filter(k=>!old.includes(k))])].slice(0,3);}
+    for(const a of h.ancestors||[])if(a&&typeof a==='object')migrateLegendSkills(a);
+}
+for(const h of [...state.owned,...state.retired,...state.hall,...state.fresh])migrateLegendSkills(h);
+save();
 const legendDropRates=[.10,.07,.05,.03];
 function tryRecruitLegend(r, roll=Math.random()) {
     const i=challenges.indexOf(r);
