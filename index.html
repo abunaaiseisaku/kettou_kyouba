@@ -3,7 +3,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>血統競馬 Ver.59.0</title>
+<title>血統競馬 Ver.60.0</title>
 <style>
     * {
         box-sizing:border-box
@@ -671,7 +671,7 @@
             <button id="reset">最初から</button>
         </section>
         <section id="tab-breed" hidden>
-            <h2>交配する親を2匹選択</h2>
+            <h2>交配する牡馬・牝馬を1頭ずつ選択</h2>
             <p id="breedStatus">
             </p>
             <div class="cards" id="breeding">
@@ -762,7 +762,7 @@ const grounds = ['良','稍重','重','不良'];
 const gradeReq = [0,3,4,5]; // rankIndex: F, C, B, A
 const gradeNames = ['通常','GⅢ','GⅡ','GⅠ'];
 const randomCoat = () => Math.random()<.02 ? 4 : [0,1,2,3,5,6,7,8,9,10,11][rand(0,10)];
-function traits(h) { return `<p>毛色：${coats[h.coat ?? 0][0]} ｜ 馬場適性：${grounds[h.ground ?? 0]}</p>${[3,2,1].some(g => h.trophies?.[g]>0) ? `<div class="gradeStamps">${[3,2,1].filter(g => h.trophies?.[g]>0).map(g => `<span class="gradeStamp grade${g}">🏆 ${gradeNames[g]}優勝</span>`).join('')}</div>` : ''}`; }
+function traits(h) { return `<p>${sexLabel(h)} ｜ 毛色：${coats[h.coat ?? 0][0]} ｜ 馬場適性：${grounds[h.ground ?? 0]}</p>${[3,2,1].some(g => h.trophies?.[g]>0) ? `<div class="gradeStamps">${[3,2,1].filter(g => h.trophies?.[g]>0).map(g => `<span class="gradeStamp grade${g}">🏆 ${gradeNames[g]}優勝</span>`).join('')}</div>` : ''}`; }
 const awaken = [['wind','kick','swift'],['stamina','fight','phoenix'],['god','rocket','divine'],['king','calm','absolute'],['kick','miracle','reverse']];
 const skillDefs = {
     swift:['韋駄天','序盤・終盤速度 +25%'], phoenix:['不死鳥','疲労半減・4位以下速度 +15%'], divine:['神域','常時速度 +15%・序盤さらに +15%'], absolute:['絶対王者','1位で速度 +15%・速度安定'], reverse:['天地逆転','終盤4位以下で速度 +40%'],
@@ -809,7 +809,9 @@ function inheritSkills(a, b) {
 function skillCard(h) {
     return '<div class="skillBox"><small>固有能力</small>' + ((h.skills || []).filter(k => skillDefs[k]).map(k => `<div class="skillTag">✦ ${skillDefs[k][0]}<small>${skillDefs[k][1]}</small></div>`).join('') || '<small>なし</small>') + '</div>';
 }
-function horse(level = 0) { return { id: state.next++, coat:randomCoat(), ground:rand(0,3), trophies:[0,0,0,0], skills: initialSkills(), s: labels.map(() => rand(25 + level, Math.min(120, 85 + level))), type: rand(0, 2), gen: 1, parents: [], wins: 0, losses: 0, streak: 0, best: 0 }; }
+function randomSex(){return Math.random()<.5?"M":"F";}
+function sexLabel(h){return h.sex==="M"?"牡 ♂":h.sex==="F"?"牝 ♀":"性別不明";}
+function horse(level = 0) { return { id: state.next++, sex:randomSex(), coat:randomCoat(), ground:rand(0,3), trophies:[0,0,0,0], skills: initialSkills(), s: labels.map(() => rand(25 + level, Math.min(120, 85 + level))), type: rand(0, 2), gen: 1, parents: [], wins: 0, losses: 0, streak: 0, best: 0 }; }
 function init() { state = { money: 0, next: 1, wins: 0, races: 0, streak: 0, best: 0, owned: [], retired: [], hall: [], fresh: [], history: [], nextDistance: rand(0,2) }; state.fresh = newCandidates(); }
 try {
     state = JSON.parse(localStorage.getItem('bloodhorse-v1'));
@@ -833,6 +835,7 @@ state.retired=[];
 state.hall = (state.hall || []).filter(h=>h.rank===8 || h.best>=20 || h.induction?.rank===8 || h.induction?.best>=20);
 for(const h of state.hall) if(h.induction?.reason==='GⅠ 3勝達成') h.induction={...h,induction:undefined,reason:'SSSランク達成（移行記録）'};
 for (const h of [...state.owned, ...state.fresh, ...state.retired]) {
+    if(!["M","F"].includes(h.sex)) h.sex=randomSex();
     h.coat ??= randomCoat(); h.ground ??= rand(0,3); h.trophies ??= [0,0,0,0];
     h.losses = Number.isInteger(h.losses) ? h.losses : 0;
     delete h.retirementLosses;
@@ -841,6 +844,7 @@ for (const h of [...state.owned, ...state.fresh, ...state.retired]) {
         h.nickname = randomName([...state.owned, ...state.fresh].map(x => x.nickname));
     }
 }
+for(const h of state.hall){const live=state.owned.find(x=>x.id===h.id); if(live)h.sex=live.sex;}
 function save() { try {
     localStorage.setItem('bloodhorse-v1', JSON.stringify(state));
 }
@@ -877,7 +881,7 @@ function rankCard(h) {
 // Store a snapshot of each parent, including all recorded ancestors.
 function pedigreeSnapshot(h) {
     return {
-        name: name(h), type:h.type, mythic:!!h.mythic, coat:h.coat, ground:h.ground, trophies:[...(h.trophies||[0,0,0,0])], gen: h.gen, skills: [...(h.skills || [])], s: [...h.s], best: h.best || 0, rank:rankIndex(h), losses: h.losses || 0,
+        name: name(h), sex:h.sex, type:h.type, mythic:!!h.mythic, coat:h.coat, ground:h.ground, trophies:[...(h.trophies||[0,0,0,0])], gen: h.gen, skills: [...(h.skills || [])], s: [...h.s], best: h.best || 0, rank:rankIndex(h), losses: h.losses || 0,
         ancestors: h.ancestors || (h.parents || []).map(n => ({ name: n, unknown: true, ancestors: [] }))
     };
 }
@@ -940,7 +944,7 @@ function openCardImage(id) {
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-card-image]');if(b && tab==='stable' && b.closest('#tab-stable')){e.preventDefault();e.stopPropagation();openCardImage(Number(b.dataset.cardImage));}},true);
 
-function card(h, owned, allowImage=false, preview=false) { return `<div class="horse ${selected === h.id ? 'selected' : ''}" data-id="${h.id}"><div class="line"><strong>🐎 ${esc(name(h))}</strong><small>第${h.gen}世代</small></div>${preview?`<canvas class="pick3d" data-preview="${h.id}" aria-label="${esc(name(h))}の立体モデル"></canvas>`:""}${rankCard(h)}${skillCard(h)}${traits(h)}<p>${types[h.type]}適性 ｜ 合計 ${h.s.reduce((a, b) => a + b, 0)}</p>${h.s.map((v, i) => `<div class="line"><small>${labels[i]}</small><small>${v}</small></div><div class="bar"><i style="width:${v / statScale(h,i) * 100}%"></i></div>`).join('')}<small>${h.parents.length ? '親: ' + esc(h.parents.join(' × ')) + ' ｜ ' : ''}${h.wins}勝・${h.losses || 0}敗・通常最高${h.best}連勝</small>${`<button type="button" class="pickHorse" ${busy ? 'disabled' : ''}>${selected === h.id ? '選択中 ✓' : 'この馬を選ぶ'}</button>`}${allowImage ? imageButton(h) : ""}${owned ? `<p><label><input type="checkbox" data-parent="${h.id}" ${parents.has(h.id) ? 'checked' : ''} ${busy ? 'disabled' : ''}> 交配候補</label></p>` : ''}</div>`; }
+function card(h, owned, allowImage=false, preview=false) { return `<div class="horse ${selected === h.id ? 'selected' : ''}" data-id="${h.id}"><div class="line"><strong>🐎 ${esc(name(h))} <small>${sexLabel(h)}</small></strong><small>第${h.gen}世代</small></div>${preview?`<canvas class="pick3d" data-preview="${h.id}" aria-label="${esc(name(h))}の立体モデル"></canvas>`:""}${rankCard(h)}${skillCard(h)}${traits(h)}<p>${types[h.type]}適性 ｜ 合計 ${h.s.reduce((a, b) => a + b, 0)}</p>${h.s.map((v, i) => `<div class="line"><small>${labels[i]}</small><small>${v}</small></div><div class="bar"><i style="width:${v / statScale(h,i) * 100}%"></i></div>`).join('')}<small>${h.parents.length ? '親: ' + esc(h.parents.join(' × ')) + ' ｜ ' : ''}${h.wins}勝・${h.losses || 0}敗・通常最高${h.best}連勝</small>${`<button type="button" class="pickHorse" ${busy ? 'disabled' : ''}>${selected === h.id ? '選択中 ✓' : 'この馬を選ぶ'}</button>`}${allowImage ? imageButton(h) : ""}${owned ? `<p><label><input type="checkbox" data-parent="${h.id}" ${parents.has(h.id) ? 'checked' : ''} ${busy ? 'disabled' : ''}> 交配候補</label></p>` : ''}</div>`; }
 let tab = "select";
 function drawPickPreviews(){if(tab==="challenge"){document.querySelectorAll(".challenge3d").forEach(canvas=>{const h=challenges[Number(canvas.dataset.challengePreview)],ctx=canvas.getContext("2d");if(h&&ctx)paint3D({canvas,ctx,racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);});return;}if(tab!=="select")return;document.querySelectorAll('.pick3d').forEach(canvas=>{const h=[...state.fresh,...state.owned].find(h=>String(h.id)===canvas.dataset.preview);const ctx=canvas.getContext('2d');if(h&&ctx)paint3D({canvas,ctx,racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);});}
 window.addEventListener('resize',()=>requestAnimationFrame(drawPickPreviews));
@@ -976,6 +980,8 @@ $('legendRace').onclick=()=>{if(busy||legendPicks.size<1||legendPicks.size>5)ret
 let careId = null;
 function carePool() { return [...state.owned, ...state.retired]; }
 function breedPool(){return state.owned.filter(h=>!h.breedUsed);}
+function compatibleParent(id){const h=breedPool().find(x=>x.id===id);return !!h && [...parents].every(p=>p===id||breedPool().find(x=>x.id===p)?.sex!==h.sex);}
+function validPair(){const pair=[...parents].map(id=>breedPool().find(h=>h.id===id));return pair.length===2&&pair.every(Boolean)&&pair[0].sex!==pair[1].sex;}
 function retirementLabel(h){return h.retiredReason==='breed'?'（引退）':'';}
 function breedRight(h){return h.breedUsed?'交配済み':'交配可能：残り1回';}
 
@@ -1083,11 +1089,11 @@ function render() {
  $('score').innerHTML = `<div class="metric"><small>所持金 ${state.money.toLocaleString()} G</small><br><small>通算勝利</small><strong>${state.wins}<small> / ${state.races}戦</small></strong></div>
 <div class="metric"><small>連勝</small><strong>${state.streak}</strong></div>
 <div class="metric"><small>最高連勝</small><strong>${state.best}</strong></div>
-<div class="metric"><small>難易度</small><strong>${selectedHorse() ? `Lv.${rankIndex(selectedHorse()) + 1} (${ranks[rankIndex(selectedHorse())][1]})` : "—"}</strong></div>`; $('fresh').innerHTML = state.fresh.map(h => card(h, false, false, true)).join(''); $('owned').innerHTML = state.owned.map(h => card(h, false, false, true)).join('') || '<small>まだ保持馬がいません。</small>'; $('stable').innerHTML = carePool().map(h => `<div>${h.retiredReason==='breed'?'<p>引退馬</p>':''}${card(h, false, true)}<p>${breedRight(h)}</p>${hallReplay(h)}${h.gen > 1 ? `<button class="pedButton" data-pedigree="${h.id}">血統図を見る</button>` : ''}</div>`).join('') || 'まだ保持馬がいません。'; for(const id of parents)if(!breedPool().some(h=>h.id===id))parents.delete(id); $('breeding').innerHTML = breedPool().map(h => `<div class="breedChoice ${parents.has(h.id) ? 'parent' : ''}" data-breed="${h.id}">${card(h, false)}<small>${breedRight(h)}</small><button style="width:100%;margin-top:6px" ${busy ? 'disabled' : ''}>${parents.has(h.id) ? '選択解除' : '親に選ぶ'}</button></div>`).join('') || '交配可能な馬がいません。新しい馬を獲得してください。'; $('breedStatus').textContent = breedPool().length < 2 ? '交配可能な馬が2頭以上必要です。' : `親の選択：${parents.size}/2匹`; document.querySelectorAll('[data-breed]').forEach(e => e.onclick = () => { if (busy)
+<div class="metric"><small>難易度</small><strong>${selectedHorse() ? `Lv.${rankIndex(selectedHorse()) + 1} (${ranks[rankIndex(selectedHorse())][1]})` : "—"}</strong></div>`; $('fresh').innerHTML = state.fresh.map(h => card(h, false, false, true)).join(''); $('owned').innerHTML = state.owned.map(h => card(h, false, false, true)).join('') || '<small>まだ保持馬がいません。</small>'; $('stable').innerHTML = carePool().map(h => `<div>${h.retiredReason==='breed'?'<p>引退馬</p>':''}${card(h, false, true)}<p>${breedRight(h)}</p>${hallReplay(h)}${h.gen > 1 ? `<button class="pedButton" data-pedigree="${h.id}">血統図を見る</button>` : ''}</div>`).join('') || 'まだ保持馬がいません。'; for(const id of parents)if(!breedPool().some(h=>h.id===id))parents.delete(id); $('breeding').innerHTML = breedPool().map(h => `<div class="breedChoice ${parents.has(h.id) ? 'parent' : ''}" data-breed="${h.id}">${card(h, false)}<small>${breedRight(h)}</small><button style="width:100%;margin-top:6px" ${busy || !compatibleParent(h.id) ? 'disabled' : ''}>${parents.has(h.id) ? '選択解除' : !compatibleParent(h.id)?'同性のため選択不可':'親に選ぶ'}</button></div>`).join('') || '交配可能な馬がいません。新しい馬を獲得してください。'; $('breedStatus').textContent = !['M','F'].every(sex=>breedPool().some(h=>h.sex===sex)) ? '交配可能な牡馬と牝馬が1頭ずつ必要です。' : `親の選択：${parents.size}/2匹`; document.querySelectorAll('[data-breed]').forEach(e => e.onclick = () => { if (busy)
     return; let id = Number(e.dataset.breed); if (parents.has(id))
     parents.delete(id);
-else if (parents.size < 2)
-    parents.add(id); render(); }); let chosen = [...state.fresh, ...state.owned].find(h => h.id === selected); $('nextBattle').textContent = 'バトルへ（' + [1200,2000,3200][state.nextDistance] + 'm）'; $('chosen').textContent = chosen ? '出走馬：' + name(chosen) + ' [' + ranks[rankIndex(chosen)][1] + 'ランク]' : '馬選択タブで馬を選んでください。'; $('nextBattle').disabled = busy || !chosen; $('backSelect').disabled = busy; $('count').textContent = state.owned.length + '匹'; $('history').innerHTML = state.history.map(t => `<p>${esc(t)}</p>`).join('') || '記録なし'; $('race').disabled = busy || !chosen; $('race').textContent = 'レース開始'; updateGradeOptions(chosen); renderInheritance(); $('breed').disabled = busy || parents.size !== 2; $('reset').disabled = busy; $('distance').textContent = (busy ? '今回：' : '次回：') + types[state.nextDistance] + ' ' + [1200,2000,3200][state.nextDistance] + 'm'; document.querySelectorAll('#tab-select [data-id]').forEach(e => {
+else if (parents.size < 2 && compatibleParent(id))
+    parents.add(id); render(); }); let chosen = [...state.fresh, ...state.owned].find(h => h.id === selected); $('nextBattle').textContent = 'バトルへ（' + [1200,2000,3200][state.nextDistance] + 'm）'; $('chosen').textContent = chosen ? '出走馬：' + name(chosen) + ' [' + ranks[rankIndex(chosen)][1] + 'ランク]' : '馬選択タブで馬を選んでください。'; $('nextBattle').disabled = busy || !chosen; $('backSelect').disabled = busy; $('count').textContent = state.owned.length + '匹'; $('history').innerHTML = state.history.map(t => `<p>${esc(t)}</p>`).join('') || '記録なし'; $('race').disabled = busy || !chosen; $('race').textContent = 'レース開始'; updateGradeOptions(chosen); renderInheritance(); $('breed').disabled = busy || !validPair(); $('reset').disabled = busy; $('distance').textContent = (busy ? '今回：' : '次回：') + types[state.nextDistance] + ' ' + [1200,2000,3200][state.nextDistance] + 'm'; document.querySelectorAll('#tab-select [data-id]').forEach(e => {
     e.onclick = () => {
         if (busy) return;
         const horse = [...state.fresh, ...state.owned].find(h => String(h.id) === e.dataset.id);
@@ -1096,7 +1102,7 @@ else if (parents.size < 2)
         selected = horse.id;
         render();
     };
-}); document.querySelectorAll('[data-parent]').forEach(e => e.onchange = () => { let id = Number(e.dataset.parent); if (e.checked && parents.size < 2)
+}); document.querySelectorAll('[data-parent]').forEach(e => e.onchange = () => { let id = Number(e.dataset.parent); if (e.checked && parents.size < 2 && compatibleParent(id))
     parents.add(id);
 else
     parents.delete(id); render(); }); save(); if(tab==="select"||tab==="challenge")requestAnimationFrame(drawPickPreviews); }
@@ -1131,15 +1137,15 @@ $('birthDone').onclick = () => {
     showTab('select');
     if(state.hall.some(x=>x.id===child.id))playHall(child.id,true);
 };
-$('breed').onclick = () => { if (busy || parents.size !== 2)
+$('breed').onclick = () => { if (busy || !validPair())
     return; let [a, b] = [...parents].map(id => breedPool().find(h => h.id === id)); if (!a || !b)
-    return; const [lockId,lockStat]=$('inheritLock').value.split(':').map(Number); let mutations = [], genes = [], mutationKinds = {}, mythic = false; let c = { id: state.next++, gen: Math.max(a.gen, b.gen) + 1, coat:Math.random()<.02?randomCoat():(Math.random()<.5?a.coat:b.coat), ground:Math.random()<.5?a.ground:b.ground, trophies:[0,0,0,0], skills: inheritSkills(a, b), type: Math.random() < .5 ? a.type : b.type, parents: [name(a), name(b)], ancestors: [pedigreeSnapshot(a), pedigreeSnapshot(b)], wins: 0, losses: 0, streak: 0, best: 0, rank:Math.max(rankIndex(a),rankIndex(b)), training:0, s: a.s.map((v, i) => { let from = i===lockStat && (lockId===a.id||lockId===b.id) ? (lockId===a.id?0:1) : (Math.random() < .5 ? 0 : 1); genes.push(from); let n = from === 0 ? v : b.s[i]; const roll=Math.random(); let bonus=0, kind=''; if(roll<.0001){mythic=true;bonus=rand(40,50);kind='神話変異';}else if(roll<.0011){bonus=rand(40,50);kind='超変異';}else if(roll<.0111){bonus=rand(20,30);kind='大変異';}else if(roll<.0911){bonus=rand(5,15);kind='通常変異';} if(kind){mutations.push(labels[i]);mutationKinds[labels[i]]=kind;} return n+bonus; }) }; c.mythic=mythic||a.mythic||b.mythic; c.mutationKinds=mutationKinds; for (const parent of [a,b]) parent.breedUsed=true; c.breedUsed=false; state.owned.push(c); parents.clear(); clearRaceView(); selected = c.id; let msg = `${name(c)} 誕生（第${c.gen}世代、親 ${name(a)} × ${name(b)}・両親は現役継続）${mutations.length ? ' ／ 突然変異: ' + mutations.join('、') : ''}`; log(msg); $('breedResult').textContent = msg; busy = true; render(); playBirth(a, b, c, genes, mutations); };
+    return; const [lockId,lockStat]=$('inheritLock').value.split(':').map(Number); let mutations = [], genes = [], mutationKinds = {}, mythic = false; let c = { id: state.next++, sex:randomSex(), gen: Math.max(a.gen, b.gen) + 1, coat:Math.random()<.02?randomCoat():(Math.random()<.5?a.coat:b.coat), ground:Math.random()<.5?a.ground:b.ground, trophies:[0,0,0,0], skills: inheritSkills(a, b), type: Math.random() < .5 ? a.type : b.type, parents: [name(a), name(b)], ancestors: [pedigreeSnapshot(a), pedigreeSnapshot(b)], wins: 0, losses: 0, streak: 0, best: 0, rank:Math.max(rankIndex(a),rankIndex(b)), training:0, s: a.s.map((v, i) => { let from = i===lockStat && (lockId===a.id||lockId===b.id) ? (lockId===a.id?0:1) : (Math.random() < .5 ? 0 : 1); genes.push(from); let n = from === 0 ? v : b.s[i]; const roll=Math.random(); let bonus=0, kind=''; if(roll<.0001){mythic=true;bonus=rand(40,50);kind='神話変異';}else if(roll<.0011){bonus=rand(40,50);kind='超変異';}else if(roll<.0111){bonus=rand(20,30);kind='大変異';}else if(roll<.0911){bonus=rand(5,15);kind='通常変異';} if(kind){mutations.push(labels[i]);mutationKinds[labels[i]]=kind;} return n+bonus; }) }; c.mythic=mythic||a.mythic||b.mythic; c.mutationKinds=mutationKinds; for (const parent of [a,b]) parent.breedUsed=true; c.breedUsed=false; state.owned.push(c); parents.clear(); clearRaceView(); selected = c.id; let msg = `${name(c)} 誕生（第${c.gen}世代、親 ${name(a)} × ${name(b)}・両親は現役継続）${mutations.length ? ' ／ 突然変異: ' + mutations.join('、') : ''}`; log(msg); $('breedResult').textContent = msg; busy = true; render(); playBirth(a, b, c, genes, mutations); };
 function makeRivals(h, level) {
     const used = [name(h)];
     return Array.from({ length: 4 }, () => {
         const nickname = randomName(used);
         used.push(nickname);
-        return { nickname, coat:randomCoat(), ground:rand(0,3), skills: initialSkills(rankIndex(h)), s: labels.map(() => rand(Math.min(120,25 + level), Math.min(120,75 + level))), type: rand(0, 2) };
+        return { nickname, sex:randomSex(), coat:randomCoat(), ground:rand(0,3), skills: initialSkills(rankIndex(h)), s: labels.map(() => rand(Math.min(120,25 + level), Math.min(120,75 + level))), type: rand(0, 2) };
     });
 }
 function raceHorseArt(i,h) {
@@ -1408,7 +1414,7 @@ $('reset').onclick = () => { if (confirm('全記録を消去しますか？')) {
 
 let versusHorse = null;
 function encodeVersus(h) {
-    const data = {n:name(h),s:h.s,k:h.skills||[],t:h.type,c:h.coat??0,g:h.ground??0,b:ranks[rankIndex(h)][0],m:!!h.mythic};
+    const data = {n:name(h),s:h.s,k:h.skills||[],t:h.type,c:h.coat??0,g:h.ground??0,b:ranks[rankIndex(h)][0],m:!!h.mythic,sex:h.sex};
     return 'BH1.'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(data))));
 }
 function decodeVersus(code) {
@@ -1416,7 +1422,7 @@ function decodeVersus(code) {
     const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(code.slice(4)),c=>c.charCodeAt(0))));
     const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
     if(!x||typeof x.n!=='string'||!x.n.trim()||x.n.length>80||typeof x.m!=='boolean'||!Array.isArray(x.s)||x.s.length!==5||!x.s.every(v=>Number.isSafeInteger(v)&&v>=0)||!Array.isArray(x.k)||x.k.length>3||new Set(x.k).size!==x.k.length||!x.k.every(k=>typeof k==='string'&&Object.hasOwn(skillDefs,k))||!int(x.t,0,2)||!int(x.c,0,coats.length-1)||!int(x.g,0,3)||!int(x.b,0,1000000)) throw Error('馬のデータが不正です');
-    return {nickname:x.n,s:x.s,skills:x.k,type:x.t,coat:x.c,ground:x.g,best:x.b,mythic:x.m};
+    return {nickname:x.n,sex:["M","F"].includes(x.sex)?x.sex:undefined,s:x.s,skills:x.k,type:x.t,coat:x.c,ground:x.g,best:x.b,mythic:x.m};
 }
 function renderVersus(){
     const el=$('vsHorse'), old=el.value;
