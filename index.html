@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="血統競馬">
 <meta name="theme-color" content="#101c19">
-<title>血統競馬 Ver.69.0</title>
+<title>血統競馬 Ver.72.0</title>
 <style>
     * {
         box-sizing:border-box
@@ -609,6 +609,7 @@
 #hallCeremony{width:min(94vw,520px);max-height:94dvh;overflow:auto;border:1px solid #e9c56e;border-radius:20px;background:radial-gradient(ellipse at top,#66501f,#101a18 65%);color:#fff;text-align:center;padding:20px;position:relative}#hallCeremony::backdrop{background:#000d}#hallCeremony h2{color:#ffe3a0;font-size:32px;margin:8px 0}#hallCanvas{width:100%;height:220px;border-radius:12px;display:block}#hallCeremony button{width:100%;margin-top:12px}#hallConfetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}#hallConfetti i{position:absolute;top:-20px;width:7px;height:13px;background:#f5d477;animation:hallFall 2.8s ease-in both}@keyframes hallFall{to{transform:translate(35px,90vh) rotate(540deg);opacity:0}}#hallCeremony:not([hidden]) .hallReveal{animation:hallReveal .9s ease-out both}@keyframes hallReveal{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}.hallReplay{width:100%;margin-top:8px;color:#ffe3a0;border-color:#d5b56c}@media(prefers-reduced-motion:reduce){#hallConfetti i,.hallReveal{animation:none!important}#hallConfetti{display:none}}
 .venueTitle{padding:8px 12px;background:#193326;color:#ffe3a0;font-weight:800;text-align:center;font-size:16px;letter-spacing:.06em}
 #hallCeremony{position:fixed;inset:0;z-index:99999;width:100%;max-height:none;height:100%;box-sizing:border-box;border:0;border-radius:0;overflow:auto;padding: max(24px,env(safe-area-inset-top)) 16px 32px;}#hallCeremony[hidden]{display:none!important}#hallCeremony .hallReveal{max-width:520px;margin:auto;position:relative}#hallCanvas{height:clamp(180px,48vw,300px)}
+.legendRecruit{margin:16px 0;padding:16px;border:2px solid #e7c67d;border-radius:16px;text-align:center;background:radial-gradient(ellipse,#665020,#17271e);color:#ffe5a0;animation:legendReveal .7s ease-out both}.legendRecruit canvas{display:block;width:100%;max-width:480px;margin:auto;border-radius:12px}.legendRecruit strong{font-size:1.3rem}@keyframes legendReveal{from{opacity:0;transform:scale(.85);filter:brightness(2)}to{opacity:1;transform:scale(1);filter:brightness(1)}}@media(prefers-reduced-motion:reduce){.legendRecruit{animation:none}}
 </style>
     <main>
         <header class="hero">
@@ -695,7 +696,7 @@
 <label for="vsHorse">自分の馬</label><select id="vsHorse"></select>
 <button id="vsExport">対戦コード発行</button><textarea id="vsOut" readonly rows="3" style="width:100%" aria-label="発行コード"></textarea><button id="vsCopy">コピー</button>
 <p>友達の対戦コード</p><textarea id="vsIn" rows="3" maxlength="4096" style="width:100%" placeholder="対戦コードまたは対戦リンク"></textarea><button id="vsImport">読み込む</button>
-<div id="vsPreview"></div><p id="vsNotice" role="status"></p><button id="vsRace" disabled>対戦開始</button>
+<div id="qrCopyPanel" hidden><button id="qrCodeCopy" type="button">相手の対戦コードをコピー</button><p id="qrCopyNotice" role="status"></p></div><div id="vsPreview"></div><p id="vsNotice" role="status"></p><button id="vsRace" disabled>対戦開始</button>
 </section><section id="tab-care" hidden>
     <h2>ふれあい牧場</h2>
     <div class="panel"><label>馬を選ぶ <select id="careSelect"></select></label>
@@ -769,7 +770,7 @@ const grounds = ['良','稍重','重','不良'];
 const gradeReq = [0,3,4,5]; // rankIndex: F, C, B, A
 const gradeNames = ['通常','GⅢ','GⅡ','GⅠ'];
 const randomCoat = () => Math.random()<.02 ? 4 : [0,1,2,3,5,6,7,8,9,10,11][rand(0,10)];
-function traits(h) { return `<p>${sexLabel(h)} ｜ 毛色：${coats[h.coat ?? 0][0]} ｜ 馬場適性：${grounds[h.ground ?? 0]}</p><div class="gradeStamps">${[3,2,1].map(g => `<span class="gradeStamp grade${g}">🏆 ${gradeNames[g]} ${h.trophies?.[g]||0}勝</span>`).join('')}</div>`; }
+function traits(h) { return `${h.legendOrigin?'<span class="gradeStamp" style="color:#f3d17c">✦ 伝説馬</span>':''}<p>${sexLabel(h)} ｜ 毛色：${coats[h.coat ?? 0][0]} ｜ 馬場適性：${grounds[h.ground ?? 0]}</p><div class="gradeStamps">${[3,2,1].map(g => `<span class="gradeStamp grade${g}">🏆 ${gradeNames[g]} ${h.trophies?.[g]||0}勝</span>`).join('')}</div>`; }
 const awaken = [['wind','kick','swift'],['stamina','fight','phoenix'],['god','rocket','divine'],['king','calm','absolute'],['kick','miracle','reverse']];
 const skillDefs = {
     swift:['韋駄天','序盤・終盤速度 +25%'], phoenix:['不死鳥','疲労半減・4位以下速度 +15%'], divine:['神域','常時速度 +15%・序盤さらに +15%'], absolute:['絶対王者','1位で速度 +15%・速度安定'], reverse:['天地逆転','終盤4位以下で速度 +40%'],
@@ -889,7 +890,7 @@ function rankCard(h) {
 // Store a snapshot of each parent, including all recorded ancestors.
 function pedigreeSnapshot(h) {
     return {
-        name: name(h), sex:h.sex, type:h.type, mythic:!!h.mythic, coat:h.coat, ground:h.ground, trophies:[...(h.trophies||[0,0,0,0])], gen: h.gen, skills: [...(h.skills || [])], s: [...h.s], best: h.best || 0, rank:rankIndex(h), losses: h.losses || 0,
+        name: name(h), legendOrigin:h.legendOrigin, sex:h.sex, type:h.type, mythic:!!h.mythic, coat:h.coat, ground:h.ground, trophies:[...(h.trophies||[0,0,0,0])], gen: h.gen, skills: [...(h.skills || [])], s: [...h.s], best: h.best || 0, rank:rankIndex(h), losses: h.losses || 0,
         ancestors: h.ancestors || (h.parents || []).map(n => ({ name: n, unknown: true, ancestors: [] }))
     };
 }
@@ -2164,10 +2165,12 @@ function imageButton(h) { return `<button type="button" data-card-image="${h.id}
 function openCardImage(id) {
     const h = [...state.owned,...state.retired,...state.hall].find(x=>x.id===id);
     if (!h) return;
-    const c=document.createElement('canvas'); c.width=900; c.height=1620;
+    const defeated=challenges.filter(r=>Array.isArray(h.legendVictories)&&h.legendVictories.includes(r.nickname)).map(r=>r.nickname);
+    const extra=defeated.length?120:0;
+    const c=document.createElement('canvas'); c.width=900; c.height=1620+extra;
     const ctx=c.getContext('2d'), r=ranks[rankIndex(h)], gold='#e7c67d';
-    const bg=ctx.createLinearGradient(0,0,900,1620); bg.addColorStop(0,'#233c2d'); bg.addColorStop(1,'#0a1410');
-    ctx.fillStyle=bg;ctx.fillRect(0,0,900,1620);ctx.strokeStyle=gold;ctx.lineWidth=4;ctx.strokeRect(24,24,852,1572);ctx.lineWidth=1;ctx.strokeRect(35,35,830,1550);
+    const bg=ctx.createLinearGradient(0,0,900,1620+extra); bg.addColorStop(0,'#233c2d'); bg.addColorStop(1,'#0a1410');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,900,1620+extra);ctx.strokeStyle=gold;ctx.lineWidth=4;ctx.strokeRect(24,24,852,1572+extra);ctx.lineWidth=1;ctx.strokeRect(35,35,830,1550+extra);
     function text(t,x,y,size=28,color='#f5f1e5',bold=false,max=800){ctx.fillStyle=color;ctx.font=`${bold?'bold ':''}${size}px sans-serif`;ctx.fillText(String(t),x,y,max);}
     text('血統競馬  /  BLOODHORSE',60,82,25,gold,true);
     text(h.nickname||h.name||name(h),60,155,52,'#fff',true,650);text(r[1],735,155,56,r[3],true,110);
@@ -2184,13 +2187,14 @@ function openCardImage(id) {
         const stamps=[3,2,1].map(g=>gradeNames[g]+' '+(h.trophies?.[g]||0)+'勝');
         text(stamps.join('  ◆  ')||'重賞優勝記録なし',60,988,28,gold,true);
         text(`${h.wins??0}勝・${h.losses??0}敗  ｜  通常最高 ${h.best??0}連勝`,60,1040,28);
-        text(state.owned.includes(h)?'保持馬':state.hall.includes(h)?'殿堂入り馬':'新規馬',60,1100,25,gold);
+        text((h.legendOrigin?'伝説馬 ｜ ':'')+(state.owned.includes(h)?'保持馬':state.hall.includes(h)?'殿堂入り馬':'新規馬'),60,1100,25,gold);
         text('BLOODHORSE COLLECTION',60,1140,20,'#b8c8bb');
+        if(defeated.length){text('伝説馬討伐記録',60,1180,28,gold,true);defeated.forEach((n,i)=>text(n,60+(i%2)*390,1220+Math.floor(i/2)*40,27,'#fff',true,370));}
         const link=versusLink(h), qr=new CardQR(-1,0);qr.addData(link);qr.make();
-        const n=qr.getModuleCount(), unit=Math.floor(380/(n+8)), size=unit*(n+8), x=450-Math.floor(size/2), y=1180;
+        const n=qr.getModuleCount(), unit=Math.floor(380/(n+8)), size=unit*(n+8), x=450-Math.floor(size/2), y=1180+extra;
         ctx.fillStyle='#fff';ctx.fillRect(x,y,size,size);ctx.fillStyle='#000';
         for(let row=0;row<n;row++)for(let col=0;col<n;col++)if(qr.isDark(row,col))ctx.fillRect(x+(col+4)*unit,y+(row+4)*unit,unit,unit);
-        text('QRコードからこの馬に挑戦！',60,1580,28,gold,true);
+        text('QRコードからこの馬に挑戦！',60,1580+extra,28,gold,true);
         $('cardLinkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('cardLinkCopy').textContent='コピーしました';}catch{prompt('対戦リンクをコピー',link);}};
         $('cardLinkCopy').textContent='対戦リンクをコピー';
         const dialog=$('cardImageDialog'), preview=$('cardImagePreview');
@@ -2236,7 +2240,7 @@ function hallReplay(h){return state.hall.some(x=>x.id===h.id)?`<button class="ha
 function recordHall(h) {
     if(rankIndex(h)===8) {
         const i=state.hall.findIndex(x=>x.id===h.id);
-        const entry={...pedigreeSnapshot(h),id:h.id,wins:h.wins};
+        const entry={...pedigreeSnapshot(h),id:h.id,wins:h.wins,legendVictories:[...(h.legendVictories||[])]};
         if(i<0){entry.induction={...entry,bond:h.bond||0,dress:h.dress,hat:h.hat,glasses:h.glasses,neck:h.neck,reason:'SSSランク達成',reward:100000};state.hall.push(entry);state.money+=100000;log(name(h)+' 殿堂入り！ 特別賞金 +100,000 G');}else {entry.induction=state.hall[i].induction||{...state.hall[i],reason:'過去の殿堂入り記録'};state.hall[i]=entry;}
     }
 }
@@ -2265,7 +2269,7 @@ function careArt(h) {
     <g class="cuteEyes"><ellipse cx="188" cy="55" rx="4.8" ry="5.2" fill="#171717"/><circle cx="189" cy="53" r="1.6" fill="white" stroke="none"/></g><path class="cuteSmileEyes" d="M183 55 Q188 51 193 55" opacity="0" fill="none" stroke-width="2"/>
     </g></svg>`;
 }
-const dresses=[['赤いスカーフ','#b83d49',12],['青いスカーフ','#387bb8',12],['王室マント','#7846a0',5],['星空マント','#243c78',5],['黄金の礼装','#d4a62e',2],['緑のスカーフ','#39805a',12],['桃色スカーフ','#df8cae',12],['白いスカーフ','#eee9df',11],['橙のスカーフ','#e89545',11],['騎士の礼装','#8394aa',5],['桜マント','#ed9ab9',5],['深紅のマント','#8b2638',5],['虹色の礼装','#69b9b5',1],['黒金の礼装','#25252d',1],['雪の礼装','#e1f4ff',1],['疾風の翠装','#42ad83',0],['漆黒の神装','#34304d',0],['白銀の聖装','#dce8ff',0],['神域の雷装','#e8b52e',0]];
+const dresses=[['赤いスカーフ','#b83d49',12],['青いスカーフ','#387bb8',12],['王室マント','#7846a0',5],['星空マント','#243c78',5],['黄金の礼装','#d4a62e',2],['緑のスカーフ','#39805a',12],['桃色スカーフ','#df8cae',12],['白いスカーフ','#eee9df',11],['橙のスカーフ','#e89545',11],['騎士の礼装','#8394aa',5],['桜マント','#ed9ab9',5],['深紅のマント','#8b2638',5],['虹色の礼装','#69b9b5',1],['黒金の礼装','#25252d',1],['雪の礼装','#e1f4ff',1],['疾風の翠装(伝説馬)','#42ad83',0],['漆黒の神装(伝説馬)','#34304d',0],['白銀の聖装(伝説馬)','#dce8ff',0],['神域の雷装(伝説馬)','#e8b52e',0]];
 const accessoryItems=[['麦わら帽子','#d9b56b',70,'hat','straw'],['キャップ','#d74a51',70,'hat','cap'],['シルクハット','#282a35',25,'hat','top'],['王冠','#e7b63c',5,'hat','crown'],['魔法使いの帽子','#7552a6',25,'hat','witch'],['丸メガネ','#b98a40',70,'glasses','round'],['サングラス','#252b38',25,'glasses','sun'],['ハート型メガネ','#e45d91',25,'glasses','heart'],['ゴーグル','#538da9',25,'glasses','goggle'],['リボン','#dc6488',70,'neck','bow'],['鈴','#d7a83b',70,'neck','bell'],['真珠のネックレス','#f4eee1',25,'neck','pearl'],['金のメダル','#e5b83f',5,'neck','medal']];
 dresses.push(...accessoryItems);
 const equipSlots=['dress','hat','glasses','neck'];
@@ -2631,7 +2635,7 @@ $('race').onclick = async () => { if (busy)
     $('track').classList.remove('running');
     banner.hidden = true;
     let winner = crossed.sort((a, b) => a.t - b.t)[0].i;
-    if(demo){let rewardText='';if(demo.challenge&&winner===0){const r=demo.challenge,first=!state.challengeWins.includes(r.nickname);const money=first?r.reward:Math.floor(r.reward*.1);if(first){state.challengeWins.push(r.nickname);if(!state.dresses.includes(r.dress))state.dresses.push(r.dress);}state.money+=money;h.bond=Math.min(100,Math.round(((Number(h.bond)||0)+(first?15:3))*10)/10);rewardText='<p>伝説馬撃破！ 賞金 +'+money.toLocaleString()+' G ／ 親密度 +'+(first?15:3)+(first?' ／ 限定衣装「'+dresses[r.dress][0]+'」獲得':'（再勝利報酬）')+'</p>';log('伝説馬撃破：'+r.nickname+' 賞金 '+money+' G');} $('racePhase').textContent='ゴール！';$('message').textContent=(demo.mode||'歴代最強馬決定戦')+'：'+name(racers[winner])+(racers.length===1?' 完走！':' 優勝！');$('raceRank').textContent='決定戦終了';$('raceResult').innerHTML='<h2>'+ (racers.length===1?'単独走行完了：':'🏆 ')+esc(name(racers[winner]))+'</h2><p>'+ (demo.mode||'歴代最強馬決定戦') +(racers.length===1?' 完走':' 優勝')+'（戦績への影響なし）</p>'+rewardText; $('raceResult').hidden=false;if(!demo.mode)state.nextDistance=rand(0,2);busy=false;render();return;} state.races++;
+    if(demo){let rewardText='';if(demo.challenge&&winner===0){const r=demo.challenge,first=!state.challengeWins.includes(r.nickname);const money=first?r.reward:Math.floor(r.reward*.1);h.legendVictories=[...new Set([...(Array.isArray(h.legendVictories)?h.legendVictories:[]),r.nickname])];const hallEntry=state.hall.find(x=>x.id===h.id);if(hallEntry)hallEntry.legendVictories=[...h.legendVictories];if(first){state.challengeWins.push(r.nickname);if(!state.dresses.includes(r.dress))state.dresses.push(r.dress);}state.money+=money;h.bond=Math.min(100,Math.round(((Number(h.bond)||0)+(first?15:3))*10)/10);rewardText='<p>伝説馬撃破！ 賞金 +'+money.toLocaleString()+' G ／ 親密度 +'+(first?15:3)+(first?' ／ 限定衣装「'+dresses[r.dress][0]+'」獲得':'（再勝利報酬）')+'</p>';log('伝説馬撃破：'+r.nickname+' 賞金 '+money+' G');const acquired=tryRecruitLegend(r);if(acquired){rewardText+='<div class="legendRecruit"><strong>✦ 伝説馬獲得！ ✦</strong><canvas id="recruitPreview" width=480 height=260></canvas><h2>'+esc(name(acquired))+'</h2><p>保持馬に追加されました！</p></div>';}} $('racePhase').textContent='ゴール！';$('message').textContent=(demo.mode||'歴代最強馬決定戦')+'：'+name(racers[winner])+(racers.length===1?' 完走！':' 優勝！');$('raceRank').textContent='決定戦終了';$('raceResult').innerHTML='<h2>'+ (racers.length===1?'単独走行完了：':'🏆 ')+esc(name(racers[winner]))+'</h2><p>'+ (demo.mode||'歴代最強馬決定戦') +(racers.length===1?' 完走':' 優勝')+'（戦績への影響なし）</p>'+rewardText; $('raceResult').hidden=false;const recruitCanvas=$('recruitPreview');if(recruitCanvas){const recruited=state.owned[state.owned.length-1];paint3D({canvas:recruitCanvas,ctx:recruitCanvas.getContext('2d'),racers:[recruited],pos:[0],smooth:[0],distance:1200,preview:true},0);}if(!demo.mode)state.nextDistance=rand(0,2);busy=false;render();return;} state.races++;
     const wasOwned = state.owned.some(x => x.id === h.id);
     const oldRank = rankIndex(h);
 
@@ -2728,15 +2732,22 @@ function renderVersus(){
 }
 $('vsExport').onclick=()=>{const h=state.owned.find(h=>String(h.id)===$('vsHorse').value);if(h&&!busy){$('vsOut').value=encodeVersus(h);$('vsNotice').textContent='コードを共有してください。';}};
 $('vsCopy').onclick=async()=>{if(!$('vsOut').value)return;try{await navigator.clipboard.writeText($('vsOut').value);$('vsNotice').textContent='コピーしました';}catch{$('vsOut').select();$('vsNotice').textContent='選択したコードを手動でコピーしてください。';}};
-$('vsIn').oninput=()=>{versusHorse=null;$('vsPreview').textContent='';renderVersus();};
+$('vsIn').oninput=()=>{$('qrCopyPanel').hidden=true;versusHorse=null;$('vsPreview').textContent='';renderVersus();};
 $('vsImport').onclick=()=>{try{versusHorse=decodeVersus($('vsIn').value.trim());$('vsPreview').innerHTML=`<div class="horse"><strong>${esc(name(versusHorse))} ／ ${ranks[rankIndex(versusHorse)][1]}</strong><p>${types[versusHorse.type]}適性</p>${versusHorse.s.map((v,i)=>`<p>${labels[i]}：${v}</p>`).join('')}${skillCard(versusHorse)}${traits(versusHorse)}</div>`;$('vsNotice').textContent='読み込み成功';}catch(e){versusHorse=null;$('vsPreview').textContent='';$('vsNotice').textContent='無効な対戦コードです。';}renderVersus();};
 $('vsRace').onclick=()=>{const h=state.owned.find(h=>String(h.id)===$('vsHorse').value);if(busy||!h||!versusHorse)return;const rival={...versusHorse};const cpu=makeRivals(h,rankIndex(h)*4).filter(r=>name(r)!==name(rival)).slice(0,3);exhibition=[h,rival,...cpu];exhibition.mode='友達対戦';showTab('battle');$('race').onclick();};
 
 const challenges=[{nickname:'疾風のアポロン',s:[90,67,84,73,78],type:0,coat:7,ground:0,skills:['wind'],reward:5000,dress:15},{nickname:'漆黒のオーディン',s:[99,96,94,94,87],type:1,coat:5,ground:1,skills:['king'],reward:10000,dress:16},{nickname:'白銀のペガサス',s:[103,123,101,112,110],type:2,coat:4,ground:0,skills:['stamina','distance'],reward:20000,dress:17},{nickname:'神域のゼウス',s:[132,129,123,131,129],type:1,coat:10,ground:0,skills:['god','kick'],reward:50000,dress:18}];
+const legendDropRates=[.10,.07,.05,.03];
+function tryRecruitLegend(r, roll=Math.random()) {
+    const i=challenges.indexOf(r);
+    if(i<0 || roll>=legendDropRates[i])return null;
+    const h={id:state.next++,nickname:r.nickname,legendOrigin:r.nickname,sex:randomSex(),s:[...r.s],skills:[...r.skills],type:r.type,coat:r.coat,ground:r.ground,gen:1,parents:[],ancestors:[],wins:0,losses:0,streak:0,best:0,rank:0,trophies:[0,0,0,0],bond:0,breedUsed:false};
+    state.owned.push(h);log('伝説馬獲得：'+r.nickname);save();return h;
+}
 state.challengeWins=Array.isArray(state.challengeWins)?state.challengeWins:[];
 for(const r of challenges)if(state.challengeWins.includes(r.nickname)&&!state.dresses.includes(r.dress))state.dresses.push(r.dress);
 reconcileDresses();
-function renderChallenge(){const el=$('challengeHorse'),old=el.value;el.innerHTML=state.owned.map(h=>`<option value="${h.id}">${esc(name(h))}</option>`).join('');if(state.owned.some(h=>String(h.id)===old))el.value=old;el.disabled=busy||!el.value;$('challengeList').innerHTML=challenges.map((r,i)=>`<div class="horse"><strong>${r.nickname} ${state.challengeWins.includes(r.nickname)?'✓ 撃破済み':''}</strong><canvas class="pick3d challenge3d" data-challenge-preview="${i}" aria-label="${esc(r.nickname)}の立体モデル"></canvas><p>${types[r.type]} / 合計 ${r.s.reduce((a,b)=>a+b,0)} / 初勝利 ${r.reward} G / 再勝利 ${Math.floor(r.reward*.1)} G</p><p>限定衣装：${dresses[r.dress][0]}</p>${skillCard(r)}<button data-challenge="${i}" ${busy||!el.value?'disabled':''}>挑戦する</button></div>`).join('');document.querySelectorAll('[data-challenge]').forEach(b=>b.onclick=()=>{const h=state.owned.find(x=>String(x.id)===el.value),r=challenges[Number(b.dataset.challenge)];if(busy||!h||!r)return;exhibition=[h,{...r}];exhibition.mode='伝説の馬';exhibition.challenge=r;showTab('battle');$('race').onclick();});}
+function renderChallenge(){const el=$('challengeHorse'),old=el.value;el.innerHTML=state.owned.map(h=>`<option value="${h.id}">${esc(name(h))}</option>`).join('');if(state.owned.some(h=>String(h.id)===old))el.value=old;el.disabled=busy||!el.value;$('challengeList').innerHTML=challenges.map((r,i)=>`<div class="horse"><strong>${r.nickname} ${state.challengeWins.includes(r.nickname)?'✓ 撃破済み':''}</strong><canvas class="pick3d challenge3d" data-challenge-preview="${i}" aria-label="${esc(r.nickname)}の立体モデル"></canvas><p>${types[r.type]} / 合計 ${r.s.reduce((a,b)=>a+b,0)} / 初勝利 ${r.reward} G / 再勝利 ${Math.floor(r.reward*.1)} G</p><p>限定衣装：${dresses[r.dress][0]} ／ 勝利時の馬獲得率：${Math.round(legendDropRates[i]*100)}%</p>${skillCard(r)}<button data-challenge="${i}" ${busy||!el.value?'disabled':''}>挑戦する</button></div>`).join('');document.querySelectorAll('[data-challenge]').forEach(b=>b.onclick=()=>{const h=state.owned.find(x=>String(x.id)===el.value),r=challenges[Number(b.dataset.challenge)];if(busy||!h||!r)return;exhibition=[h,{...r}];exhibition.mode='伝説の馬';exhibition.challenge=r;showTab('battle');$('race').onclick();});}
 
 
 function backupEncode(){const bytes=new TextEncoder().encode(JSON.stringify(state));let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return 'BHS1.'+btoa(raw);}
@@ -2751,7 +2762,27 @@ $('backupPick').onchange=async()=>{const f=$('backupPick').files[0];if(f)try{bac
 
 showTab('select');
 render();
-function loadCardChallenge(){if(!location.hash.startsWith('#vs='))return;if(busy)return;showTab('versus');$('vsIn').value=location.href;$('vsImport').click();if(versusHorse&&!state.owned.length)$('vsNotice').textContent='相手馬を読み込みました。まず通常レースで保持馬を獲得してください。';}
+let qrIncomingCode='';
+async function copyIncomingCode(manual=false){
+    const code=qrIncomingCode;if(!code)return;
+    let copied=false;
+    try{await navigator.clipboard.writeText(code);copied=true;}catch(e){
+        if(manual){const field=$('vsIn');field.focus();field.select();field.setSelectionRange(0,field.value.length);try{copied=document.execCommand('copy');}catch(e){}}
+    }
+    if(code!==qrIncomingCode)return;
+    $('qrCopyNotice').textContent=copied?'対戦コードをコピーしました。ホーム画面の血統競馬に戻って貼り付けられます。':manual?'自動コピーできませんでした。入力欄のコードを長押ししてコピーしてください。':'自動コピーが許可されませんでした。上のコピーボタンを押してください。';
+}
+$('qrCodeCopy').onclick=()=>copyIncomingCode(true);
+function loadCardChallenge(){
+    if(!location.hash.startsWith('#vs=')||busy)return;
+    qrIncomingCode='';$('qrCopyPanel').hidden=true;
+    showTab('versus');const code=normalizeVersus(location.hash);$('vsIn').value=code;$('vsImport').click();
+    if(!versusHorse)return;
+    qrIncomingCode=code;$('qrCopyPanel').hidden=false;
+    $('qrCopyNotice').textContent='対戦コードをコピーしています…';
+    if(!state.owned.length)$('vsNotice').textContent='相手馬を読み込みました。保持馬があるWebアプリでも対戦できます。';
+    copyIncomingCode();
+}
 window.addEventListener('hashchange',loadCardChallenge);loadCardChallenge();
 </script>
 </html>
