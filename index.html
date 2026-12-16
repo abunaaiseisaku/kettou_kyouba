@@ -3,7 +3,7 @@
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>血統競馬 Ver.58.0</title>
+<title>血統競馬 Ver.59.0</title>
 <style>
     * {
         box-sizing:border-box
@@ -610,6 +610,7 @@
         <h1>血統競馬</h1>
         <p>勝利で馬を獲得し、交配で最強の血統を育てよう。</p>
         </header>
+<details class="panel" id="backupPanel"><summary>セーブ管理（バックアップ・復元）</summary><p>プライベートブラウズを閉じる前にコードまたはファイルを保存してください。</p><button id="backupMake">セーブコード発行</button> <button id="backupCopy">コピー</button> <button id="backupFile">ファイル保存</button><textarea id="backupOut" readonly rows="3" style="width:100%" placeholder="発行したコード"></textarea><textarea id="backupIn" rows="3" style="width:100%" placeholder="復元するコードを貼り付け"></textarea><button id="backupRestore">コードから復元</button><p>ファイルから復元：<input id="backupPick" type="file" accept=".txt,.json,text/plain,application/json"></p><p id="backupNotice" role="status"></p></details>
         <div class="panel" id="score">
         </div>
         <nav class="toolbar tabs">
@@ -1436,6 +1437,17 @@ state.challengeWins=Array.isArray(state.challengeWins)?state.challengeWins:[];
 for(const r of challenges)if(state.challengeWins.includes(r.nickname)&&!state.dresses.includes(r.dress))state.dresses.push(r.dress);
 reconcileDresses();
 function renderChallenge(){const el=$('challengeHorse'),old=el.value;el.innerHTML=state.owned.map(h=>`<option value="${h.id}">${esc(name(h))}</option>`).join('');if(state.owned.some(h=>String(h.id)===old))el.value=old;el.disabled=busy||!el.value;$('challengeList').innerHTML=challenges.map((r,i)=>`<div class="horse"><strong>${r.nickname} ${state.challengeWins.includes(r.nickname)?'✓ 撃破済み':''}</strong><canvas class="pick3d challenge3d" data-challenge-preview="${i}" aria-label="${esc(r.nickname)}の立体モデル"></canvas><p>${types[r.type]} / 合計 ${r.s.reduce((a,b)=>a+b,0)} / 初勝利 ${r.reward} G / 再勝利 ${Math.floor(r.reward*.1)} G</p><p>限定衣装：${dresses[r.dress][0]}</p>${skillCard(r)}<button data-challenge="${i}" ${busy||!el.value?'disabled':''}>挑戦する</button></div>`).join('');document.querySelectorAll('[data-challenge]').forEach(b=>b.onclick=()=>{const h=state.owned.find(x=>String(x.id)===el.value),r=challenges[Number(b.dataset.challenge)];if(busy||!h||!r)return;exhibition=[h,{...r}];exhibition.mode='伝説の馬';exhibition.challenge=r;showTab('battle');$('race').onclick();});}
+
+
+function backupEncode(){const bytes=new TextEncoder().encode(JSON.stringify(state));let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));return 'BHS1.'+btoa(raw);}
+function backupDecode(code){code=code.trim();if(!code.startsWith('BHS1.'))throw Error('形式が違います');const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(code.slice(5)),c=>c.charCodeAt(0))));const validHorse=h=>h&&Number.isSafeInteger(h.id)&&Array.isArray(h.s)&&h.s.length===5&&h.s.every(v=>Number.isSafeInteger(v)&&v>=0)&&Number.isInteger(h.type)&&h.type>=0&&h.type<=2; if(!x||!['owned','fresh','retired','hall','history'].every(k=>Array.isArray(x[k]))||![...x.owned,...x.fresh,...x.retired,...x.hall].every(validHorse)||!['money','next','wins','races','streak','best'].every(k=>Number.isSafeInteger(x[k])&&x[k]>=0)||![0,1,2].includes(x.nextDistance))throw Error('データが不正です');return x;}
+const backupNotice=t=>$('backupNotice').textContent=t;
+$('backupMake').onclick=()=>{if(busy)return backupNotice('レース・交配終了後に保存してください。');$('backupOut').value=backupEncode();backupNotice('発行しました。メモなどに保存してください。');};
+$('backupCopy').onclick=async()=>{if(!$('backupOut').value)return;try{await navigator.clipboard.writeText($('backupOut').value);backupNotice('コピーしました。');}catch{$('backupOut').focus();$('backupOut').select();backupNotice('選択したコードを手動でコピーしてください。');}};
+$('backupFile').onclick=()=>{if(busy)return backupNotice('処理終了後に保存してください。');const url=URL.createObjectURL(new Blob([backupEncode()],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='bloodhorse-save-'+new Date().toISOString().slice(0,10)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);backupNotice('保存先を確認してください。');};
+function backupRestore(code){if(busy)return backupNotice('処理終了後に復元してください。');try{const x=backupDecode(code);if(!confirm('現在のセーブデータを上書きします。よろしいですか？'))return;localStorage.setItem('bloodhorse-v1',JSON.stringify(x));location.reload();}catch(e){backupNotice('復元できません：'+e.message);}}
+$('backupRestore').onclick=()=>backupRestore($('backupIn').value);
+$('backupPick').onchange=async()=>{const f=$('backupPick').files[0];if(f)try{backupRestore(await f.text());}catch(e){backupNotice('ファイルを読み込めません。');}finally{$('backupPick').value='';}};
 
 showTab('select');
 render();
