@@ -613,7 +613,7 @@
                 <p id="chosen">
                 </p>
                 <div class="toolbar"><strong id="distance" aria-live="polite"></strong>
-                    <label>格付け <select id="grade"><option>通常</option><option>GⅢ</option><option>GⅡ</option><option>GⅠ</option></select></label><button id="race">レース開始</button><div style="margin:10px 0"><label>作戦 <select id="strategy"><option value="0">バランス</option><option value="1">逃げ</option><option value="2">差し</option><option value="3">追込</option></select></label><p id="strategyHint" style="font-size:12px"></p><button id="urge" disabled>追い出し（1回）</button><small id="urgeHint" style="display:block">残り距離を見てタイミングを選ぼう</small></div>
+                    <label>格付け <select id="grade"><option>通常</option><option>GⅢ</option><option>GⅡ</option><option>GⅠ</option></select></label><button id="race">レース開始</button><div style="margin:10px 0"><label>作戦 <select id="strategy"><option value="0">バランス</option><option value="1">逃げ</option><option value="2">差し</option><option value="3">追込</option></select></label><p id="strategyHint" style="font-size:12px"></p><div style="margin:8px 0"><b id="energyLabel">スタミナ —</b><div style="height:12px;background:#555;border-radius:8px;overflow:hidden"><div id="energyBar" style="height:100%;width:100%;background:#79c98b"></div></div><div style="display:flex;gap:5px;margin:8px 0"><button id="paceSave" disabled>温存</button><button id="paceNormal" disabled>通常走行</button><button id="paceFast" disabled>加速</button></div><small id="paceStatus">走行指示：通常</small></div><button id="urge" disabled>追い出し（1回）</button><small id="urgeHint" style="display:block">残り距離を見てタイミングを選ぼう</small></div>
                 </div>
                 <p id="message" aria-live="polite">馬を1匹選んでください。</p>
                 <div class="raceHud"><strong id="racePhase">出走待機</strong><span id="raceRank">順位 —</span><span id="raceRemain">残り —</span>
@@ -1132,6 +1132,10 @@ $('race').onclick = async () => { if (busy)
     const tactical=!demo||demo.mode==='友達対戦';
     const strategy=tactical?Number($('strategy').value):0;
     let urged=false, urgeStart=-1, urgePower=0;
+    let energy=100, paceMode=1;
+    const paceButtons=['paceSave','paceNormal','paceFast'];
+    const energyUI=()=>{ $('energyLabel').textContent=tactical?'スタミナ '+Math.round(energy)+'%':'スタミナ —'; $('energyBar').style.width=energy+'%'; $('energyBar').style.background=energy<20?'#e66b63':'#79c98b'; $('paceStatus').textContent=tactical?'走行指示：'+['温存','通常','加速'][paceMode]+(energy<=0?'（スタミナ切れ）':''):'歴代戦は自動走行'; paceButtons.forEach((id,i)=>$(id).style.outline=i===paceMode?'2px solid #d9b65d':'none'); };
+    paceButtons.forEach(id=>$(id).disabled=true); energyUI();
     $('urge').disabled=true; $('urgeHint').textContent=tactical?'スタート後に1回使用可能':'歴代戦は自動走行';
     const weather=rand(0,2), ground=weather===2?rand(1,3):rand(0,1);
     busy = true; let d = state.nextDistance, level = rankIndex(h) * 4, racers = demo || [h, ...makeRivals(h, level+grade*7)], pos = racers.map(() => 0), noise = racers.map(() => .94 + Math.random() * .12); $('track').innerHTML = '<div class="grandstand"><b>LIVE • '+gradeNames[grade]+' / '+["晴","曇","雨"][weather]+' / '+grounds[ground]+'</b></div>' + racers.map((r, i) => `<div class="lane"><div class="finish"></div><div class="runner ${i === 0 ? 'player' : ''}" id="r${i}">${raceHorseArt(i,r)}<small>${esc(name(r))}</small></div></div>`).join('') + '<div class="courseRail"></div><div class="courseInfo"><span>TRACKING CAMERA</span><span id="courseInfo"></span></div>'; $('track').style.setProperty('--step', [125,165,220][d]+'ms'); drawCourse(pos, [1200,2000,3200][d]); $('raceResult').hidden = true; $('raceProgress').style.width = '0%'; $('raceRank').textContent = '順位 —'; $('raceRemain').textContent = '残り ' + [1200, 2000, 3200][d] + 'm'; $('racePhase').textContent = 'ゲート入り'; $('message').textContent = 'まもなくスタート！'; render(); const banner = document.createElement('div'); banner.className = 'raceBanner'; $('track').append(banner); let live = $('skillLive'); if (!live) { live = document.createElement('p'); live.id = 'skillLive'; $('track').after(live); } live.textContent = '固有能力：待機中'; let order = $('raceOrder'); if (!order) { order = document.createElement('div'); order.id = 'raceOrder'; order.className = 'raceOrder'; live.after(order); } updateRaceOrder(racers,pos); for (const word of ['3', '2', '1', 'START!']) {
@@ -1139,6 +1143,7 @@ $('race').onclick = async () => { if (busy)
     await new Promise(r => setTimeout(r, word === 'START!' ? 450 : 700));
 } banner.hidden = true; $('track').classList.add('running'); $('message').textContent = '各馬一斉にスタート！'; let tick = 0; let lastPhase = '';
     $('urge').disabled=!tactical;
+    paceButtons.forEach((id,i)=>{ $(id).disabled=!tactical; $(id).onclick=()=>{if(!busy||!tactical||$(id).disabled)return;paceMode=i;energyUI();}; });
     $('urge').onclick=()=>{if(!busy||urged||!tactical)return; urged=true; urgeStart=pos[0]/100; urgePower=urgeStart>=.65&&urgeStart<=.82?.18:urgeStart<.65?.07:.12; $('urge').disabled=true; $('urgeHint').textContent=urgePower===.18?'好タイミング！':urgeStart<.65?'早めの追い出し':'遅めの追い出し';}; let timer = setInterval(() => { tick++; let crossed = []; const previous = [...pos]; racers.forEach((r, i) => { let [speed, sta, pow, guts, intel] = r.s, p = pos[i] / 100, weights = [[.39, .12, .25, .12, .12], [.30, .25, .16, .15, .14], [.22, .39, .10, .15, .14]][d]; let base = r.s.reduce((sum, v, j) => sum + v * weights[j], 0); let fatigue = Math.max(0, p - .35) * (100 - sta) * (.004 + d * .003); const skills = r.skills || [];
     const has = k => skills.includes(k);
     const place = 1 + previous.filter((v, j) => j !== i && v > previous[i]).length;
@@ -1148,6 +1153,13 @@ $('race').onclick = async () => { if (busy)
     pace *= (r.ground===ground?1.08:1-Math.abs(r.ground-ground)*.025);
     pace *= 1 + active.reduce((sum,k)=>sum+(boosts[k]||0),0);
     if(i===0&&tactical){
+      const drain=(1+d*.25)*Math.max(.55,1.35-sta/180);
+      if(paceMode===0){energy=Math.min(100,energy+2.2);pace*=.90;}
+      else if(paceMode===2&&energy>0){energy=Math.max(0,energy-4.5*drain);pace*=1.15;}
+      else if(paceMode===2){pace*=.82;}
+      else {energy=Math.min(100,energy+.35);}
+      if(energy<=0&&paceMode!==2)pace*=.94;
+      energyUI();
       if(strategy===1) pace*=p<.30?1.10+pow/2500:p>.65?1-.13*(1-Math.min(sta,150)/200):.98;
       if(strategy===2) pace*=p<.30?.94:p<.75?1.06+intel/3000:1.02;
       if(strategy===3) pace*=p<.55?.94:p<.75?1.02:1.10+guts/2500;
@@ -1164,6 +1176,7 @@ $('race').onclick = async () => { if (busy)
     $('message').textContent = phase + ' — ' + (rank === 1 ? name(h) + 'が先頭！' : name(h) + 'は' + rank + '番手！');
 } if (crossed.length) {
     clearInterval(timer);
+    paceButtons.forEach(id=>$(id).disabled=true);
     $('urge').disabled=true;
     $('skillLive').textContent = 'レース終了';
     $('track').classList.remove('running');
