@@ -8,8 +8,8 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="血統競馬">
-<meta name="theme-color" content="#101c19">
-<title>血統競馬 Ver.84.0</title>
+<meta name="theme-color" content="#123b2a">
+<title>血統競馬 Ver.86.0</title>
 <style>
     * {
         box-sizing:border-box
@@ -610,29 +610,39 @@
 .venueTitle{padding:8px 12px;background:#193326;color:#ffe3a0;font-weight:800;text-align:center;font-size:16px;letter-spacing:.06em}
 #hallCeremony{position:fixed;inset:0;z-index:99999;width:100%;max-height:none;height:100%;box-sizing:border-box;border:0;border-radius:0;overflow:auto;padding: max(24px,env(safe-area-inset-top)) 16px 32px;}#hallCeremony[hidden]{display:none!important}#hallCeremony .hallReveal{max-width:520px;margin:auto;position:relative}#hallCanvas{height:clamp(180px,48vw,300px)}
 .legendRecruit{margin:16px 0;padding:16px;border:2px solid #e7c67d;border-radius:16px;text-align:center;background:radial-gradient(ellipse,#665020,#17271e);color:#ffe5a0;animation:legendReveal .7s ease-out both}.legendRecruit canvas{display:block;width:100%;max-width:480px;margin:auto;border-radius:12px}.legendRecruit strong{font-size:1.3rem}@keyframes legendReveal{from{opacity:0;transform:scale(.85);filter:brightness(2)}to{opacity:1;transform:scale(1);filter:brightness(1)}}@media(prefers-reduced-motion:reduce){.legendRecruit{animation:none}}
+
+/* Ver.86 — Turf & Gold, responsive racing clubhouse */
+:root{--cream:#fff8e7;--ink:#26382b;--gold:#e7c67d;--edge:#78623d;--muted:#c6d3c3;--green:#123b2a}
+body{background:radial-gradient(ellipse at 50% 0,#28523b 0,transparent 55%),repeating-linear-gradient(135deg,#ffffff03 0 1px,transparent 1px 9px),#0c281d;color:#f7efda;line-height:1.55}main{max-width:1100px;padding:16px clamp(10px,2.5vw,26px) 28px}button,select,input,textarea{max-width:100%;font-size:16px}button,select{min-height:44px;touch-action:manipulation}button{background:linear-gradient(#f8e6ab,#d5af58);border:1px solid #e6cb8e;box-shadow:inset 0 1px #fff9,0 2px 3px #0003;font-weight:800}button:disabled{opacity:.52;filter:saturate(.45)}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dca834;outline-offset:2px}textarea{font:inherit;color:#f9f0d9;background:#102c20;border:1px solid #8c7a50;border-radius:9px;padding:10px;margin:8px 0;resize:vertical}select{overflow:hidden;text-overflow:ellipsis}section{min-width:0}section>h2,.sectionHead h2{font-family:"Yu Mincho",Georgia,serif;color:#ffe5a3;font-size:clamp(20px,4.9vw,27px);letter-spacing:.045em;border:0;margin:21px 0 12px;padding:0}section>h2::before,.sectionHead h2::before{content:"◆";font-size:.55em;vertical-align:middle;color:#e7c67d;margin-right:8px}.sectionHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:16px 0 10px}.sectionHead h2{margin:0}.sectionHead h2 small{font:600 13px system-ui;color:#f7e8c6}.secondaryAction{background:#214b35;color:#ffe7ad;border-color:#af9255;padding:7px 12px;box-shadow:none;font-size:14px}.secondaryAction span{display:block;font-size:12px}.filterChip{display:flex;align-items:center;gap:4px;font-size:13px;padding:8px;border:1px solid #9e8755;border-radius:8px;min-height:44px}.filterChip input{width:18px;height:18px}#rerollNotice:not(:empty){display:block;margin-bottom:8px}
+.hero{display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:84px;padding:13px 17px;border:1px solid #c7a65e;border-radius:14px;background:radial-gradient(ellipse at top left,#346a44,transparent 60%),linear-gradient(110deg,#0d3423,#102b1e);box-shadow:inset 0 0 0 3px #e7c67d13,0 3px 10px #0005}.hero::after{content:none}.brandMark{font-size:49px;line-height:1;color:#efd28c;text-shadow:0 2px 2px #0008}.brandText{flex:1;min-width:0}.hero h1{font-size:clamp(26px,5vw,44px);letter-spacing:.06em;line-height:1.2;text-shadow:0 2px 2px #0007;white-space:nowrap}.hero small{font-size:9px;letter-spacing:.08em}.hero p{font-size:12px;margin:4px 0 0}.heroMoney{flex-shrink:0;text-align:right;background:#10271d;border:1px solid #aa8d4d;border-radius:10px;padding:7px 11px;max-width:46%;overflow-wrap:anywhere}.heroMoney small{display:block;color:#e6d7ad}.heroMoney strong{font-size:clamp(14px,3.9vw,22px);color:#ffe4a0;font-variant-numeric:tabular-nums;line-height:1.15}
+#score{grid-template-columns:repeat(4,minmax(0,1fr));background:#102e21;border-color:#867245;margin:9px 0;padding:9px 3px;border-radius:11px}.metric{text-align:center;padding:1px 4px;min-width:0}.metric small{letter-spacing:0;font-size:11px;color:#d8d5bf}.metric strong{font-size:clamp(14px,3.5vw,23px);overflow-wrap:anywhere;line-height:1.3}.metric strong small{font-size:10px}.tabs{display:block;margin:9px 0 16px;padding:0;background:none;border:0}.primaryTabs,.secondaryTabs{display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr))}.secondaryTabs{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px}.tabs button{min-width:0;background:linear-gradient(#245a3d,#143b29);color:#fff4d6;border:1px solid #a78b50;border-radius:10px;padding:7px 4px;box-shadow:inset 0 1px #ffffff24,0 2px 4px #0004;font-size:14px;line-height:1.2}.tabs button span{font-size:25px;line-height:1;margin-bottom:3px;letter-spacing:0;opacity:1;color:#f3d48a}.tabs button.active{background:linear-gradient(#fff1b9,#d9b455);color:#273320;border-color:#ffedb0;box-shadow:inset 0 0 0 2px #fff4c1,0 2px 7px #d1a44d55}.tabs button.active span{color:#4a3b1c}.secondaryTabs button{min-height:44px;font-size:13px;padding:8px}.secondaryTabs button span{display:inline;margin-right:6px;font-size:17px}
+.panel{background:linear-gradient(140deg,#214b36,#102e21);border:1px solid #967c47;border-radius:13px;padding:14px;box-shadow:0 3px 9px #0003}.cards{gap:13px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.horse{background:linear-gradient(145deg,#fffaf0,#eee1c5);border:1px solid #d3b77b;border-radius:14px;padding:12px;color:var(--ink);box-shadow:inset 0 0 0 3px #fff7e6,0 3px 9px #0003;min-width:0;cursor:default}.horse.selected,.breedChoice.parent .horse{outline:2px solid #ffdb7d;outline-offset:2px;border-color:#b28832}.horse .line:first-child{align-items:center;gap:6px;flex-wrap:wrap}.horse .line:first-child strong{font-size:17px;line-height:1.35;flex:1;min-width:0}.horse .line:first-child small{color:#4d5945;border:0;padding:0;font-size:11px}.horse small,.horse .line small:last-child{color:#4e584a}.horse p{color:#46513e;border-bottom:1px solid #cdbd98;font-size:13px;margin:7px 0;padding:0 0 6px}.horse .rankProgress{display:flex;gap:5px 9px;align-items:center;flex-wrap:wrap;margin:6px 0;color:#46513e}.horse .rankProgress p{border:0;padding:0;margin:0;font-size:11px;flex:1 1 110px}.horse .rankProgress .bar{flex-basis:100%;height:5px;margin:0 0 4px}.horse .rankTag{background:#183a2a;border-radius:7px;line-height:1.2;padding:5px 8px;gap:5px;font-size:12px;flex-shrink:0}.horse .rankTag b{font-size:23px}.horse .skillBox{gap:4px;margin:6px 0}.horse .skillTag{color:#604512;border-color:#b99a55;background:#f5e8c8;line-height:1.4;padding:5px 7px;font-size:12px}.horse .skillTag small{color:#5c5541}.horse .gradeStamps{gap:4px;margin:6px 0}.horse .gradeStamp{font-size:11px;padding:3px 5px}.horse .bar{background:#d7d0b9}.horse .bar i,.horse .bar:nth-of-type(4n) i{background:linear-gradient(90deg,#33734b,#74ab5e)}.statBlock{padding:9px 8px;background:#f7efdc;border:1px solid #d4c39a;border-radius:9px;margin:9px 0}.statRow{display:grid;grid-template-columns:5.1em minmax(0,1fr) minmax(2em,auto);align-items:center;gap:7px;min-height:24px}.statRow small{font-weight:650;font-size:12px}.statRow strong{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}.statRow .bar{margin:0;height:8px}.horse .pick3d{margin:8px 0;height:clamp(160px,47vw,210px);border:1px solid #c9b98d;border-radius:9px}.horse button:not([data-favorite]){background:linear-gradient(#285c40,#17422d);color:#fff4d1;border:1px solid #a48b51}.horse button[data-favorite]{min-width:44px;padding:4px 8px;color:#795313}.horse .pickHorse{margin-top:10px;font-size:15px}.horse.selected .pickHorse{background:linear-gradient(#f8e5a6,#d4ad54);color:#28351f}.horse .hallReplay{color:#fff4d1}.stableEntry{background:#173a2a;border:1px solid #b2975a;border-radius:15px;padding:7px;min-width:0}.stableEntry>p{margin:6px 4px;font-size:13px}.stableEntry details{margin-top:7px;border:1px solid #ac955e;border-radius:9px;padding:6px 9px;background:#224b35}.stableEntry details select{display:block;width:100%;margin-top:3px}.stableEntry summary,.managementPanel summary,#backupPanel summary{min-height:44px;cursor:pointer;padding:10px 2px;font-weight:800;color:#ffe4a4}.stableEntry .pedButton{margin-bottom:2px}.managementPanel .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.managementPanel .toolbar button{padding:9px 5px;font-size:14px}.managementPanel #trainingPanel{display:grid;gap:6px}.managementPanel #trainingPanel h2{margin:0;font-size:18px}.managementPanel #trainingPanel p{margin:3px 0}.managementPanel #trainingPanel select{width:100%}.gameFooter{margin-top:24px;text-align:center;border-top:1px solid #b29a5d;padding-top:8px}.gameFooter details{text-align:left}.gameFooter details button{margin:3px 0}.gameFooter>small{color:#d0c39a}.collectionHero{padding:14px;border:1px solid #c7a75d;border-radius:12px;background:linear-gradient(120deg,#1d4b32,#102c1f)}.collectionHero h2{margin:2px 0 8px;color:#ffe5a4}.collectionHero .bar{height:10px;margin-bottom:0}#collectionList .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,126px),1fr));gap:9px}#collectionList .horse{padding:10px;text-align:center}#collectionList .horse p{border:0;margin:4px 0 0;padding:0}#collectionList h3{color:#ffe6ae;margin:20px 0 8px}
+.raceHorsePanel{display:flex;align-items:center;gap:12px;background:var(--cream);color:var(--ink);border:1px solid #c4a15f;border-radius:11px;padding:9px;margin-bottom:12px}.raceHorsePanel small{font-size:11px;color:#675c41}.raceHorsePanel p{margin:3px 0;font-weight:800;overflow-wrap:anywhere}.raceHorsePanel>div{flex:1;min-width:0}#battlePreview{width:42%;height:clamp(105px,27vw,155px);border-radius:7px;display:block;flex-shrink:0}.raceSettings{display:block}.raceSettings #distance{display:block;border:1px solid #bca061;border-radius:8px;padding:9px;text-align:center;background:#102b20;color:#ffe5a4;margin-bottom:9px}.gradeChooser>small{display:block;margin:0 0 6px;color:#eee3c5}.gradeButtons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:12px}.gradeButtons button{min-height:64px;padding:6px 2px;border:1px solid #d6b567;border-radius:9px;background:linear-gradient(#377747,#16472a);color:#fff8dc;box-shadow:inset 0 1px #ffffff35,0 2px 3px #0004}.gradeButtons button[data-grade="1"]{background:linear-gradient(#356b9f,#1b3e64)}.gradeButtons button[data-grade="2"]{background:linear-gradient(#83579d,#4c2a64)}.gradeButtons button[data-grade="3"]{background:linear-gradient(#aa5141,#70291f)}.gradeButtons button b{display:block;font-size:clamp(15px,4.6vw,23px);line-height:1.3}.gradeButtons button small{font-size:11px;color:#fff3d4;display:block}.gradeButtons button[aria-pressed="true"]{outline:2px solid #ffe6a1;outline-offset:2px;box-shadow:inset 0 0 0 2px #e6c16c}.gradeButtons button:disabled{opacity:.45}#raceSetup #race{min-height:56px;font-size:20px;background:linear-gradient(#fceab3,#cfaa50);border:1px solid #fff0c2}.legendBanner{width:100%;margin-top:9px;min-height:54px;background:linear-gradient(115deg,#63251e,#9a492e,#53221a);color:#ffe3a0;border-color:#d3ac65;font-size:17px}.legendBanner span{display:block;font-size:11px;font-weight:500}#raceView .raceHud{border-color:#c0a26a}#raceControls{border-color:#b29a5e}.paceGrid button{min-height:48px}#urge{min-height:48px}.raceResult{overflow-wrap:anywhere}#backSelect,#breed,#legendRace,#vsRace{width:100%}#tab-challenge .horse button{width:100%;margin-top:8px}#tab-breed .panel select,#challengeHorse,#careSelect,#vsHorse{width:100%}.careActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.careActions button{padding:8px 2px;font-size:13px}#tab-versus{background:#153b2a;padding:14px;border:1px solid #9c824e;border-radius:13px}#history p{overflow-wrap:anywhere}#reset{min-height:44px}
+@media(max-width:650px){main{padding:10px 10px 24px}.hero{padding:10px;gap:7px}.brandMark{font-size:37px}.hero h1{font-size:28px}.hero p{display:none}.hero small{font-size:8px}.heroMoney{padding:7px 8px}.primaryTabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tabs button{font-size:13px;min-height:48px;padding:6px 4px}.primaryTabs button span{display:inline;margin-right:5px;font-size:20px;vertical-align:middle}.secondaryTabs button{font-size:12px;min-height:44px}.secondaryTabs button span{font-size:15px;margin-right:3px}.cards{grid-template-columns:1fr;gap:11px}.horse .pick3d{height:clamp(165px,48vw,215px)}.panel{padding:11px}.metric strong{font-size:16px}.metric small{font-size:10px}#tab-battle>.panel,#challengeRacePanel{padding:8px}.gradeButtons{gap:5px}.gradeButtons button small{font-size:10px}.careActions button{font-size:12px}.gameFooter{margin-bottom:env(safe-area-inset-bottom)}}
+@media(prefers-reduced-motion:reduce){button,.horse{transition:none}}
+
+
+/* Collection: actual horse model on each unlocked entry. */
+#collectionList .cards{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+#collectionList .horse{padding:9px;text-align:center;min-width:0}
+.dex3d,.dexUnknown{display:block;width:100%;height:clamp(108px,32vw,160px);border-radius:9px;margin:0 0 8px;background:#e3d8be}
+.dexUnknown{display:grid;place-items:center;background:linear-gradient(145deg,#254936,#142b21);color:#d9c48d;font-size:42px;font-weight:bold}
+#collectionList .horse strong{font-size:14px;overflow-wrap:anywhere}#collectionList .horse p{margin:5px 0;font-size:12px}
+.raceOrder span.finished{border-color:#d5b367}.raceOrder span.finished:after{content:"  ✓";color:#e8c977}
 </style>
     <main>
         <header class="hero">
-        <small>BREED • RACE • EVOLVE</small>
-        <h1>血統競馬</h1>
-        <p>勝利で馬を獲得し、交配で最強の血統を育てよう。</p>
+        <div class="brandMark" aria-hidden="true">♞</div><div class="brandText"><small>BREED • RACE • EVOLVE</small><h1>血統競馬</h1><p>勝利を重ね、伝説の血統へ。</p></div><div class="heroMoney"><small>所持金</small><strong id="headerMoney">0 G</strong></div>
         </header>
-<details class="panel" id="backupPanel"><summary>セーブ管理（バックアップ・復元）</summary><p>プライベートブラウズを閉じる前にコードまたはファイルを保存してください。</p><button id="backupMake">セーブコード発行</button> <button id="backupCopy">コピー</button> <button id="backupFile">ファイル保存</button><textarea id="backupOut" readonly rows="3" style="width:100%" placeholder="発行したコード"></textarea><textarea id="backupIn" rows="3" style="width:100%" placeholder="復元するコードを貼り付け"></textarea><button id="backupRestore">コードから復元</button><p>ファイルから復元：<input id="backupPick" type="file" accept=".txt,.json,text/plain,application/json"></p><p id="backupNotice" role="status"></p></details>
+
         <div class="panel" id="score">
         </div>
-        <nav class="toolbar tabs">
-            <button data-tab="collection"><span>COLLECTION</span>馬図鑑</button><button data-tab="select"><span>01 / SELECT</span>馬選択</button>
-            <button data-tab="battle"><span>02 / RACE</span>バトル</button>
-            <button data-tab="stable"><span>03 / STABLE</span>保持確認</button>
-            <button data-tab="breed"><span>04 / BREED</span>交配</button>
-        <button data-tab="legend"><span>05 / LEGENDS</span>歴代最強馬</button><button data-tab="care"><span>06 / CARE</span>ふれあい</button><button data-tab="versus"><span>07 / VS</span>対戦コード</button><button data-tab="challenge"><span>CHALLENGE</span>伝説の馬</button></nav>
+        <nav class="tabs" aria-label="ゲームメニュー"><div class="primaryTabs"><button type="button" data-tab="select"><span aria-hidden="true">♞</span>馬選択</button><button type="button" data-tab="battle"><span aria-hidden="true">⚑</span>バトル</button><button type="button" data-tab="stable"><span aria-hidden="true">▤</span>保持確認</button><button type="button" data-tab="breed"><span aria-hidden="true">♡</span>交配</button><button type="button" data-tab="challenge"><span aria-hidden="true">♛</span>伝説馬</button><button type="button" data-tab="collection"><span aria-hidden="true">▥</span>馬図鑑</button></div><div class="secondaryTabs"><button type="button" data-tab="care"><span aria-hidden="true">♡</span>ふれあい</button><button type="button" data-tab="legend"><span aria-hidden="true">♜</span>歴代最強馬</button><button type="button" data-tab="versus"><span aria-hidden="true">⇄</span>対戦コード</button></div></nav>
         <section id="tab-collection" hidden><div id="collectionList"></div></section><section id="tab-select">
-            <h2>新規候補 3匹</h2>
-            <div class="panel"><button id="rerollFresh" type="button">新規馬を引き直す（1,500 G）</button><small id="rerollNotice" aria-live="polite"></small></div>
+            <div class="sectionHead"><h2>新規候補 <small>3頭</small></h2><button id="rerollFresh" type="button" class="secondaryAction">↻ 引き直し <span>1,500 G</span></button></div><small id="rerollNotice" aria-live="polite"></small>
             <div class="cards" id="fresh">
             </div>
-            <h2>保持馬から選択</h2>
-<label><input type="checkbox" id="favoritesOnly"> ★ お気に入りのみ表示</label>
+            <div class="sectionHead"><h2>保持馬から選択</h2><label class="filterChip"><input type="checkbox" id="favoritesOnly"> ★ お気に入り</label></div>
             <div class="cards" id="owned">
             </div>
             <div class="panel">
@@ -642,11 +652,11 @@
         <section id="tab-battle" hidden>
             <div class="panel">
                 <div id="raceSetup">
-                    <p id="chosen"></p>
+                    <div class="raceHorsePanel"><canvas id="battlePreview" aria-label="出走馬の立体モデル" hidden></canvas><div><small>出走馬 / ENTRY</small><p id="chosen"></p></div></div>
                     <div class="raceSettings"><strong id="distance" aria-live="polite"></strong>
-                    <label>格付け<select id="grade"><option>通常</option><option>GⅢ</option><option>GⅡ</option><option>GⅠ</option></select></label>
+                    <div class="gradeChooser"><small>レースを選択</small><select id="grade" hidden aria-label="レース格付け"><option>通常</option><option>GⅢ</option><option>GⅡ</option><option>GⅠ</option></select><div class="gradeButtons" role="group" aria-label="レース格付け"><button type="button" data-grade="0"><b>⚑ 通常</b><small>通常レース</small></button><button type="button" data-grade="1"><b>GⅢ</b><small>C以上</small></button><button type="button" data-grade="2"><b>GⅡ</b><small>B以上</small></button><button type="button" data-grade="3"><b>GⅠ</b><small>A以上</small></button></div></div>
                     </div>
-                    <button id="race">レース開始</button>
+                    <button id="race">レース開始</button><button type="button" id="goChallenge" class="legendBanner">♛ 伝説の馬に挑戦 <span>一騎打ち・限定報酬</span></button>
                 </div>
                 <div id="raceView">
                     <div class="raceHud"><strong id="racePhase">出走待機</strong><span id="raceRank">順位 —</span><span id="raceRemain">残り —</span></div>
@@ -671,8 +681,7 @@
         <section id="tab-stable" hidden>
             <h2>保持馬 <span id="count"></span>
             </h2>
-            <div class="panel"><h3>装備ガチャ</h3><p id="dressMoney"></p><div class="toolbar"><button data-draw="dress">衣装ガチャ（500 G）</button><button data-draw="hat">帽子ガチャ（500 G）</button><button data-draw="glasses">メガネガチャ（500 G）</button><button data-draw="neck">ネックレスガチャ（500 G）</button></div><p id="dressResult" aria-live="polite"></p><small>通常70% / レア25% / 激レア5%</small></div><div class="panel" id="trainingPanel"></div><div class="cards" id="stable">
-            </div>
+            <details class="panel managementPanel"><summary>装備ガチャ</summary><p id="dressMoney"></p><div class="toolbar"><button data-draw="dress">衣装ガチャ（500 G）</button><button data-draw="hat">帽子ガチャ（500 G）</button><button data-draw="glasses">メガネガチャ（500 G）</button><button data-draw="neck">ネックレスガチャ（500 G）</button></div><p id="dressResult" aria-live="polite"></p><small>通常70% / レア25% / 激レア5%</small></details><details class="panel managementPanel"><summary>調教・トレーナー</summary><div id="trainingPanel"></div></details><div class="cards" id="stable"></div>
             <h2>🏆 殿堂入り</h2><div class="cards" id="hall"></div>
             <h2>戦績・血統記録</h2>
             <div class="panel" id="history">
@@ -711,7 +720,7 @@
         <p id="careLimit"></p><div class="toolbar careActions"><button data-care="pet">♡ なでる</button><button data-care="feed">🥕 ニンジン</button><button data-care="brush">✦ ブラッシング</button></div>
         <small>ふれあいとレースで親密度が上昇。MAXで金のハートバッジを獲得！</small>
     </div></div>
-</section></main>
+</section><footer class="gameFooter"><details class="panel" id="backupPanel"><summary>セーブ管理（バックアップ・復元）</summary><p>プライベートブラウズを閉じる前にコードまたはファイルを保存してください。</p><button id="backupMake">セーブコード発行</button> <button id="backupCopy">コピー</button> <button id="backupFile">ファイル保存</button><textarea id="backupOut" readonly rows="3" style="width:100%" placeholder="発行したコード"></textarea><textarea id="backupIn" rows="3" style="width:100%" placeholder="復元するコードを貼り付け"></textarea><button id="backupRestore">コードから復元</button><p>ファイルから復元：<input id="backupPick" type="file" accept=".txt,.json,text/plain,application/json"></p><p id="backupNotice" role="status"></p></details><small>血統競馬 • Ver.86.0</small></footer></main>
     <div id="birthOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="birthTitle">
         <div class="birthBox"><small>BREEDING CEREMONY</small>
             <h2 id="birthTitle">血統の継承</h2>
@@ -842,7 +851,7 @@ function renderCollection(){
  const valid=new Set(entries.map(x=>x[0]));state.collection=[...new Set([...(Array.isArray(state.collection)?state.collection:[]),...state.owned.map(collectionKey),...state.hall.map(collectionKey)])].filter(k=>valid.has(k));
  state.collectionRewards=Array.isArray(state.collectionRewards)?state.collectionRewards:[];
  const count=state.collection.length;for(const [pct,g] of [[25,5000],[50,15000],[75,30000],[100,100000]])if(count*100>=entries.length*pct&&!state.collectionRewards.includes(pct)){state.collectionRewards.push(pct);state.money+=g;log('馬図鑑 '+pct+'%達成！ +'+g+' G');}
- $('collectionList').innerHTML='<h2>収集 '+count+' / '+entries.length+' 種</h2><p>獲得済みの種類を永久登録。25 / 50 / 75 / 100%報酬：5,000 / 15,000 / 30,000 / 100,000 G</p>'+['通常毛色','伝説馬','希少種','血統限定種','レース限定馬'].map(group=>'<h3>'+group+'</h3><div class="cards">'+entries.filter(x=>x[3]===group).map(x=>{const found=state.collection.includes(x[0]);return '<div class="horse"><div style="height:35px;border-radius:8px;background:'+(found?x[2]:'#454545')+'"></div><strong>'+ (found?x[1]:'？？？')+'</strong><p>'+(found?'獲得済み':'未発見')+'</p></div>';}).join('')+'</div>').join('');
+ $('collectionList').innerHTML='<div class="collectionHero"><small>HORSE COLLECTION</small><h2>収集 '+count+' / '+entries.length+' 種</h2><div class="bar"><i style="width:'+(100*count/entries.length)+'%"></i></div></div><p>獲得済みの種類を永久登録。25 / 50 / 75 / 100%報酬：5,000 / 15,000 / 30,000 / 100,000 G</p>'+['通常毛色','伝説馬','希少種','血統限定種','レース限定馬'].map(group=>'<h3>'+group+'</h3><div class="cards">'+entries.filter(x=>x[3]===group).map(x=>{const found=state.collection.includes(x[0]);return '<div class="horse">'+(found?'<canvas class="dex3d" data-dex="'+esc(x[0])+'" aria-label="'+esc(x[1])+'の立体モデル"></canvas>':'<div class="dexUnknown" aria-label="未発見">?</div>')+'<strong>'+ (found?x[1]:'？？？')+'</strong><p>'+(found?'獲得済み':'未発見')+'</p></div>';}).join('')+'</div>').join('');
 }
 function horse(level = 0) { return { id: state.next++, species:rareSpecies(), sex:randomSex(), coat:randomCoat(), ground:rand(0,3), trophies:[0,0,0,0], skills: initialSkills(), s: labels.map(() => rand(25 + level, Math.min(120, 85 + level))), type: rand(0, 2), gen: 1, parents: [], wins: 0, losses: 0, streak: 0, best: 0 }; }
 function init() { state = { money: 0, next: 1, wins: 0, races: 0, streak: 0, best: 0, owned: [], retired: [], hall: [], fresh: [], history: [], nextDistance: rand(0,2) }; state.fresh = newCandidates(); }
@@ -2244,18 +2253,32 @@ function openCardImage(id) {
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-card-image]');if(b && tab==='stable' && b.closest('#tab-stable')){e.preventDefault();e.stopPropagation();openCardImage(Number(b.dataset.cardImage));}},true);
 
-function card(h, owned, allowImage=false, preview=false) { return `<div class="horse ${selected === h.id ? 'selected' : ''}" data-id="${h.id}"><div class="line"><strong>🐎 ${esc(name(h))} <small>${sexLabel(h)}</small></strong><small>第${h.gen}世代</small></div>${preview?`<canvas class="pick3d" data-preview="${h.id}" aria-label="${esc(name(h))}の立体モデル"></canvas>`:""}${rankCard(h)}${skillCard(h)}${traits(h)}<p>${types[h.type]}適性 ｜ 合計 ${h.s.reduce((a, b) => a + b, 0)}</p>${h.s.map((v, i) => `<div class="line"><small>${labels[i]}</small><small>${v}</small></div><div class="bar"><i style="width:${v / statScale(h,i) * 100}%"></i></div>`).join('')}<small>${h.parents.length ? '親: ' + esc(h.parents.join(' × ')) + ' ｜ ' : ''}${h.wins}勝・${h.losses || 0}敗・通常最高${h.best}連勝</small>${`<button type="button" class="pickHorse" ${busy ? 'disabled' : ''}>${selected === h.id ? '選択中 ✓' : 'この馬を選ぶ'}</button>`}${allowImage ? imageButton(h) : ""}${owned ? `<p><label><input type="checkbox" data-parent="${h.id}" ${parents.has(h.id) ? 'checked' : ''} ${busy ? 'disabled' : ''}> 交配候補</label></p>` : ''}</div>`; }
+function card(h, owned, allowImage=false, preview=false) { return `<div class="horse ${selected === h.id ? 'selected' : ''}" data-id="${h.id}"><div class="line"><strong>🐎 ${esc(name(h))} <small>${sexLabel(h)}</small></strong><small>第${h.gen}世代</small></div>${preview?`<canvas class="pick3d" data-preview="${h.id}" aria-label="${esc(name(h))}の立体モデル"></canvas>`:""}${rankCard(h)}<div class="statBlock">${h.s.map((v, i) => `<div class="statRow"><small>${labels[i]}</small><div class="bar"><i style="width:${v / statScale(h,i) * 100}%"></i></div><strong>${v}</strong></div>`).join('')}</div>${`<button type="button" class="pickHorse" ${busy ? 'disabled' : ''}>${selected === h.id ? '選択中 ✓' : 'この馬を選ぶ'}</button>`}${skillCard(h)}${traits(h)}<p>${types[h.type]}適性 ｜ 合計 ${h.s.reduce((a, b) => a + b, 0)}</p><small>${h.parents.length ? '親: ' + esc(h.parents.join(' × ')) + ' ｜ ' : ''}${h.wins}勝・${h.losses || 0}敗・通常最高${h.best}連勝</small>${allowImage ? imageButton(h) : ""}${owned ? `<p><label><input type="checkbox" data-parent="${h.id}" ${parents.has(h.id) ? 'checked' : ''} ${busy ? 'disabled' : ''}> 交配候補</label></p>` : ''}</div>`; }
 let tab = "select";
 let favoritesOnly=false;
 $('favoritesOnly').onchange=()=>{if(busy)return;favoritesOnly=$('favoritesOnly').checked;render();};
 function favoriteCard(h){return card(h,false,false,true).replace('<div class="line">',`<div class="line"><button type="button" data-favorite="${h.id}" aria-pressed="${!!h.favorite}" aria-label="お気に入り${h.favorite?'解除':'登録'}" ${busy?'disabled':''}>${h.favorite?'★':'☆'}</button>`);}
 
-function drawPickPreviews(){if(tab==="challenge"){document.querySelectorAll(".challenge3d").forEach(canvas=>{const h=challenges[Number(canvas.dataset.challengePreview)],ctx=canvas.getContext("2d");if(h&&ctx)paint3D({canvas,ctx,racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);});return;}if(tab!=="select"&&tab!=="stable")return;document.querySelectorAll(`#tab-${tab} .pick3d`).forEach(canvas=>{const h=[...state.fresh,...carePool()].find(h=>String(h.id)===canvas.dataset.preview);const ctx=canvas.getContext('2d');if(h&&ctx)paint3D({canvas,ctx,racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);});}
+function drawCollectionPreviews(){
+ if(tab!=="collection")return;
+ document.querySelectorAll('#collectionList .dex3d').forEach(canvas=>{
+  const key=canvas.dataset.dex, value=key.slice(2);let h;
+  if(key.startsWith('c:')) h={coat:Number(value),skills:[]};
+  else if(key.startsWith('l:')){const r=challenges.find(x=>x.nickname===value);if(r)h={...r,legendOrigin:value,skills:[...r.skills]};}
+  else if(key.startsWith('s:')) h={species:value,coat:0,skills:[]};
+  if(h)paint3D({canvas,ctx:canvas.getContext('2d'),racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);
+ });
+}
+function drawPickPreviews(){if(tab==="collection"){drawCollectionPreviews();return;}if(tab==="challenge"){document.querySelectorAll(".challenge3d").forEach(canvas=>{const h=challenges[Number(canvas.dataset.challengePreview)],ctx=canvas.getContext("2d");if(h&&ctx)paint3D({canvas,ctx,racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);});return;}if(tab!=="select"&&tab!=="stable")return;document.querySelectorAll(`#tab-${tab} .pick3d`).forEach(canvas=>{const h=[...state.fresh,...carePool()].find(h=>String(h.id)===canvas.dataset.preview);const ctx=canvas.getContext('2d');if(h&&ctx)paint3D({canvas,ctx,racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);});}
 window.addEventListener('resize',()=>requestAnimationFrame(drawPickPreviews));
 function mountChallengeRace(){const panel=$('challengeRacePanel');panel.hidden=false;for(const id of ['raceView','message','raceResult'])panel.append($ (id));}
 function restoreBattleRace(){const panel=$('challengeRacePanel');if(panel.hidden)return;const home=$('raceSetup').parentElement;for(const id of ['raceView','message','raceResult'])home.insertBefore($(id),$('backSelect').parentElement);panel.hidden=true;clearRaceView();}
-function showTab(t) { if (busy) return; if(t!=='challenge')restoreBattleRace(); tab = t; document.querySelectorAll("section[id^=tab-]").forEach(e => e.hidden = e.id !== "tab-" + t); document.querySelectorAll("[data-tab]").forEach(e => e.classList.toggle("active", e.dataset.tab === t)); if(t==="select"||t==="challenge"||t==="stable")requestAnimationFrame(drawPickPreviews); }
-document.querySelectorAll("[data-tab]").forEach(e => e.onclick = () => showTab(e.dataset.tab));
+function showTab(t) { if (busy) return; if(t!=='challenge')restoreBattleRace(); tab = t; document.querySelectorAll("section[id^=tab-]").forEach(e => e.hidden = e.id !== "tab-" + t); document.querySelectorAll("[data-tab]").forEach(e => {const active=e.dataset.tab===t;e.classList.toggle("active",active);e.setAttribute("aria-current",active?"page":"false");}); if(t==="battle")requestAnimationFrame(drawBattlePreview); if(t==="select"||t==="challenge"||t==="stable"||t==="collection")requestAnimationFrame(drawPickPreviews); }
+document.querySelectorAll("[data-tab]").forEach(e => e.onclick = () => {if(busy)return;showTab(e.dataset.tab);window.scrollTo(0,0);});
+$('goChallenge').onclick=()=>{if(!busy){showTab('challenge');window.scrollTo(0,0);}};
+function drawBattlePreview(){const canvas=$('battlePreview'),h=selectedHorse();canvas.hidden=!h;if(h&&!$('tab-battle').hidden&&!$('raceSetup').hidden){const ctx=canvas.getContext('2d');if(ctx)paint3D({canvas,ctx,racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);}}
+function syncGradeButtons(){const select=$('grade');document.querySelectorAll('[data-grade]').forEach(b=>{const g=Number(b.dataset.grade);b.disabled=select.disabled||select.options[g].disabled;b.setAttribute('aria-pressed',String(select.selectedIndex===g));});}
+document.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{if(busy||b.disabled)return;$('grade').selectedIndex=Number(b.dataset.grade);syncGradeButtons();});
 $("nextBattle").onclick = () => { showTab("battle"); };
 $("backSelect").onclick = () => showTab("select");
 function playHall(id, newly=false){
@@ -2363,7 +2386,7 @@ function updateGradeOptions(h) {
         option.disabled = g > 0 && rank < gradeReq[g];
         option.textContent = gradeNames[g] + (g ? '（' + ranks[gradeReq[g]][1] + '以上）' : '');
     });
-    if (!busy && select.options[select.selectedIndex]?.disabled) select.selectedIndex = 0;
+    if (!busy && select.options[select.selectedIndex]?.disabled) select.selectedIndex = 0; syncGradeButtons();
 }
 function renderInheritance(){
     const el=$('inheritLock'), previous=el.value;
@@ -2415,10 +2438,10 @@ function render() {
     for(const h of [...state.owned,...state.retired]) recordHall(h);
     $('hall').innerHTML=state.hall.map(h=>`<div class="horse"><strong>🏆 ${esc(h.name)}</strong><p>${h.wins}勝・通常最高${h.best}連勝</p>${traits(h)}${imageButton(h)}${hallReplay(h)}</div>`).join('')||'殿堂入り馬はいません（SSSランク到達・特別賞金100,000 G）';
     renderLegends(); $('grade').disabled=busy;
- $('score').innerHTML = `<div class="metric"><small>所持金 ${state.money.toLocaleString()} G</small><br><small>通算勝利</small><strong>${state.wins}<small> / ${state.races}戦</small></strong></div>
+ $('headerMoney').textContent=state.money.toLocaleString()+' G'; $('score').innerHTML = `<div class="metric"><small>通算勝利</small><strong>${state.wins}<small> / ${state.races}戦</small></strong></div>
 <div class="metric"><small>連勝</small><strong>${state.streak}</strong></div>
 <div class="metric"><small>最高連勝</small><strong>${state.best}</strong></div>
-<div class="metric"><small>難易度</small><strong>${selectedHorse() ? `${ranks[rankIndex(selectedHorse())][1]}ランク` : "—"}</strong></div>`; $('fresh').innerHTML = state.fresh.map(h => card(h, false, false, true)).join(''); $('favoritesOnly').checked=favoritesOnly; $('favoritesOnly').disabled=busy; $('owned').innerHTML = state.owned.filter(h=>!favoritesOnly||h.favorite).map(favoriteCard).join('') || (favoritesOnly?'<small>お気に入りの馬がいません。</small>':'<small>まだ保持馬がいません。</small>'); $('owned').querySelectorAll('[data-favorite]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy)return;const h=state.owned.find(h=>String(h.id)===b.dataset.favorite);if(h){h.favorite=!h.favorite;render();}}); $('stable').innerHTML = carePool().map(h => `<div>${h.retiredReason==='breed'?'<p>引退馬</p>':''}${card(h, false, true, true)}${equipmentControls(h)}<p>${breedRight(h)}</p>${hallReplay(h)}${h.gen > 1 ? `<button class="pedButton" data-pedigree="${h.id}">血統図を見る</button>` : ''}</div>`).join('') || 'まだ保持馬がいません。'; for(const id of parents)if(!breedPool().some(h=>h.id===id))parents.delete(id); $('breeding').innerHTML = breedPool().map(h => `<div class="breedChoice ${parents.has(h.id) ? 'parent' : ''}" data-breed="${h.id}">${card(h, false)}<small>${breedRight(h)}</small><button style="width:100%;margin-top:6px" ${busy || !compatibleParent(h.id) ? 'disabled' : ''}>${parents.has(h.id) ? '選択解除' : !compatibleParent(h.id)?'同性のため選択不可':'親に選ぶ'}</button></div>`).join('') || '交配可能な馬がいません。新しい馬を獲得してください。'; $('breedStatus').textContent = !['M','F'].every(sex=>breedPool().some(h=>h.sex===sex)) ? '交配可能な牡馬と牝馬が1頭ずつ必要です。' : `親の選択：${parents.size}/2匹`; document.querySelectorAll('[data-breed]').forEach(e => e.onclick = () => { if (busy)
+<div class="metric"><small>難易度</small><strong>${selectedHorse() ? `${ranks[rankIndex(selectedHorse())][1]}ランク` : "—"}</strong></div>`; $('fresh').innerHTML = state.fresh.map(h => card(h, false, false, true)).join(''); $('favoritesOnly').checked=favoritesOnly; $('favoritesOnly').disabled=busy; $('owned').innerHTML = state.owned.filter(h=>!favoritesOnly||h.favorite).map(favoriteCard).join('') || (favoritesOnly?'<small>お気に入りの馬がいません。</small>':'<small>まだ保持馬がいません。</small>'); $('owned').querySelectorAll('[data-favorite]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy)return;const h=state.owned.find(h=>String(h.id)===b.dataset.favorite);if(h){h.favorite=!h.favorite;render();}}); $('stable').innerHTML = carePool().map(h => `<div class="stableEntry">${h.retiredReason==='breed'?'<p>引退馬</p>':''}${card(h, false, true, true)}${equipmentControls(h)}<p>${breedRight(h)}</p>${hallReplay(h)}${h.gen > 1 ? `<button class="pedButton" data-pedigree="${h.id}">血統図を見る</button>` : ''}</div>`).join('') || 'まだ保持馬がいません。'; for(const id of parents)if(!breedPool().some(h=>h.id===id))parents.delete(id); $('breeding').innerHTML = breedPool().map(h => `<div class="breedChoice ${parents.has(h.id) ? 'parent' : ''}" data-breed="${h.id}">${card(h, false)}<small>${breedRight(h)}</small><button style="width:100%;margin-top:6px" ${busy || !compatibleParent(h.id) ? 'disabled' : ''}>${parents.has(h.id) ? '選択解除' : !compatibleParent(h.id)?'同性のため選択不可':'親に選ぶ'}</button></div>`).join('') || '交配可能な馬がいません。新しい馬を獲得してください。'; $('breedStatus').textContent = !['M','F'].every(sex=>breedPool().some(h=>h.sex===sex)) ? '交配可能な牡馬と牝馬が1頭ずつ必要です。' : `親の選択：${parents.size}/2匹`; document.querySelectorAll('[data-breed]').forEach(e => e.onclick = () => { if (busy)
     return; let id = Number(e.dataset.breed); if (parents.has(id))
     parents.delete(id);
 else if (parents.size < 2 && compatibleParent(id))
@@ -2436,7 +2459,7 @@ else if (parents.size < 2 && compatibleParent(id))
 }); document.querySelectorAll('[data-parent]').forEach(e => e.onchange = () => { let id = Number(e.dataset.parent); if (e.checked && parents.size < 2 && compatibleParent(id))
     parents.add(id);
 else
-    parents.delete(id); render(); }); save(); if(tab==="select"||tab==="challenge"||tab==="stable")requestAnimationFrame(drawPickPreviews); }
+    parents.delete(id); render(); }); save(); if(tab==="select"||tab==="challenge"||tab==="stable"||tab==="collection")requestAnimationFrame(drawPickPreviews); if(tab==="battle"&&!busy)requestAnimationFrame(drawBattlePreview); }
 async function playBirth(a, b, c, genes, mutations) { const wait = ms => new Promise(r => setTimeout(r, ms)); $('birthA').textContent = name(a); $('birthB').textContent = name(b); $('birthParents').hidden = false; $('birthParents').classList.remove('merge'); $('birthLight').hidden = true; $('birthChild').hidden = true; $('birthDone').hidden = true; $('birthNaming').hidden = true; $('birthName').value = ''; $('birthGenes').replaceChildren(); $('birthTitle').textContent = '血統の継承'; $('birthStatus').textContent = '2匹の血統が交わる…'; $('birthOverlay').hidden = false; await wait(700); $('birthParents').classList.add('merge'); $('birthLight').hidden = false; await wait(1100); $('birthParents').hidden = true; $('birthLight').hidden = true; $('birthTitle').textContent = '新たな命、誕生！'; $('birthChildName').textContent = name(c); $('birthGen').textContent = '第' + c.gen + '世代 ｜ ' + types[c.type] + '適性 ｜ '+ranks[rankIndex(c)][1]+'ランク'; $('birthTotal').textContent = ''; $('birthChild').hidden = false; $('birthStatus').textContent = '能力を継承中…'; for (let i = 0; i < labels.length; i++) {
     await wait(400);
     let row = document.createElement('div');
@@ -2512,11 +2535,11 @@ function raceHorseArt(i,h) {
 let scene3D=null, lastVenue=-1;
 const venueNames=["緑の競馬場","海辺の競馬場","山岳競馬場","夕暮れの競馬場","雪景色の競馬場","ナイト競馬場"];
 function clearRaceView(){scene3D=null; $('track').replaceChildren(); $('track').classList.remove('threeD','running'); $('raceResult').hidden=true; $('raceResult').replaceChildren(); $('raceProgress').style.width='0%'; $('raceRank').textContent='順位 —'; $('raceRemain').textContent='残り —'; $('racePhase').textContent='出走待機'; $('message').textContent='レース開始を押してください。'; $('skillLive')?.remove(); $('raceOrder')?.remove(); $('raceControls').hidden=true; $('raceSetup').hidden=false; $('backSelect').hidden=false;}
-function start3D(racers){
+function start3D(racers,followLeader=false){
  const track=$('track'), canvas=document.createElement('canvas'); canvas.className='race3d'; canvas.setAttribute('aria-label','3D競馬場');
  const ctx=canvas.getContext('2d'); if(!ctx)return;
  track.prepend(canvas);track.classList.add('threeD');
- const scene={canvas,ctx,racers,pos:racers.map(()=>0),smooth:racers.map(()=>0),distance:1200,venue:lastVenue<0?rand(0,5):(lastVenue+rand(1,5))%6};scene3D=scene;lastVenue=scene.venue; const title=document.createElement("div");title.className="venueTitle";title.textContent=venueNames[scene.venue];track.prepend(title);
+ const scene={canvas,ctx,racers,followLeader,pos:racers.map(()=>0),smooth:racers.map(()=>0),distance:1200,venue:lastVenue<0?rand(0,5):(lastVenue+rand(1,5))%6};scene3D=scene;lastVenue=scene.venue; const title=document.createElement("div");title.className="venueTitle";title.textContent=venueNames[scene.venue];track.prepend(title);
  function frame(t){if(scene3D!==scene||!canvas.isConnected)return; paint3D(scene,t);requestAnimationFrame(frame);}requestAnimationFrame(frame);
 }
 function legendLook(h){
@@ -2527,13 +2550,14 @@ function legendLook(h){
 function paint3D(o,t){
  const {canvas,ctx:c,racers,pos,smooth,distance}=o; const w=o.exportSize?.[0]??canvas.clientWidth,h=o.exportSize?.[1]??canvas.clientHeight;if(!w||!h)return;const dpr=o.exportSize?2:Math.min(2,devicePixelRatio||1);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}c.setTransform(dpr,0,0,dpr,0,0);
  const running=!o.care && !o.preview && $('track').classList.contains('running');pos.forEach((v,i)=>smooth[i]+=(v-smooth[i])*.18);
- const cam=smooth[0]*distance/100, unit=o.preview?Math.min(w/4.1,h/3.2):o.care?Math.min(w/4.5,h/3.65):w/15, center=o.preview?w*.48:o.care?w*.48:w*.43;
+ const cameraProgress=o.followLeader?Math.max(...smooth):smooth[0];
+ const cam=cameraProgress*distance/100, unit=o.preview?Math.min(w/4.1,h/3.2):o.care?Math.min(w/4.5,h/3.65):w/15, center=o.preview?w*.48:o.care?w*.48:w*.43;
  // Perspective projection: longitudinal x, lateral z, vertical y.
  function P(x,y,z){if(o.preview)return [center+(x-z*.38)*unit,h*.86-y*unit-z*unit*.28];if(o.care){let k=unit*1.25/(1-x*.10);return [w*.5+z*k,h*.87-y*k-x*unit*.09];}let k=unit*1.12/(1+z*.075);return [center+(x-z*.34)*k,(o.care?h*.81:h*.82)-z*Math.min(unit*.57,h*.039)-y*k];}
  function poly(points,color,stroke){c.beginPath();points.forEach((v,i)=>{const a=P(...v);i?c.lineTo(...a):c.moveTo(...a)});c.closePath();c.fillStyle=color;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1;c.stroke();}}
  function line(a,b,color,width){const A=P(...a),B=P(...b);c.beginPath();c.moveTo(...A);c.lineTo(...B);c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.stroke();}
  const sky=c.createLinearGradient(0,0,0,h);sky.addColorStop(0,'#a9d8ef');sky.addColorStop(.55,'#e8efcf');sky.addColorStop(1,'#557c42');c.fillStyle=sky;c.fillRect(0,0,w,h);
- if(o.preview){const bg=c.createLinearGradient(0,0,0,h);bg.addColorStop(0,"#f9f4e7");bg.addColorStop(1,"#d8c9a9");c.fillStyle=bg;c.fillRect(0,0,w,h);}else if(o.care){
+ if(o.preview&&!canvas.matches?.(".pick3d,#battlePreview")){const bg=c.createLinearGradient(0,0,0,h);bg.addColorStop(0,"#f9f4e7");bg.addColorStop(1,"#d8c9a9");c.fillStyle=bg;c.fillRect(0,0,w,h);}else if(o.care||o.preview){
  const ground=c.createLinearGradient(0,h*.42,0,h);ground.addColorStop(0,'#a8c77d');ground.addColorStop(1,'#6e9b51');c.fillStyle=ground;c.fillRect(0,h*.43,w,h*.57);
  for(let j=0;j<3;j++){c.fillStyle=['#8eb879','#80a86c','#70985e'][j];c.beginPath();c.moveTo(0,h*.49);c.quadraticCurveTo(w*.25,h*(.20+j*.07),w*.55,h*.44);c.quadraticCurveTo(w*.8,h*(.25+j*.06),w,h*.44);c.lineTo(w,h*.58);c.lineTo(0,h*.58);c.fill();}
  for(let j=0;j<9;j++){let X=j*w/8;c.fillStyle='#e9dfc4';c.fillRect(X,h*.46,5,h*.16);}c.fillStyle='#f4ead5';c.fillRect(0,h*.49,w,5);c.fillRect(0,h*.56,w,5);
@@ -2623,20 +2647,20 @@ function paint3D(o,t){
  return;
  }
  const silks=['#e8c45b','#dc5353','#58a9df','#f3f0df','#a77bd9'];
- for(let i=racers.length-1;i>=0;i--){let x=(smooth[i]-smooth[0])*distance/100*.12,z=(o.care||o.preview)?0:1+i*1.8;if(x<-18||x>18)continue;let L=legendLook(racers[i]),coat=L.coat||coats[racers[i].coat??0][1],a=running?Math.sin(t/85+i):0,b=running?Math.cos(t/85+i):0,y=1.15+(running?.10*Math.sin(t/85+i-.6):o.care?.012*Math.sin(t/650):0);const shadow=P(x,0,z);c.fillStyle='#263d2855';c.beginPath();c.ellipse(shadow[0],shadow[1],unit*1.1,unit*.17,0,0,Math.PI*2);c.fill();
- const leg=(dx,dz,offset)=>{const front=dx>0, cycle=((t/530+i*.13+offset)%1+1)%1;let reach=0,lift=0;if(running){if(cycle<.43){reach=.39-.78*cycle/.43;}else{let q=(cycle-.43)/.57;reach=-.39+.78*(q*q*(3-2*q));lift=.43*Math.sin(Math.PI*q);}}const hip=[x+dx,y-.12,z+dz],hoof=[x+dx+reach+(!running&&!front?-.10:0),.09+lift,z+dz];const vx=hoof[0]-hip[0],vy=hoof[1]-hip[1],len=Math.hypot(vx,vy)||1;const bend=Math.sqrt(Math.max(.002,.56*.56-len*len/4));const sign=front?-1:1;const knee=!running?[hip[0]+(front?0:.12),hip[1]*.53,z+dz]:[(hip[0]+hoof[0])/2+sign*(-vy/len)*bend,(hip[1]+hoof[1])/2+sign*(vx/len)*bend,z+dz];const segment=(A,B,r1,r2,col)=>{const u=P(...A),v=P(...B),k=unit*1.12/(1+(z+dz)*.075),ang=Math.atan2(v[1]-u[1],v[0]-u[0])+Math.PI/2, nx=Math.cos(ang)*k,ny=Math.sin(ang)*k;c.beginPath();c.moveTo(u[0]+nx*r1,u[1]+ny*r1);c.lineTo(v[0]+nx*r2,v[1]+ny*r2);c.lineTo(v[0]-nx*r2,v[1]-ny*r2);c.lineTo(u[0]-nx*r1,u[1]-ny*r1);c.closePath();c.fillStyle=col;c.fill();};segment(hip,knee,front?.105:.16,.065,coat);segment(knee,hoof,.065,.045,coat);ell(...knee,.067,.07,.065,coat);ell(hoof[0]+.035,hoof[1],hoof[2],.095,.065,.075,'#44352e');};leg(-.65,.30,0);leg(.65,.30,.38);if(L.kind===3)wings(x,y,z,1);ell(x,y,z,.94,L.kind===2?.60:.52,L.kind===2?.51:.42,coat);if(L.kind===3)wings(x,y,z,-1);const elapsed=t-(o.actionStart??-10000), react=o.care&&elapsed>=0&&elapsed<1800?Math.sin(Math.PI*elapsed/1800):0;
+ for(let i=racers.length-1;i>=0;i--){const galloping=running&&pos[i]<100;let x=(smooth[i]-cameraProgress)*distance/100*.12,z=(o.care||o.preview)?0:1+i*1.8;if(x<-18||x>18)continue;let L=legendLook(racers[i]),coat=L.coat||coats[racers[i].coat??0][1],a=galloping?Math.sin(t/85+i):0,b=galloping?Math.cos(t/85+i):0,y=1.15+(galloping?.10*Math.sin(t/85+i-.6):o.care?.012*Math.sin(t/650):0);const shadow=P(x,0,z);c.fillStyle='#263d2855';c.beginPath();c.ellipse(shadow[0],shadow[1],unit*1.1,unit*.17,0,0,Math.PI*2);c.fill();
+ const leg=(dx,dz,offset)=>{const front=dx>0, cycle=((t/530+i*.13+offset)%1+1)%1;let reach=0,lift=0;if(galloping){if(cycle<.43){reach=.39-.78*cycle/.43;}else{let q=(cycle-.43)/.57;reach=-.39+.78*(q*q*(3-2*q));lift=.43*Math.sin(Math.PI*q);}}const hip=[x+dx,y-.12,z+dz],hoof=[x+dx+reach+(!galloping&&!front?-.10:0),.09+lift,z+dz];const vx=hoof[0]-hip[0],vy=hoof[1]-hip[1],len=Math.hypot(vx,vy)||1;const bend=Math.sqrt(Math.max(.002,.56*.56-len*len/4));const sign=front?-1:1;const knee=!galloping?[hip[0]+(front?0:.12),hip[1]*.53,z+dz]:[(hip[0]+hoof[0])/2+sign*(-vy/len)*bend,(hip[1]+hoof[1])/2+sign*(vx/len)*bend,z+dz];const segment=(A,B,r1,r2,col)=>{const u=P(...A),v=P(...B),k=unit*1.12/(1+(z+dz)*.075),ang=Math.atan2(v[1]-u[1],v[0]-u[0])+Math.PI/2, nx=Math.cos(ang)*k,ny=Math.sin(ang)*k;c.beginPath();c.moveTo(u[0]+nx*r1,u[1]+ny*r1);c.lineTo(v[0]+nx*r2,v[1]+ny*r2);c.lineTo(v[0]-nx*r2,v[1]-ny*r2);c.lineTo(u[0]-nx*r1,u[1]-ny*r1);c.closePath();c.fillStyle=col;c.fill();};segment(hip,knee,front?.105:.16,.065,coat);segment(knee,hoof,.065,.045,coat);ell(...knee,.067,.07,.065,coat);ell(hoof[0]+.035,hoof[1],hoof[2],.095,.065,.075,'#44352e');};leg(-.65,.30,0);leg(.65,.30,.38);if(L.kind===3)wings(x,y,z,1);ell(x,y,z,.94,L.kind===2?.60:.52,L.kind===2?.51:.42,coat);if(L.kind===3)wings(x,y,z,-1);const elapsed=t-(o.actionStart??-10000), react=o.care&&elapsed>=0&&elapsed<1800?Math.sin(Math.PI*elapsed/1800):0;
  const pet=o.action==='pet'?react:0, feed=o.action==='feed'?react:0, brush=o.action==='brush'?react:0;
  const nod=-.24*pet-.43*feed+.045*brush*Math.sin(t/90), lean=.12*pet+.20*feed;
  ell(x+.52+lean*.4,y+.43+nod*.4,z,.30,.60,.29,coat,-.45+nod*.5);
  const outfit=dresses[racers[i].dress];if(outfit){ell(x-.12,y+.12,z,.78,.44,.45,outfit[1]);ell(x+.55,y+.28,z,.28,.16,.32,outfit[1],-.35);if(![0,1,5,6,7,8].includes(racers[i].dress))line([x-.78,y-.10,z-.43],[x+.35,y-.10,z-.43],'#f5d788',3);}
  const mane=L.mane||'#39291f';for(let j=0;j<4;j++)ell(x+.39+j*.10+lean*j/4,y+.55+j*.14+nod*j/4,z,.16,.20,.27,mane,-.4);
- const hx=x+.99+lean,hy=y+.88+nod+(running?.035*Math.sin(t/85+i):o.care?.025*Math.sin(t/800):0);
+ const hx=x+.99+lean,hy=y+.88+nod+(galloping?.035*Math.sin(t/85+i):o.care?.025*Math.sin(t/800):0);
  ell(hx,hy,z,.46,.34,.32,coat,-.12+nod*.4);
  const ear=pet*.35+brush*.22*Math.sin(t/100);
  ell(hx-.20,hy+.31,z-.12,.105,.23,.10,coat,-.20-ear);ell(hx-.08,hy+.31,z+.15,.10,.22,.10,coat,.10+ear);ell(hx-.18,hy+.35,z-.19,.045,.13,.035,'#c69482',-.20-ear);ell(hx-.14,hy+.26,z,.23,.11,.29,mane,-.15);
  const blink=o.care?Math.max(pet,Math.pow(Math.max(0,Math.cos(t/690)),80)):0;
  ell(hx+.07,hy+.08,z-.30,.085,.10*(1-.94*blink),.045,L.eye||'#241b18');if(blink<.55)ell(hx+.095,hy+.12,z-.345,.028,.033,.016,'#ffffff');
- line([x-.78,y+.1,z],[x-1.3,y-.25+(running?b*.15:o.care?.07*Math.sin(t/480)+.20*brush*Math.sin(t/110)+.12*pet:0),z+.25*brush*Math.sin(t/100)],mane,unit*.13);
+ line([x-.78,y+.1,z],[x-1.3,y-.25+(galloping?b*.15:o.care?.07*Math.sin(t/480)+.20*brush*Math.sin(t/110)+.12*pet:0),z+.25*brush*Math.sin(t/100)],mane,unit*.13);
  leg(-.65,-.30,.14);leg(.65,-.30,.52);
  if(!o.care&&!o.preview){ell(x-.1,y+.36,z,.42,.15,.39,silks[i]);ell(x+.05,y+.76,z,.24,.39,.22,silks[i],-.55);ell(x+.3,y+1.09,z,.20,.22,.20,'#d6a27d');ell(x+.3,y+1.24,z,.23,.15,.23,silks[i]);line([x+.02,y+.65,z-.2],[x+.24,y+.12,z-.34],'#eee8dc',unit*.13);line([x+.18,y+.83,z-.18],[x+.8,y+.75,z-.2],silks[i],unit*.1);}
  crest(L,hx,hy,z);
@@ -2655,7 +2679,8 @@ function drawCourse(pos, distance) {
     const width = lane.clientWidth;
     const scale = Math.max(0.55, width / 180);
     const anchor = width * 0.36;
-    const camera = pos[0] * distance / 100 * scale;
+    const cameraProgress=scene3D?.followLeader?Math.max(...pos):pos[0];
+    const camera = cameraProgress * distance / 100 * scale;
     track.style.setProperty('--scroll', `${-camera}px`);
     track.style.setProperty('--far', `${-camera * .35}px`);
     track.style.setProperty('--near', `${-camera * 1.15}px`);
@@ -2665,23 +2690,28 @@ function drawCourse(pos, distance) {
         el.style.visibility = finishX < width ? 'visible' : 'hidden';
     });
     pos.forEach((p,i) => {
-        const x = anchor + (p - pos[0]) * distance / 100 * scale;
+        const x = anchor + (p - cameraProgress) * distance / 100 * scale;
         const runner = $('r' + i);
         runner.style.transform = `translateX(${x}px)`;
         runner.style.visibility = x < -90 || x > width ? 'hidden' : 'visible';
     });
-    $('courseInfo').textContent = `走行 ${Math.min(distance, Math.round(pos[0]*distance/100))}m / ${distance}m`;
+    $('courseInfo').textContent = `走行 ${Math.min(distance, Math.round(cameraProgress*distance/100))}m / ${distance}m`;
 }
 
-function updateRaceOrder(racers, pos) {
-    $('raceOrder').innerHTML = racers.map((r,i)=>({r,i})).sort((a,b)=>pos[b.i]-pos[a.i]).map(({r,i},j)=>`<span class="${i===0?'mine':''}">${j+1}位 ${esc(name(r))}</span>`).join('');
+function racePlaces(pos,finishTimes=[]){return pos.map((_,i)=>i).sort((a,b)=>{
+ const fa=finishTimes[a]??Infinity,fb=finishTimes[b]??Infinity;
+ return fa!==fb?fa-fb:pos[b]-pos[a]||a-b;
+});}
+function updateRaceOrder(racers,pos,finishTimes=[],historical=false){
+ $('raceOrder').innerHTML=racePlaces(pos,finishTimes).map((i,j)=>`<span class="${!historical&&i===0?'mine ':''}${Number.isFinite(finishTimes[i])?'finished':''}">${j+1}位 ${esc(name(racers[i]))}</span>`).join('');
 }
 
 $('race').onclick = async () => { if (busy)
     return; const demo=exhibition; exhibition=null; let h = demo ? demo[0] : [...state.fresh, ...state.owned].find(x => x.id === selected); if (!h)
     return; const grade=demo?0:$('grade').selectedIndex;
     if(!demo&&rankIndex(h)<gradeReq[grade]) { $('message').textContent='出走条件：'+ranks[gradeReq[grade]][1]+'ランク以上'; return; }
-    const tactical=!demo||demo.mode==='友達対戦'||demo.mode==='伝説の馬';
+    const historical=!!demo&&!demo.mode;
+    const tactical=!historical;
     let urged=false, urgeStart=-1, urgePower=0;
     let energy=100, paceMode=1;
     const paceButtons=['paceSave','paceNormal','paceFast'];
@@ -2689,15 +2719,15 @@ $('race').onclick = async () => { if (busy)
     paceButtons.forEach(id=>$(id).disabled=true); energyUI();
     $('urge').disabled=true; $('urgeHint').textContent=tactical?'スタート後に1回使用可能':'歴代戦は自動走行';
     const weather=rand(0,2), ground=weather===2?rand(1,3):rand(0,1);
-    busy = true; let d = demo?.challenge?.type ?? state.nextDistance, level = rankIndex(h) * 4, racers = demo || [h, ...makeRivals(h, level+[0,15,25,40][grade], grade===0)], pos = racers.map(() => 0), noise = racers.map(() => .94 + Math.random() * .12); $('track').innerHTML = '<div class="grandstand"><b>LIVE • '+gradeNames[grade]+' / '+["晴","曇","雨"][weather]+' / '+grounds[ground]+'</b></div>' + racers.map((r, i) => `<div class="lane"><div class="finish"></div><div class="runner ${i === 0 ? 'player' : ''}" id="r${i}">${raceHorseArt(i,r)}<small>${esc(name(r))}</small></div></div>`).join('') + '<div class="courseRail"></div><div class="courseInfo"><span>TRACKING CAMERA</span><span id="courseInfo"></span></div>'; start3D(racers); if(!demo){const options=[];if(scene3D.venue===4)options.push('snow');if(scene3D.venue===5)options.push('moon');if(scene3D.venue===1)options.push('sea');if(grade===3)options.push('champion');if(grade===0&&rankIndex(h)===8)options.push('overlord');if(options.length&&Math.random()<.10){const rival=racers[rand(1,racers.length-1)];rival.species=options[rand(0,options.length-1)];rival.nickname=speciesInfo(rival)[1]+'・'+rival.nickname;}} $('track').style.setProperty('--step', [125,165,220][d]+'ms'); drawCourse(pos, [1200,2000,3200][d]); $('raceResult').hidden = true; $('raceProgress').style.width = '0%'; $('raceRank').textContent = '順位 —'; $('raceRemain').textContent = '残り ' + [1200, 2000, 3200][d] + 'm'; $('racePhase').textContent = 'ゲート入り'; $('message').textContent = 'まもなくスタート！'; render(); const banner = document.createElement('div'); banner.className = 'raceBanner'; $('track').append(banner); let live = $('skillLive'); if (!live) { live = document.createElement('p'); live.id = 'skillLive'; $('track').after(live); } live.textContent = '固有能力：待機中'; let order = $('raceOrder'); if (!order) { order = document.createElement('div'); order.id = 'raceOrder'; order.className = 'raceOrder'; live.after(order); } updateRaceOrder(racers,pos); $('raceSetup').hidden=true; $('raceControls').hidden=!tactical; $('backSelect').hidden=true; $('raceView').scrollIntoView({block:'start',behavior:'instant'}); for (const word of ['3', '2', '1', 'START!']) {
+    busy = true; let d = demo?.challenge?.type ?? state.nextDistance, level = rankIndex(h) * 4, racers = demo || [h, ...makeRivals(h, level+[0,15,25,40][grade], grade===0)], pos = racers.map(() => 0), finishTimes=racers.map(()=>Infinity), noise = racers.map(() => .94 + Math.random() * .12); $('track').innerHTML = '<div class="grandstand"><b>LIVE • '+gradeNames[grade]+' / '+["晴","曇","雨"][weather]+' / '+grounds[ground]+'</b></div>' + racers.map((r, i) => `<div class="lane"><div class="finish"></div><div class="runner ${i === 0 ? 'player' : ''}" id="r${i}">${raceHorseArt(i,r)}<small>${esc(name(r))}</small></div></div>`).join('') + '<div class="courseRail"></div><div class="courseInfo"><span id="cameraLabel">TRACKING CAMERA</span><span id="courseInfo"></span></div>'; start3D(racers,historical); if(!demo){const options=[];if(scene3D.venue===4)options.push('snow');if(scene3D.venue===5)options.push('moon');if(scene3D.venue===1)options.push('sea');if(grade===3)options.push('champion');if(grade===0&&rankIndex(h)===8)options.push('overlord');if(options.length&&Math.random()<.10){const rival=racers[rand(1,racers.length-1)];rival.species=options[rand(0,options.length-1)];rival.nickname=speciesInfo(rival)[1]+'・'+rival.nickname;}} $('track').style.setProperty('--step', [125,165,220][d]+'ms'); drawCourse(pos, [1200,2000,3200][d]); $('raceResult').hidden = true; $('raceProgress').style.width = '0%'; $('raceRank').textContent = '順位 —'; $('raceRemain').textContent = '残り ' + [1200, 2000, 3200][d] + 'm'; $('racePhase').textContent = 'ゲート入り'; $('message').textContent = 'まもなくスタート！'; render(); const banner = document.createElement('div'); banner.className = 'raceBanner'; $('track').append(banner); let live = $('skillLive'); if (!live) { live = document.createElement('p'); live.id = 'skillLive'; $('track').after(live); } live.textContent = '固有能力：待機中'; let order = $('raceOrder'); if (!order) { order = document.createElement('div'); order.id = 'raceOrder'; order.className = 'raceOrder'; live.after(order); } updateRaceOrder(racers,pos,finishTimes,historical); $('raceSetup').hidden=true; $('raceControls').hidden=!tactical; $('backSelect').hidden=true; $('raceView').scrollIntoView({block:'start',behavior:'instant'}); for (const word of ['3', '2', '1', 'START!']) {
     banner.textContent = word;
     await new Promise(r => setTimeout(r, word === 'START!' ? 450 : 700));
 } banner.hidden = true; $('track').classList.add('running'); $('message').textContent = '各馬一斉にスタート！'; let tick = 0; let lastPhase = '';
     $('urge').disabled=!tactical;
     paceButtons.forEach((id,i)=>{ $(id).disabled=!tactical; $(id).onclick=()=>{if(!busy||!tactical||$(id).disabled)return;paceMode=i;energyUI();}; });
-    $('urge').onclick=()=>{if(!busy||urged||!tactical)return; urged=true; urgeStart=pos[0]/100; urgePower=urgeStart>=.65&&urgeStart<=.82?.18:urgeStart<.65?.07:.12; $('urge').disabled=true; $('urgeHint').textContent=urgePower===.18?'好タイミング！':urgeStart<.65?'早めの追い出し':'遅めの追い出し';}; let timer = setInterval(() => { tick++; let crossed = []; const previous = [...pos]; racers.forEach((r, i) => { let [speed, sta, pow, guts, intel] = r.s, p = pos[i] / 100, weights = [[.39, .12, .25, .12, .12], [.30, .25, .16, .15, .14], [.22, .39, .10, .15, .14]][d]; let base = r.s.reduce((sum, v, j) => sum + v * weights[j], 0); let fatigue = Math.max(0, p - .35) * (100 - sta) * (.004 + d * .003); if(demo?.challenge&&i===1)fatigue=Math.max(0,fatigue); const skills = r.skills || [];
+    $('urge').onclick=()=>{if(!busy||urged||!tactical)return; urged=true; urgeStart=pos[0]/100; urgePower=urgeStart>=.65&&urgeStart<=.82?.18:urgeStart<.65?.07:.12; $('urge').disabled=true; $('urgeHint').textContent=urgePower===.18?'好タイミング！':urgeStart<.65?'早めの追い出し':'遅めの追い出し';}; let timer = setInterval(() => { tick++; let crossed = []; const previous = [...pos], previousPlaces=racePlaces(previous,finishTimes); racers.forEach((r, i) => { if(Number.isFinite(finishTimes[i]))return; let [speed, sta, pow, guts, intel] = r.s, p = pos[i] / 100, weights = [[.39, .12, .25, .12, .12], [.30, .25, .16, .15, .14], [.22, .39, .10, .15, .14]][d]; let base = r.s.reduce((sum, v, j) => sum + v * weights[j], 0); let fatigue = Math.max(0, p - .35) * (100 - sta) * (.004 + d * .003); if(demo?.challenge&&i===1)fatigue=Math.max(0,fatigue); const skills = r.skills || [];
     const has = k => skills.includes(k);
-    const place = 1 + previous.filter((v, j) => j !== i && v > previous[i]).length;
+    const place = 1 + previousPlaces.indexOf(i);
     if (has('stamina')) fatigue *= .8; if(has('phoenix')) fatigue*=.5; if(has('underlord')) fatigue*=.5;
     let pace = (.65 + base / 75) * (1 - fatigue) * (r.type === d ? 1.08 : 1) * ((has('calm')||has('absolute')) ? 1 + (noise[i]-1)*.25 : noise[i]) * ((has('calm')||has('absolute')) ? .985 + Math.random()*.03 : .94 + Math.random()*.12); pace *= 1 + (p < .2 ? pow / 500 : p > .75 ? guts / 450 : intel / 900); const active = skills.filter(k => ({wind:p<.25, rocket:p<.08, stamina:p>.35, fight:place>=4, king:place===1, kick:p>=.65, calm:true, distance:r.type===d, miracle:p>=.65&&place===5, god:true,swift:p<.25||p>=.65,phoenix:p>.35||place>=4,divine:true,absolute:place===1,reverse:p>=.65&&place>=4,sunrun:p<.25,underlord:true,skywing:p>=.65,thunderjudge:true})[k]);
     const boosts = {wind:.15, rocket:.25, fight:.10, king:.05, kick:.20, distance:.10, miracle:.30, god:.10,swift:.25,phoenix:place>=4?.15:0,divine:p<.08?.30:.15,absolute:.15,reverse:.40,sunrun:.35,underlord:.12,skywing:.40,thunderjudge:p>=.65?.35:.20};
@@ -2718,11 +2748,17 @@ $('race').onclick = async () => { if (busy)
     runner.classList.toggle('skillActive', active.length>0);
     runner.title = active.map(k=>skillDefs[k][0]).join(' / ');
     if (i===0) $('skillLive').textContent = active.length ? '発動中：'+active.map(k=>skillDefs[k][0]).join(' / ') : '固有能力：待機中';
-    let old = pos[i]; pos[i] += pace; if (pos[i] >= 100)
-    crossed.push({ i, t: (100 - old) / pace }); }); drawCourse(pos, [1200,2000,3200][d]); updateRaceOrder(racers,pos); let lead = Math.max(...pos), rank = 1 + pos.filter((v, i) => i !== 0 && v > pos[0]).length; let phase = lead < 25 ? '序盤' : lead < 65 ? '中盤' : '終盤'; $('racePhase').textContent = phase; $('raceRank').textContent = '順位 ' + rank + '/' + racers.length; $('raceRemain').textContent = '残り ' + Math.max(0, Math.round([1200, 2000, 3200][d] * (1 - pos[0] / 100))) + 'm'; $('raceProgress').style.width = Math.min(100, pos[0]) + '%'; if (phase !== lastPhase) {
-    lastPhase = phase;
-    $('message').textContent = phase + ' — ' + (rank === 1 ? name(h) + 'が先頭！' : name(h) + 'は' + rank + '番手！');
-} if (crossed.length) {
+    let old = pos[i]; pos[i] = Math.min(100,old+Math.max(.001,pace)); if (pos[i] >= 100){
+    finishTimes[i]=tick-1+(100-old)/Math.max(.001,pace);crossed.push(i);runner.classList.remove('skillActive');}
+    });
+    drawCourse(pos,[1200,2000,3200][d]);updateRaceOrder(racers,pos,finishTimes,historical);
+    const places=racePlaces(pos,finishTimes),leader=places[0],rank=1+places.indexOf(0),progress=historical?pos[leader]:pos[0];
+    const phase=progress<25?'序盤':progress<65?'中盤':'終盤';
+    $('racePhase').textContent=phase;$('raceRank').textContent=historical?'先頭：'+name(racers[leader]):'順位 '+rank+'/'+racers.length;
+    $('raceRemain').textContent='残り '+Math.max(0,Math.round([1200,2000,3200][d]*(1-progress/100)))+'m';$('raceProgress').style.width=progress+'%';
+    if($('cameraLabel'))$('cameraLabel').textContent=historical?'先頭追従：'+name(racers[leader]):'自分の馬に追従';
+    if(phase!==lastPhase){lastPhase=phase;$('message').textContent=phase+' — '+(historical?name(racers[leader])+'が先頭！':rank===1?name(h)+'が先頭！':name(h)+'は'+rank+'番手！');}
+    if(historical?finishTimes.some(Number.isFinite):Number.isFinite(finishTimes[0])){
     clearInterval(timer);
     $('raceSetup').hidden=false; $('raceControls').hidden=true; $('backSelect').hidden=false;
     paceButtons.forEach(id=>$(id).disabled=true);
@@ -2730,8 +2766,8 @@ $('race').onclick = async () => { if (busy)
     $('skillLive').textContent = 'レース終了';
     $('track').classList.remove('running');
     banner.hidden = true;
-    let winner = crossed.sort((a, b) => a.t - b.t)[0].i;
-    if(demo){let rewardText='';if(demo.challenge&&winner===0){const r=demo.challenge,first=!state.challengeWins.includes(r.nickname);const money=first?r.reward:Math.floor(r.reward*.1);h.legendVictories=[...new Set([...(Array.isArray(h.legendVictories)?h.legendVictories:[]),r.nickname])];const hallEntry=state.hall.find(x=>x.id===h.id);if(hallEntry)hallEntry.legendVictories=[...h.legendVictories];if(first){state.challengeWins.push(r.nickname);if(!state.dresses.includes(r.dress))state.dresses.push(r.dress);}state.money+=money;h.bond=Math.min(100,Math.round(((Number(h.bond)||0)+(first?15:3))*10)/10);rewardText='<p>伝説馬撃破！ 賞金 +'+money.toLocaleString()+' G ／ 親密度 +'+(first?15:3)+(first?' ／ 限定衣装「'+dresses[r.dress][0]+'」獲得':'（再勝利報酬）')+'</p>';log('伝説馬撃破：'+r.nickname+' 賞金 '+money+' G');const acquired=tryRecruitLegend(r);if(acquired){rewardText+='<div class="legendRecruit"><strong>✦ 伝説馬獲得！ ✦</strong><canvas id="recruitPreview" width=480 height=260></canvas><h2>'+esc(name(acquired))+'</h2><p>保持馬に追加されました！</p></div>';}} $('racePhase').textContent='ゴール！';$('message').textContent=(demo.mode||'歴代最強馬決定戦')+'：'+name(racers[winner])+(racers.length===1?' 完走！':' 優勝！');$('raceRank').textContent='決定戦終了';$('raceResult').innerHTML='<h2>'+ (racers.length===1?'単独走行完了：':'🏆 ')+esc(name(racers[winner]))+'</h2><p>'+ (demo.mode||'歴代最強馬決定戦') +(racers.length===1?' 完走':' 優勝')+'（戦績への影響なし）</p>'+rewardText; $('raceResult').hidden=false;const recruitCanvas=$('recruitPreview');if(recruitCanvas){const recruited=state.owned[state.owned.length-1];paint3D({canvas:recruitCanvas,ctx:recruitCanvas.getContext('2d'),racers:[recruited],pos:[0],smooth:[0],distance:1200,preview:true},0);}if(!demo.mode)state.nextDistance=rand(0,2);busy=false;render();if(demo.challenge){const retry=document.createElement('button');retry.textContent='同じ伝説馬に再挑戦';retry.style.width='100%';retry.onclick=()=>{if(busy)return;const el=$('challengeHorse');if(!state.owned.some(x=>x.id===h.id))return;el.value=String(h.id);const i=challenges.indexOf(demo.challenge);document.querySelector('[data-challenge="'+i+'"]')?.click();};$('raceResult').append(retry);}return;} state.races++;
+    let winner=places[0];
+    if(demo){let rewardText='';if(demo.challenge&&winner===0){const r=demo.challenge,first=!state.challengeWins.includes(r.nickname);const money=first?r.reward:Math.floor(r.reward*.1);h.legendVictories=[...new Set([...(Array.isArray(h.legendVictories)?h.legendVictories:[]),r.nickname])];const hallEntry=state.hall.find(x=>x.id===h.id);if(hallEntry)hallEntry.legendVictories=[...h.legendVictories];if(first){state.challengeWins.push(r.nickname);if(!state.dresses.includes(r.dress))state.dresses.push(r.dress);}state.money+=money;h.bond=Math.min(100,Math.round(((Number(h.bond)||0)+(first?15:3))*10)/10);rewardText='<p>伝説馬撃破！ 賞金 +'+money.toLocaleString()+' G ／ 親密度 +'+(first?15:3)+(first?' ／ 限定衣装「'+dresses[r.dress][0]+'」獲得':'（再勝利報酬）')+'</p>';log('伝説馬撃破：'+r.nickname+' 賞金 '+money+' G');const acquired=tryRecruitLegend(r);if(acquired){rewardText+='<div class="legendRecruit"><strong>✦ 伝説馬獲得！ ✦</strong><canvas id="recruitPreview" width=480 height=260></canvas><h2>'+esc(name(acquired))+'</h2><p>保持馬に追加されました！</p></div>';}} $('racePhase').textContent='ゴール！';$('message').textContent=(demo.mode||'歴代最強馬決定戦')+'：'+name(racers[winner])+(racers.length===1?' 完走！':' 優勝！');$('raceRank').textContent=historical?'決定戦終了':rank+'着';$('raceResult').innerHTML='<h2>'+ (racers.length===1?'単独走行完了：':'🏆 ')+esc(name(racers[winner]))+'</h2><p>'+ (demo.mode||'歴代最強馬決定戦') +(racers.length===1?' 完走':' 優勝')+'（戦績への影響なし）</p>'+(historical?'':'<p>自分の馬：'+rank+'着 / '+racers.length+'頭</p>')+rewardText; $('raceResult').hidden=false;const recruitCanvas=$('recruitPreview');if(recruitCanvas){const recruited=state.owned[state.owned.length-1];paint3D({canvas:recruitCanvas,ctx:recruitCanvas.getContext('2d'),racers:[recruited],pos:[0],smooth:[0],distance:1200,preview:true},0);}if(!demo.mode)state.nextDistance=rand(0,2);busy=false;render();if(demo.challenge){const retry=document.createElement('button');retry.textContent='同じ伝説馬に再挑戦';retry.style.width='100%';retry.onclick=()=>{if(busy)return;const el=$('challengeHorse');if(!state.owned.some(x=>x.id===h.id))return;el.value=String(h.id);const i=challenges.indexOf(demo.challenge);document.querySelector('[data-challenge="'+i+'"]')?.click();};$('raceResult').append(retry);}return;} state.races++;
     const wasOwned = state.owned.some(x => x.id === h.id);
     const oldRank = rankIndex(h);
 
@@ -2768,10 +2804,10 @@ $('race').onclick = async () => { if (busy)
     log(msg);
     $('message').textContent = msg;
     $('racePhase').textContent = 'ゴール！';
-    $('raceRank').textContent = winner === 0 ? '1着' : '敗北';
+    $('raceRank').textContent = rank+'着';
     const result = $('raceResult');
     result.className = 'raceResult' + (winner === 0 ? ' win' : '');
-    result.innerHTML = '<h2>' + (winner === 0 ? '🏆 勝利！' : 'FINISH — 敗北') + '</h2><p>優勝：' + esc(name(racers[winner])) + '</p><p>' + esc(winner === 0 ? (wasOwned ? '次のレースに挑戦できます。' : '保持馬に登録されました。') : '次のレースに挑戦しよう。') + '</p>';
+    result.innerHTML = '<h2>' + (winner === 0 ? '🏆 勝利！' : 'FINISH — 敗北') + '</h2><p>自分の馬：'+rank+'着 / '+racers.length+'頭</p><p>優勝：' + esc(name(racers[winner])) + '</p><p>' + esc(winner === 0 ? (wasOwned ? '次のレースに挑戦できます。' : '保持馬に登録されました。') : '次のレースに挑戦しよう。') + '</p>';
     if(winner===0||demotion){const p=document.createElement('p');p.textContent=winner===0?`賞金 +${grade===0 ? normalPrizes[oldRank] : [0,2000,3500,5000][grade]} G ／ 親密度 +${[5,8,12,20][grade]}（上限100）`:demotion;result.append(p);}
     if(grade===0 && winner!==0 && !demotion && newRank>0){const p=document.createElement("p");p.textContent=`降格まであと${3-rankLosses(h)}敗`;result.append(p);}
     if (promotion) {
