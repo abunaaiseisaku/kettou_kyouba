@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="血統競馬">
 <meta name="theme-color" content="#101c19">
-<title>血統競馬 Ver.66.0</title>
+<title>血統競馬 Ver.68.0</title>
 <style>
     * {
         box-sizing:border-box
@@ -630,6 +630,7 @@
             <div class="cards" id="fresh">
             </div>
             <h2>保持馬から選択</h2>
+<label><input type="checkbox" id="favoritesOnly"> ★ お気に入りのみ表示</label>
             <div class="cards" id="owned">
             </div>
             <div class="panel">
@@ -2174,7 +2175,6 @@ function openCardImage(id) {
     const coat=coats[h.coat??0]||coats[0];
     text(`毛色：${coat[0]}  ｜  馬場適性：${grounds[h.ground??0]||'不明'}`,60,242,25);
     ctx.fillStyle='#e8e0ce';ctx.fillRect(60,264,780,265);ctx.strokeStyle='#b99b60';ctx.lineWidth=2;ctx.strokeRect(60,264,780,265);
-    const art=new Image();
     const finish=()=>{
         text(`能力合計 ${h.s.reduce((a,b)=>a+b,0)}`,60,574,34,gold,true);
         h.s.forEach((v,i)=>{const y=620+i*55;text(labels[i],60,y,26);text(v,760,y,28,gold,true);ctx.fillStyle='#ffffff20';ctx.fillRect(250,y-20,480,17);ctx.fillStyle=gold;ctx.fillRect(250,y-20,480*Math.min(1,v/statScale(h,i)),17);});
@@ -2199,13 +2199,21 @@ function openCardImage(id) {
         $('cardImageShare').onclick=async()=>{try{const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));const file=new File([blob],$('cardImageDownload').download,{type:'image/png'});if(navigator.canShare?.({files:[file]})) await navigator.share({files:[file]});else alert('共有非対応です。PNG保存または画像の長押しをお試しください。');}catch(e){if(e.name!=='AbortError')alert('共有できませんでした。PNG保存をお試しください。');}};
         if(!dialog.open)dialog.showModal();
     };
-    art.onload=()=>{ctx.drawImage(art,263,264,374,265);finish();};art.onerror=finish;
-    art.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(careArt(h).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="240" height="170" '));
+    const art=document.createElement('canvas');
+    art.width=780; art.height=265;
+    paint3D({canvas:art,ctx:art.getContext('2d'),racers:[h],pos:[0],smooth:[0],distance:1200,preview:true,exportSize:[780,265]},0);
+    ctx.drawImage(art,60,264,780,265);
+    ctx.strokeStyle='#b99b60';ctx.lineWidth=2;ctx.strokeRect(60,264,780,265);
+    finish();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-card-image]');if(b && tab==='stable' && b.closest('#tab-stable')){e.preventDefault();e.stopPropagation();openCardImage(Number(b.dataset.cardImage));}},true);
 
 function card(h, owned, allowImage=false, preview=false) { return `<div class="horse ${selected === h.id ? 'selected' : ''}" data-id="${h.id}"><div class="line"><strong>🐎 ${esc(name(h))} <small>${sexLabel(h)}</small></strong><small>第${h.gen}世代</small></div>${preview?`<canvas class="pick3d" data-preview="${h.id}" aria-label="${esc(name(h))}の立体モデル"></canvas>`:""}${rankCard(h)}${skillCard(h)}${traits(h)}<p>${types[h.type]}適性 ｜ 合計 ${h.s.reduce((a, b) => a + b, 0)}</p>${h.s.map((v, i) => `<div class="line"><small>${labels[i]}</small><small>${v}</small></div><div class="bar"><i style="width:${v / statScale(h,i) * 100}%"></i></div>`).join('')}<small>${h.parents.length ? '親: ' + esc(h.parents.join(' × ')) + ' ｜ ' : ''}${h.wins}勝・${h.losses || 0}敗・通常最高${h.best}連勝</small>${`<button type="button" class="pickHorse" ${busy ? 'disabled' : ''}>${selected === h.id ? '選択中 ✓' : 'この馬を選ぶ'}</button>`}${allowImage ? imageButton(h) : ""}${owned ? `<p><label><input type="checkbox" data-parent="${h.id}" ${parents.has(h.id) ? 'checked' : ''} ${busy ? 'disabled' : ''}> 交配候補</label></p>` : ''}</div>`; }
 let tab = "select";
+let favoritesOnly=false;
+$('favoritesOnly').onchange=()=>{if(busy)return;favoritesOnly=$('favoritesOnly').checked;render();};
+function favoriteCard(h){return card(h,false,false,true).replace('<div class="line">',`<div class="line"><button type="button" data-favorite="${h.id}" aria-pressed="${!!h.favorite}" aria-label="お気に入り${h.favorite?'解除':'登録'}" ${busy?'disabled':''}>${h.favorite?'★':'☆'}</button>`);}
+
 function drawPickPreviews(){if(tab==="challenge"){document.querySelectorAll(".challenge3d").forEach(canvas=>{const h=challenges[Number(canvas.dataset.challengePreview)],ctx=canvas.getContext("2d");if(h&&ctx)paint3D({canvas,ctx,racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);});return;}if(tab!=="select")return;document.querySelectorAll('.pick3d').forEach(canvas=>{const h=[...state.fresh,...state.owned].find(h=>String(h.id)===canvas.dataset.preview);const ctx=canvas.getContext('2d');if(h&&ctx)paint3D({canvas,ctx,racers:[h],pos:[0],smooth:[0],distance:1200,preview:true},0);});}
 window.addEventListener('resize',()=>requestAnimationFrame(drawPickPreviews));
 function showTab(t) { if (busy) return; tab = t; document.querySelectorAll("section[id^=tab-]").forEach(e => e.hidden = e.id !== "tab-" + t); document.querySelectorAll("[data-tab]").forEach(e => e.classList.toggle("active", e.dataset.tab === t)); if(t==="select"||t==="challenge")requestAnimationFrame(drawPickPreviews); }
@@ -2355,7 +2363,7 @@ function render() {
  $('score').innerHTML = `<div class="metric"><small>所持金 ${state.money.toLocaleString()} G</small><br><small>通算勝利</small><strong>${state.wins}<small> / ${state.races}戦</small></strong></div>
 <div class="metric"><small>連勝</small><strong>${state.streak}</strong></div>
 <div class="metric"><small>最高連勝</small><strong>${state.best}</strong></div>
-<div class="metric"><small>難易度</small><strong>${selectedHorse() ? `Lv.${rankIndex(selectedHorse()) + 1} (${ranks[rankIndex(selectedHorse())][1]})` : "—"}</strong></div>`; $('fresh').innerHTML = state.fresh.map(h => card(h, false, false, true)).join(''); $('owned').innerHTML = state.owned.map(h => card(h, false, false, true)).join('') || '<small>まだ保持馬がいません。</small>'; $('stable').innerHTML = carePool().map(h => `<div>${h.retiredReason==='breed'?'<p>引退馬</p>':''}${card(h, false, true)}<p>${breedRight(h)}</p>${hallReplay(h)}${h.gen > 1 ? `<button class="pedButton" data-pedigree="${h.id}">血統図を見る</button>` : ''}</div>`).join('') || 'まだ保持馬がいません。'; for(const id of parents)if(!breedPool().some(h=>h.id===id))parents.delete(id); $('breeding').innerHTML = breedPool().map(h => `<div class="breedChoice ${parents.has(h.id) ? 'parent' : ''}" data-breed="${h.id}">${card(h, false)}<small>${breedRight(h)}</small><button style="width:100%;margin-top:6px" ${busy || !compatibleParent(h.id) ? 'disabled' : ''}>${parents.has(h.id) ? '選択解除' : !compatibleParent(h.id)?'同性のため選択不可':'親に選ぶ'}</button></div>`).join('') || '交配可能な馬がいません。新しい馬を獲得してください。'; $('breedStatus').textContent = !['M','F'].every(sex=>breedPool().some(h=>h.sex===sex)) ? '交配可能な牡馬と牝馬が1頭ずつ必要です。' : `親の選択：${parents.size}/2匹`; document.querySelectorAll('[data-breed]').forEach(e => e.onclick = () => { if (busy)
+<div class="metric"><small>難易度</small><strong>${selectedHorse() ? `Lv.${rankIndex(selectedHorse()) + 1} (${ranks[rankIndex(selectedHorse())][1]})` : "—"}</strong></div>`; $('fresh').innerHTML = state.fresh.map(h => card(h, false, false, true)).join(''); $('favoritesOnly').checked=favoritesOnly; $('favoritesOnly').disabled=busy; $('owned').innerHTML = state.owned.filter(h=>!favoritesOnly||h.favorite).map(favoriteCard).join('') || (favoritesOnly?'<small>お気に入りの馬がいません。</small>':'<small>まだ保持馬がいません。</small>'); $('owned').querySelectorAll('[data-favorite]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(busy)return;const h=state.owned.find(h=>String(h.id)===b.dataset.favorite);if(h){h.favorite=!h.favorite;render();}}); $('stable').innerHTML = carePool().map(h => `<div>${h.retiredReason==='breed'?'<p>引退馬</p>':''}${card(h, false, true)}<p>${breedRight(h)}</p>${hallReplay(h)}${h.gen > 1 ? `<button class="pedButton" data-pedigree="${h.id}">血統図を見る</button>` : ''}</div>`).join('') || 'まだ保持馬がいません。'; for(const id of parents)if(!breedPool().some(h=>h.id===id))parents.delete(id); $('breeding').innerHTML = breedPool().map(h => `<div class="breedChoice ${parents.has(h.id) ? 'parent' : ''}" data-breed="${h.id}">${card(h, false)}<small>${breedRight(h)}</small><button style="width:100%;margin-top:6px" ${busy || !compatibleParent(h.id) ? 'disabled' : ''}>${parents.has(h.id) ? '選択解除' : !compatibleParent(h.id)?'同性のため選択不可':'親に選ぶ'}</button></div>`).join('') || '交配可能な馬がいません。新しい馬を獲得してください。'; $('breedStatus').textContent = !['M','F'].every(sex=>breedPool().some(h=>h.sex===sex)) ? '交配可能な牡馬と牝馬が1頭ずつ必要です。' : `親の選択：${parents.size}/2匹`; document.querySelectorAll('[data-breed]').forEach(e => e.onclick = () => { if (busy)
     return; let id = Number(e.dataset.breed); if (parents.has(id))
     parents.delete(id);
 else if (parents.size < 2 && compatibleParent(id))
@@ -2367,6 +2375,8 @@ else if (parents.size < 2 && compatibleParent(id))
         if(selected!==horse.id) clearRaceView();
         selected = horse.id;
         render();
+        showTab("battle");
+        window.scrollTo(0,0);
     };
 }); document.querySelectorAll('[data-parent]').forEach(e => e.onchange = () => { let id = Number(e.dataset.parent); if (e.checked && parents.size < 2 && compatibleParent(id))
     parents.add(id);
@@ -2453,7 +2463,7 @@ function start3D(racers){
  function frame(t){if(scene3D!==scene||!canvas.isConnected)return; paint3D(scene,t);requestAnimationFrame(frame);}requestAnimationFrame(frame);
 }
 function paint3D(o,t){
- const {canvas,ctx:c,racers,pos,smooth,distance}=o; const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const dpr=Math.min(2,devicePixelRatio||1);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}c.setTransform(dpr,0,0,dpr,0,0);
+ const {canvas,ctx:c,racers,pos,smooth,distance}=o; const w=o.exportSize?.[0]??canvas.clientWidth,h=o.exportSize?.[1]??canvas.clientHeight;if(!w||!h)return;const dpr=o.exportSize?2:Math.min(2,devicePixelRatio||1);if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}c.setTransform(dpr,0,0,dpr,0,0);
  const running=!o.care && !o.preview && $('track').classList.contains('running');pos.forEach((v,i)=>smooth[i]+=(v-smooth[i])*.18);
  const cam=smooth[0]*distance/100, unit=o.preview?Math.min(w/4.1,h/3.2):o.care?Math.min(w/4.5,h/3.65):w/15, center=o.preview?w*.48:o.care?w*.48:w*.43;
  // Perspective projection: longitudinal x, lateral z, vertical y.
